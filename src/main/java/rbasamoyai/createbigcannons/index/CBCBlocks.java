@@ -8,6 +8,13 @@ import rbasamoyai.createbigcannons.munitions.big_cannon.propellant.PowderChargeB
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
+import java.util.function.Supplier;
+import net.minecraft.world.entity.EntityType;
+import rbasamoyai.createbigcannons.munitions.big_cannon.AbstractBigCannonProjectile;
+import rbasamoyai.createbigcannons.munitions.big_cannon.FuzedProjectileBlock;
+import rbasamoyai.createbigcannons.munitions.fuzes.ImpactFuzeItem;
+import rbasamoyai.createbigcannons.munitions.fuzes.ProximityFuzeItem;
+import rbasamoyai.createbigcannons.munitions.fuzes.TimedFuzeItem;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -112,7 +119,12 @@ public class CBCBlocks {
             BlockBehaviour.Properties.of().instabreak().sound(SoundType.WOOL));
     public static final Block SOLID_SHOT = machine("solid_shot",
             p -> new ProjectileBlock(p, () -> CBCEntityTypes.SHOT),
-            BlockBehaviour.Properties.of().strength(2.0f, 3.0f).sound(SoundType.NETHERITE_BLOCK).noOcclusion());
+            SHELL());
+    public static final Block AP_SHOT = machine("ap_shot",
+            p -> new ProjectileBlock(p, () -> CBCEntityTypes.AP_SHOT), SHELL());
+    public static final Block HE_SHELL = shell("he_shell", () -> CBCEntityTypes.HE_SHELL, false);
+    public static final Block SHRAPNEL_SHELL = shell("shrapnel_shell", () -> CBCEntityTypes.SHRAPNEL_SHELL, false);
+    public static final Block AP_SHELL = shell("ap_shell", () -> CBCEntityTypes.AP_SHELL, true);
 
     public static final TagKey<Block> THICK_TUBING = tag("thick_tubing");
     public static final TagKey<Block> REDUCES_SPREAD = tag("reduces_spread");
@@ -143,6 +155,15 @@ public class CBCBlocks {
         item.registerBlocks(Item.BY_BLOCK, item);
         ITEMS.add(Registry.register(BuiltInRegistries.ITEM, itemKey, item));
         return block;
+    }
+
+    private static BlockBehaviour.Properties SHELL() {
+        return BlockBehaviour.Properties.of().strength(2.0f, 3.0f).sound(SoundType.NETHERITE_BLOCK).noOcclusion();
+    }
+
+    private static Block shell(String name, Supplier<EntityType<? extends AbstractBigCannonProjectile>> entity,
+                               boolean baseFuze) {
+        return machine(name, p -> new FuzedProjectileBlock(p, entity, baseFuze), SHELL());
     }
 
     private static BlockBehaviour.Properties METAL() {
@@ -180,6 +201,14 @@ public class CBCBlocks {
         item("worm", WormItem::new, new Item.Properties().stacksTo(1));
         item("empty_powder_charge", Item::new, new Item.Properties());
         item("packed_gunpowder", Item::new, new Item.Properties());
+        item("cast_iron_ingot", Item::new, new Item.Properties());
+        item("shot_balls", Item::new, new Item.Properties());
+        item("guncotton", Item::new, new Item.Properties());
+        item("packed_guncotton", Item::new, new Item.Properties());
+        item("impact_fuze", ImpactFuzeItem::new, new Item.Properties());
+        item("timed_fuze", TimedFuzeItem::new, new Item.Properties().component(CBCDataComponents.FUZE_TIMER, 20));
+        item("proximity_fuze", ProximityFuzeItem::new,
+                new Item.Properties().component(CBCDataComponents.DETONATION_DISTANCE, 1));
         BlockStressValues.IMPACTS.register(CAST_IRON_SLIDING_BREECH, () -> 16.0);
         BlockStressValues.IMPACTS.register(BRONZE_SLIDING_BREECH, () -> 12.0);
         BlockStressValues.IMPACTS.register(STEEL_SLIDING_BREECH, () -> 32.0);

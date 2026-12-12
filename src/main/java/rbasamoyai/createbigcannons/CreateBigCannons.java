@@ -14,6 +14,7 @@ import rbasamoyai.createbigcannons.index.CBCBlockEntities;
 import rbasamoyai.createbigcannons.index.CBCBlocks;
 import rbasamoyai.createbigcannons.index.CBCContraptionTypes;
 import rbasamoyai.createbigcannons.index.CBCEntityTypes;
+import rbasamoyai.createbigcannons.index.CBCMenuTypes;
 
 public class CreateBigCannons implements ModInitializer {
     public static final String MOD_ID = "createbigcannons";
@@ -31,11 +32,12 @@ public class CreateBigCannons implements ModInitializer {
         CBCBlockEntities.load();
         CBCEntityTypes.load();
         CBCContraptionTypes.load();
+        CBCMenuTypes.load();
         // breaking a loaded section gives back what was in it
         PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, blockEntity) -> {
             if (!level.isClientSide() && blockEntity instanceof IBigCannonBlockEntity cannon
                     && cannon.cannonBehavior().block().state().getBlock() instanceof BigCannonMunitionBlock munition) {
-                Block.popResource(level, pos, munition.getExtractedItem(cannon.cannonBehavior().block()));
+                Block.popResource(level, pos, munition.getExtractedItem(cannon.cannonBehavior().block(), level.registryAccess()));
                 cannon.cannonBehavior().removeBlock();
             }
             return true;

@@ -183,7 +183,7 @@ public class PitchOrientedContraptionEntity extends OrientedContraptionEntity {
             if (level.isClientSide()) return true;
             IBigCannonBlockEntity section = cannon.cannonAt(level, localPos);
             if (section == null || section.cannonBehavior().isConnectedTo(side)) return false;
-            StructureBlockInfo load = munition.getHandloadingInfo(stack, localPos, side);
+            StructureBlockInfo load = munition.getHandloadingInfo(stack, localPos, side, level.registryAccess());
             if (section.cannonBehavior().tryLoadingBlock(load)) {
                 cannon.saveCannonAt(level, this, localPos);
                 SoundType sound = load.state().getSoundType();

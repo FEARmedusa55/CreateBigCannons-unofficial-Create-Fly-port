@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "R": "#c:dusts/redstone",
+    "T": [
+      "minecraft:stone_button",
+      "minecraft:polished_blackstone_button"
+    ]
+  },
+  "pattern": [
+    "T",
+    "R"
+  ],
+  "result": {
+    "count": 4,
+    "id": "createbigcannons:impact_fuze"
+  }
+}

@@ -5,6 +5,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import rbasamoyai.createbigcannons.CreateBigCannons;
+import rbasamoyai.createbigcannons.munitions.big_cannon.FuzedBlockEntity;
 import rbasamoyai.createbigcannons.cannon_control.cannon_mount.CannonMountBlockEntity;
 import rbasamoyai.createbigcannons.cannons.big_cannons.breeches.screw_breech.ScrewBreechBlockEntity;
 import rbasamoyai.createbigcannons.cannons.big_cannons.breeches.sliding_breech.SlidingBreechBlockEntity;
@@ -31,6 +32,11 @@ public class CBCBlockEntities {
     public static final BlockEntityType<CannonMountBlockEntity> CANNON_MOUNT = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
             CreateBigCannons.resource("cannon_mount"), FabricBlockEntityTypeBuilder.create(CannonMountBlockEntity::new,
                     CBCBlocks.CANNON_MOUNT).build());
+
+    public static final BlockEntityType<FuzedBlockEntity> FUZED_BLOCK = Registry.register(
+            BuiltInRegistries.BLOCK_ENTITY_TYPE, CreateBigCannons.resource("fuzed_block"),
+            FabricBlockEntityTypeBuilder.create(FuzedBlockEntity::new,
+                    CBCBlocks.HE_SHELL, CBCBlocks.SHRAPNEL_SHELL, CBCBlocks.AP_SHELL).build());
 
     public static void load() {
     }

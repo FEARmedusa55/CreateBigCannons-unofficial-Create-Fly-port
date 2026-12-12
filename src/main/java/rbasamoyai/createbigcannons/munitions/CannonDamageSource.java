@@ -12,6 +12,7 @@ import rbasamoyai.createbigcannons.CreateBigCannons;
 public class CannonDamageSource extends DamageSource {
     public static final ResourceKey<DamageType> CANNON_PROJECTILE = key("cannon_projectile");
     public static final ResourceKey<DamageType> BIG_CANNON_PROJECTILE = key("big_cannon_projectile");
+    public static final ResourceKey<DamageType> SHRAPNEL = key("shrapnel");
 
     private final boolean bypassArmor;
 

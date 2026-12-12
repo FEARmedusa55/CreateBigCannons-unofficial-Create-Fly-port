@@ -6,6 +6,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.world.item.component.ItemContainerContents;
 import rbasamoyai.createbigcannons.CreateBigCannons;
 
 public class CBCDataComponents {
@@ -13,6 +14,26 @@ public class CBCDataComponents {
     public static final DataComponentType<Boolean> DAMP = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE,
             CreateBigCannons.resource("damp"),
             DataComponentType.<Boolean>builder().persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL).build());
+
+    /** The fuze screwed into a shell. */
+    public static final DataComponentType<ItemContainerContents> FUZE = register("fuze",
+            DataComponentType.<ItemContainerContents>builder().persistent(ItemContainerContents.CODEC)
+                    .networkSynchronized(ItemContainerContents.STREAM_CODEC));
+    public static final DataComponentType<Integer> FUZE_TIMER = integer("fuze_timer");
+    public static final DataComponentType<Integer> DETONATION_DISTANCE = integer("detonation_distance");
+    public static final DataComponentType<Integer> FUZE_DAMAGE = integer("fuze_damage");
+    public static final DataComponentType<Integer> AIR_TIME = integer("air_time");
+    public static final DataComponentType<Boolean> ARMED = register("armed",
+            DataComponentType.<Boolean>builder().persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
+
+    private static DataComponentType<Integer> integer(String name) {
+        return register(name, DataComponentType.<Integer>builder().persistent(Codec.INT)
+                .networkSynchronized(ByteBufCodecs.VAR_INT));
+    }
+
+    private static <T> DataComponentType<T> register(String name, DataComponentType.Builder<T> builder) {
+        return Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, CreateBigCannons.resource(name), builder.build());
+    }
 
     public static void load() {
     }

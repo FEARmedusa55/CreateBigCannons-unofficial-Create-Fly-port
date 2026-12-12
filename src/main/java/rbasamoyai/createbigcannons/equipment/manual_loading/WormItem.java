@@ -55,7 +55,7 @@ public class WormItem extends Item implements HandloadingTool {
                     target.cannonBehavior().blockEntity.notifyUpdate();
                 }
             } else if (level.getBlockState(to).isAir()) {
-                if (!level.isClientSide()) level.setBlock(to, info.state(), Block.UPDATE_MOVE_BY_PISTON | Block.UPDATE_ALL);
+                if (!level.isClientSide()) BigCannonMunitionBlock.place(level, to, info, Block.UPDATE_MOVE_BY_PISTON | Block.UPDATE_ALL);
             } else {
                 return InteractionResult.FAIL;
             }
@@ -90,7 +90,7 @@ public class WormItem extends Item implements HandloadingTool {
             } else if (i == 0) {
                 // at the mouth: it comes out into the player's hands
                 ItemStack stack = info.state().getBlock() instanceof BigCannonMunitionBlock munition
-                        ? munition.getExtractedItem(info) : ItemStack.EMPTY;
+                        ? munition.getExtractedItem(info, level.registryAccess()) : ItemStack.EMPTY;
                 if (!player.addItem(stack) && !player.isCreative()) {
                     ItemEntity item = player.drop(stack, false, Prediction.SERVER_ONLY);
                     if (item != null) {

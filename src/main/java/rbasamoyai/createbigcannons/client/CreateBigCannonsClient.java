@@ -10,6 +10,8 @@ import com.zurrtum.create.api.behaviour.BlockEntityBehaviour;
 import com.zurrtum.create.foundation.blockEntity.SmartBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.fabricmc.api.ClientModInitializer;
+import net.minecraft.client.gui.screens.MenuScreens;
+import rbasamoyai.createbigcannons.index.CBCMenuTypes;
 import net.minecraft.world.level.block.Block;
 import rbasamoyai.createbigcannons.CreateBigCannons;
 import rbasamoyai.createbigcannons.index.CBCBlockEntities;
@@ -68,6 +70,16 @@ public class CreateBigCannonsClient implements ClientModInitializer {
         CannonMountRenderers.load();
         PitchContraptionRendering.register();
         EntityRendererRegistry.register(CBCEntityTypes.SHOT, BigCannonProjectileRenderer::new);
+        EntityRendererRegistry.register(CBCEntityTypes.AP_SHOT, BigCannonProjectileRenderer::new);
+        EntityRendererRegistry.register(CBCEntityTypes.HE_SHELL, BigCannonProjectileRenderer::new);
+        EntityRendererRegistry.register(CBCEntityTypes.SHRAPNEL_SHELL, BigCannonProjectileRenderer::new);
+        EntityRendererRegistry.register(CBCEntityTypes.AP_SHELL, BigCannonProjectileRenderer::new);
+        EntityRendererRegistry.register(CBCEntityTypes.SHRAPNEL_BURST, ShrapnelBurstRenderer::new);
+        FuzedBlockRenderer.load();
+        BlockEntityRendererRegistry.register(CBCBlockEntities.FUZED_BLOCK, context -> new FuzedBlockRenderer());
+        MenuScreens.register(CBCMenuTypes.SET_TIMED_FUZE, FuzeSettingScreen::new);
+        MenuScreens.register(CBCMenuTypes.SET_PROXIMITY_FUZE, FuzeSettingScreen::new);
+        ShellTooltips.register();
         BlockEntityRendererRegistry.register(CBCBlockEntities.CANNON_MOUNT,
                 context -> new PartsRenderer<>(CannonMountRenderers::mount));
         mountTooltip(CBCBlockEntities.CANNON_MOUNT);

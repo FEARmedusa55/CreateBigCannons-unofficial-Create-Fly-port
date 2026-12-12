@@ -113,7 +113,8 @@ public abstract class AbstractBigCannonProjectile extends AbstractCannonProjecti
             level.playSound(null, spall.x, spall.y, spall.z, sound.getBreakSound(), SoundSource.BLOCKS,
                     sound.getVolume(), sound.getPitch());
         }
-        return new ImpactResult(outcome, shatter);
+        boolean done = this.onImpact(location, new ImpactResult(outcome, shatter));
+        return new ImpactResult(outcome, shatter || done);
     }
 
     @Override

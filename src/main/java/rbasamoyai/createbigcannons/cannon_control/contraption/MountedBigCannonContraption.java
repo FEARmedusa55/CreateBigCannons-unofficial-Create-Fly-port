@@ -223,7 +223,7 @@ public class MountedBigCannonContraption extends AbstractMountedCannonContraptio
                 behavior.removeBlock();
                 this.saveCannonAt(level, entity, currentPos);
                 if (section.state().is(CBCBlocks.REDUCES_SPREAD)) spread = Math.max(spread - spreadReduction, minimumSpread);
-                projectile = shell.createProjectile(level);
+                projectile = shell.createProjectile(level, contained);
                 charges += projectile.addedChargePower();
                 if (charges <= 0 || charges < projectile.minimumChargePower()) {
                     this.squib(level, entity, currentPos, loaded);

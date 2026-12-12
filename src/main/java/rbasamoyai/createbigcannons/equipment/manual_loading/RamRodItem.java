@@ -69,7 +69,7 @@ public class RamRodItem extends Item implements HandloadingTool {
                 if (info.state().isAir()) break;
                 toPush.add(info);
             } else {
-                toPush.add(new StructureBlockInfo(BlockPos.ZERO, state, null));
+                toPush.add(new StructureBlockInfo(BlockPos.ZERO, state, BigCannonMunitionBlock.blockData(level, at)));
             }
             if (toPush.size() > CBCDefaults.RAM_ROD_STRENGTH) return InteractionResult.FAIL;
         }
@@ -95,7 +95,7 @@ public class RamRodItem extends Item implements HandloadingTool {
                 cannon.cannonBehavior().loadBlock(info);
                 cannon.cannonBehavior().blockEntity.notifyUpdate();
             } else {
-                level.setBlock(to, info.state(), Block.UPDATE_MOVE_BY_PISTON | Block.UPDATE_ALL);
+                BigCannonMunitionBlock.place(level, to, info, Block.UPDATE_MOVE_BY_PISTON | Block.UPDATE_ALL);
             }
         }
         level.playSound(null, pos, SoundEvents.WOOL_PLACE, SoundSource.PLAYERS, 1, 1);

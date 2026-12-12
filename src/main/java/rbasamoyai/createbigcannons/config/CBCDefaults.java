@@ -33,6 +33,13 @@ public final class CBCDefaults {
     public static final float CHARGE_SPREAD = 2;
     public static final float DAMP_STRENGTH_DEBUFF = 0.5f;
 
+    // fuzes
+    public static final float IMPACT_FUZE_DETONATION_CHANCE = 0.67f;
+    public static final int IMPACT_FUZE_DURABILITY = 3;
+    public static final int PROXIMITY_FUZE_ARMING_TIME = 5;
+    public static final int PROXIMITY_FUZE_SCALE = 5;
+    public static final double PROXIMITY_FUZE_SPACING = 1.5;
+
     private CBCDefaults() {
     }
 }

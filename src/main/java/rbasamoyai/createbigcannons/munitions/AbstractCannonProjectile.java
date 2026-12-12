@@ -46,7 +46,7 @@ public abstract class AbstractCannonProjectile extends Projectile {
     private int penetrationTime = 0;
     private Vec3 nextVelocity = null;
     private BlockState lastPenetratedBlock = Blocks.AIR.defaultBlockState();
-    private boolean removeNextTick = false;
+    protected boolean removeNextTick = false;
     private final WeakHashMap<Entity, Integer> untouchableEntities = new WeakHashMap<>();
 
     protected AbstractCannonProjectile(EntityType<? extends AbstractCannonProjectile> type, Level level) {
@@ -87,7 +87,7 @@ public abstract class AbstractCannonProjectile extends Projectile {
             if (!this.level().isClientSide()) {
                 if (this.level().noCollision(new AABB(this.position(), this.position()).inflate(0.06d))) {
                     this.setInGround(false);
-                } else if (++this.inGroundTime == 400) {
+                } else if (!this.canLingerInGround() && ++this.inGroundTime == 400) {
                     this.discard();
                 }
             }
@@ -164,6 +164,11 @@ public abstract class AbstractCannonProjectile extends Projectile {
                     ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
             if (blockHit.getType() != HitResult.Type.MISS) currentEnd = blockHit.getLocation();
 
+            if (this.onClip(currentStart, currentEnd)) {
+                remove = true;
+                break;
+            }
+
             Vec3 displacement = currentEnd.subtract(currentStart);
             AABB region = this.getBoundingBox().expandTowards(displacement).inflate(1).move(currentStart.subtract(position));
             for (Entity target : this.level().getEntities(this, region)) {
@@ -171,12 +176,13 @@ public abstract class AbstractCannonProjectile extends Projectile {
                 AABB box = target.getBoundingBox();
                 if (box.intersects(this.getBoundingBox()) || box.inflate(reach).clip(currentStart, currentEnd).isPresent()) {
                     hit.add(target);
-                    this.onHitEntity(target);
+                    remove |= this.onHitEntity(target);
                 }
             }
 
             currentStart = currentEnd;
             t -= displacement.length() * lengthReciprocal;
+            if (remove) break;
             if (blockHit.getType() != HitResult.Type.MISS) {
                 BlockPos pos = blockHit.getBlockPos().immutable();
                 BlockState state = this.level().getBlockState(pos);
@@ -216,9 +222,24 @@ public abstract class AbstractCannonProjectile extends Projectile {
 
     protected abstract ImpactResult calculateBlockPenetration(BlockState state, BlockHitResult hit);
 
-    private void onHitEntity(Entity entity) {
+    /** Whether something goes off before the shot gets from start to end. */
+    protected boolean onClip(Vec3 start, Vec3 end) {
+        return false;
+    }
+
+    /** Called for everything the shot hits. True if that was the end of it. */
+    protected boolean onImpact(Vec3 location, ImpactResult result) {
+        return false;
+    }
+
+    /** Whether a shot stuck in a block should stay until something happens to it. */
+    protected boolean canLingerInGround() {
+        return false;
+    }
+
+    private boolean onHitEntity(Entity entity) {
         float mass = this.getProjectileMass();
-        if (mass <= 0 || !(this.level() instanceof ServerLevel server)) return;
+        if (mass <= 0 || !(this.level() instanceof ServerLevel server)) return false;
         entity.setDeltaMovement(this.getDeltaMovement().scale(this.properties().knockback()));
         entity.syncVelocity = true;
         // every hit counts, whatever hit the target just before
@@ -226,6 +247,7 @@ public abstract class AbstractCannonProjectile extends Projectile {
         entity.hurtServer(server, this.entityDamage(), this.damage);
         entity.setInvulnerableTime(0);
         this.setProjectileMass(Math.max(mass - (entity.isAlive() ? 2f : 0.2f), 0));
+        return this.onImpact(entity.position(), new ImpactResult(ImpactResult.Outcome.PENETRATE, false));
     }
 
     protected CannonDamageSource entityDamage() {
@@ -265,6 +287,11 @@ public abstract class AbstractCannonProjectile extends Projectile {
     @Override
     protected boolean canHitEntity(Entity entity) {
         return super.canHitEntity(entity) && !(entity instanceof Projectile) && !this.untouchableEntities.containsKey(entity);
+    }
+
+    /** What a fuze looking ahead can notice. */
+    public boolean canDetect(Entity entity) {
+        return this.canHitEntity(entity);
     }
 
     public void addUntouchableEntity(Entity entity, int ticks) {

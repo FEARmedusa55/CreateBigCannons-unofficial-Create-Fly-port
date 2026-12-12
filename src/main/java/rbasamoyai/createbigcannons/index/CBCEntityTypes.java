@@ -6,6 +6,13 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Entity;
+import rbasamoyai.createbigcannons.munitions.big_cannon.AbstractBigCannonProjectile;
+import rbasamoyai.createbigcannons.munitions.big_cannon.ap_shell.APShellProjectile;
+import rbasamoyai.createbigcannons.munitions.big_cannon.ap_shot.APShotProjectile;
+import rbasamoyai.createbigcannons.munitions.big_cannon.he_shell.HEShellProjectile;
+import rbasamoyai.createbigcannons.munitions.big_cannon.shrapnel.ShrapnelBurst;
+import rbasamoyai.createbigcannons.munitions.big_cannon.shrapnel.ShrapnelShellProjectile;
 import net.minecraft.world.entity.MobCategory;
 import rbasamoyai.createbigcannons.CreateBigCannons;
 import rbasamoyai.createbigcannons.cannon_control.contraption.PitchOrientedContraptionEntity;
@@ -35,6 +42,34 @@ public class CBCEntityTypes {
                     .sized(0.8f, 0.8f)
                     .eyeHeight(0)
                     .build(SHOT_KEY));
+
+    public static final EntityType<APShotProjectile> AP_SHOT = projectile("ap_shot", APShotProjectile::new);
+    public static final EntityType<HEShellProjectile> HE_SHELL = projectile("he_shell", HEShellProjectile::new);
+    public static final EntityType<ShrapnelShellProjectile> SHRAPNEL_SHELL =
+            projectile("shrapnel_shell", ShrapnelShellProjectile::new);
+    public static final EntityType<APShellProjectile> AP_SHELL = projectile("ap_shell", APShellProjectile::new);
+
+    public static final EntityType<ShrapnelBurst> SHRAPNEL_BURST = register("shrapnel_burst",
+            EntityType.Builder.<ShrapnelBurst>of(ShrapnelBurst::new, MobCategory.MISC)
+                    .clientTrackingRange(16)
+                    .updateInterval(1)
+                    .fireImmune()
+                    .sized(0.8f, 0.8f));
+
+    private static <T extends AbstractBigCannonProjectile> EntityType<T> projectile(String name,
+                                                                                  EntityType.EntityFactory<T> factory) {
+        return register(name, EntityType.Builder.of(factory, MobCategory.MISC)
+                .clientTrackingRange(16)
+                .updateInterval(1)
+                .fireImmune()
+                .sized(0.8f, 0.8f)
+                .eyeHeight(0));
+    }
+
+    private static <T extends Entity> EntityType<T> register(String name, EntityType.Builder<T> builder) {
+        ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, CreateBigCannons.resource(name));
+        return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.build(key));
+    }
 
     public static void load() {
     }

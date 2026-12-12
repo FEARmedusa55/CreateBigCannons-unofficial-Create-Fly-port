@@ -8,4 +8,12 @@ public record BigCannonProjectileProperties(float entityDamage, float durability
     /** munition_properties/projectiles/shot.json */
     public static final BigCannonProjectileProperties SOLID_SHOT = new BigCannonProjectileProperties(
             30, 3, true, -0.05, 0.01, 2, 0, 1, true, 1, 1.1, 2, 0.86);
+    public static final BigCannonProjectileProperties AP_SHOT = new BigCannonProjectileProperties(
+            50, 8, true, -0.05, 0.01, 2, 0, 1, true, 1, 2, 1, 0.70);
+    public static final BigCannonProjectileProperties AP_SHELL = new BigCannonProjectileProperties(
+            50, 6, true, -0.05, 0.01, 2, 0, 1, true, 1, 2, 0.5, 0.70);
+    public static final BigCannonProjectileProperties HE_SHELL = new BigCannonProjectileProperties(
+            30, 2, true, -0.05, 0.01, 2, 0, 1, true, 1, 1, 1, 0.70);
+    public static final BigCannonProjectileProperties SHRAPNEL_SHELL = new BigCannonProjectileProperties(
+            30, 2, true, -0.05, 0.01, 2, 0, 1, true, 1, 1, 1, 0.70);
 }

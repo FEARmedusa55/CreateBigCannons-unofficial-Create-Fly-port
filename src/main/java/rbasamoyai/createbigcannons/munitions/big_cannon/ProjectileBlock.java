@@ -12,6 +12,7 @@ import com.zurrtum.create.catnip.math.VoxelShaper;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
@@ -83,7 +84,8 @@ public class ProjectileBlock extends DirectionalBlock
         return state.setValue(FACING, mirror.mirror(state.getValue(FACING)));
     }
 
-    public AbstractBigCannonProjectile createProjectile(Level level) {
+    /** The projectile for this block as it sits loaded in a cannon. */
+    public AbstractBigCannonProjectile createProjectile(Level level, StructureBlockInfo loaded) {
         return this.entityType.get().create(level, EntitySpawnReason.TRIGGERED);
     }
 
@@ -100,12 +102,13 @@ public class ProjectileBlock extends DirectionalBlock
     }
 
     @Override
-    public StructureBlockInfo getHandloadingInfo(ItemStack stack, BlockPos localPos, Direction cannonOrientation) {
+    public StructureBlockInfo getHandloadingInfo(ItemStack stack, BlockPos localPos, Direction cannonOrientation,
+                                                 HolderLookup.Provider registries) {
         return new StructureBlockInfo(localPos, this.defaultBlockState().setValue(FACING, cannonOrientation), null);
     }
 
     @Override
-    public ItemStack getExtractedItem(StructureBlockInfo info) {
+    public ItemStack getExtractedItem(StructureBlockInfo info, HolderLookup.Provider registries) {
         return new ItemStack(this);
     }
 }
