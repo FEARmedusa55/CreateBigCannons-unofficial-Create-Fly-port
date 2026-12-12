@@ -65,6 +65,18 @@ public class ShrapnelBurst extends ProjectileBurst {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
     }
 
+    /** Each bullet leaves a smoke trail. */
+    @Override
+    public void tick() {
+        super.tick();
+        if (!this.level().isClientSide()) return;
+        for (SubProjectile sub : this.getSubProjectiles()) {
+            double[] at = sub.displacement();
+            this.level().addParticle(ParticleTypes.SMOKE, this.getX() + at[0], this.getY() + at[1], this.getZ() + at[2],
+                    0, 0, 0);
+        }
+    }
+
     @Override
     protected int getLifetime() {
         return LIFETIME;

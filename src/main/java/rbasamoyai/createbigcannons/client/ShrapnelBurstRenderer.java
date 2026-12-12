@@ -14,7 +14,7 @@ import rbasamoyai.createbigcannons.CreateBigCannons;
 import rbasamoyai.createbigcannons.munitions.big_cannon.shrapnel.ShrapnelBurst;
 import rbasamoyai.ritchiesprojectilelib.projectile_burst.ProjectileBurstRenderer;
 
-/** Each bullet is a small picture facing the camera. */
+/** Each bullet is a picture facing the camera; its dot fills only the middle of the texture. */
 public class ShrapnelBurstRenderer extends ProjectileBurstRenderer<ShrapnelBurst> {
     private static final RenderType RENDER_TYPE =
             RenderTypes.entityCutout(CreateBigCannons.resource("textures/entity/shrapnel.png"));
@@ -23,16 +23,22 @@ public class ShrapnelBurstRenderer extends ProjectileBurstRenderer<ShrapnelBurst
         super(context);
     }
 
+    /** The bullets fly far from the burst's own box, so it must not decide whether they are on screen. */
+    @Override
+    protected boolean affectedByCulling(ShrapnelBurst burst) {
+        return false;
+    }
+
     @Override
     protected void submitSubProjectile(State state, Vec3 velocity, PoseStack poseStack, SubmitNodeCollector collector,
                                        CameraRenderState camera) {
         poseStack.rotate(camera.orientation);
         int light = state.lightCoords;
         collector.submitCustomGeometry(poseStack, RENDER_TYPE, (pose, buffer) -> {
-            vertex(buffer, pose, light, -0.125f, -0.125f, 0, 1);
-            vertex(buffer, pose, light, 0.125f, -0.125f, 1, 1);
-            vertex(buffer, pose, light, 0.125f, 0.125f, 1, 0);
-            vertex(buffer, pose, light, -0.125f, 0.125f, 0, 0);
+            vertex(buffer, pose, light, -0.5f, -0.5f, 0, 1);
+            vertex(buffer, pose, light, 0.5f, -0.5f, 1, 1);
+            vertex(buffer, pose, light, 0.5f, 0.5f, 1, 0);
+            vertex(buffer, pose, light, -0.5f, 0.5f, 0, 0);
         });
     }
 
