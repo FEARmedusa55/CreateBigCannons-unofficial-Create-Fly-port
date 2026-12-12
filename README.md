@@ -7,7 +7,7 @@
 > It is not made or endorsed by the original authors. Please report problems with this port here, not to them.
 >
 > - **Started from:** [Cannoneers-of-Create/CreateBigCannons](https://github.com/Cannoneers-of-Create/CreateBigCannons), branch `create-v6-1.21.1`
-> - **Status: unfinished. You cannot fire a cannon yet.** Ported so far: cannon chambers, barrels, breech ends, and the sliding and screw breeches, which open and close with rotational power.
+> - **Status: unfinished. You cannot fire a cannon yet.** Ported so far: cannon chambers, barrels, breech ends, the sliding and screw breeches (which open and close with rotational power), and the cannon mount, which assembles a big cannon and aims it with rotational power.
 > - **Layout:** `src/` is the ported code; `reference/` holds the original code and data still to be ported
 > - **License:** MIT for code, CC BY-NC-SA 4.0 for art, as before (see `LICENSE.md`)
 > - **Modified:** December 2026

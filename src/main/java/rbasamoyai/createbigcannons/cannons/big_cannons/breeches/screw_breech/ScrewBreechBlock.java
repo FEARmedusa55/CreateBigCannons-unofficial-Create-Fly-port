@@ -73,6 +73,11 @@ public class ScrewBreechBlock extends DirectionalKineticBlock implements IBE<Scr
     }
 
     @Override
+    public BigCannonEnd getOpeningType(Level level, BlockState state, BlockPos pos) {
+        return state.getValue(OPEN);
+    }
+
+    @Override
     public Direction.Axis getRotationAxis(BlockState state) {
         return state.getValue(FACING).getAxis();
     }

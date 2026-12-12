@@ -5,6 +5,7 @@ import com.zurrtum.create.foundation.block.IBE;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -42,6 +43,11 @@ public class SlidingBreechBlock extends DirectionalAxisKineticBlock implements I
     @Override
     public BigCannonEnd getDefaultOpeningType() {
         return BigCannonEnd.CLOSED;
+    }
+
+    @Override
+    public BigCannonEnd getOpeningType(Level level, BlockState state, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof SlidingBreechBlockEntity breech ? breech.getOpeningType() : BigCannonEnd.OPEN;
     }
 
     @Override

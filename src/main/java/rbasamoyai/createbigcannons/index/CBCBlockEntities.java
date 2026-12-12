@@ -5,6 +5,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import rbasamoyai.createbigcannons.CreateBigCannons;
+import rbasamoyai.createbigcannons.cannon_control.cannon_mount.CannonMountBlockEntity;
 import rbasamoyai.createbigcannons.cannons.big_cannons.breeches.screw_breech.ScrewBreechBlockEntity;
 import rbasamoyai.createbigcannons.cannons.big_cannons.breeches.sliding_breech.SlidingBreechBlockEntity;
 import rbasamoyai.createbigcannons.cannons.big_cannons.BigCannonBlockEntity;
@@ -26,6 +27,10 @@ public class CBCBlockEntities {
     public static final BlockEntityType<ScrewBreechBlockEntity> SCREW_BREECH = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
             CreateBigCannons.resource("screw_breech"), FabricBlockEntityTypeBuilder.create(ScrewBreechBlockEntity::new,
                     CBCBlocks.STEEL_SCREW_BREECH, CBCBlocks.NETHERSTEEL_SCREW_BREECH).build());
+
+    public static final BlockEntityType<CannonMountBlockEntity> CANNON_MOUNT = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
+            CreateBigCannons.resource("cannon_mount"), FabricBlockEntityTypeBuilder.create(CannonMountBlockEntity::new,
+                    CBCBlocks.CANNON_MOUNT).build());
 
     public static void load() {
     }

@@ -1,6 +1,7 @@
 {
   "values": [
     "createbigcannons:log_cannon_chamber",
-    "createbigcannons:log_cannon_end"
+    "createbigcannons:log_cannon_end",
+    "createbigcannons:cannon_mount"
   ]
 }

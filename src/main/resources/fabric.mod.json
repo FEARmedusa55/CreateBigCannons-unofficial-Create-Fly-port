@@ -11,6 +11,9 @@
   "icon": "icon.png",
   "environment": "*",
   "accessWidener": "createbigcannons.classtweaker",
+  "mixins": [
+    "createbigcannons.mixins.json"
+  ],
   "entrypoints": {
     "main": [
       "rbasamoyai.createbigcannons.CreateBigCannons"

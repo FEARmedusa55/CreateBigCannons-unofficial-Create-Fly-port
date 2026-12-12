@@ -4,6 +4,9 @@ import com.zurrtum.create.client.AllModels;
 import com.zurrtum.create.client.foundation.block.connected.CTSpriteShifter;
 import com.zurrtum.create.client.foundation.block.connected.CTType;
 import com.zurrtum.create.client.infrastructure.model.CTModel;
+import com.zurrtum.create.api.behaviour.BlockEntityBehaviour;
+import com.zurrtum.create.foundation.blockEntity.SmartBlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.fabricmc.api.ClientModInitializer;
 import net.minecraft.world.level.block.Block;
 import rbasamoyai.createbigcannons.CreateBigCannons;
@@ -52,9 +55,19 @@ public class CreateBigCannonsClient implements ClientModInitializer {
                 CreateBigCannons.resource("block/" + texture + "_side_connected")))));
     }
 
+    @SuppressWarnings("unchecked")
+    private static <T extends SmartBlockEntity> void mountTooltip(BlockEntityType<T> type) {
+        BlockEntityBehaviour.addClient(type, be -> new CannonMountTooltip(be));
+    }
+
     @Override
     public void onInitializeClient() {
         BreechRenderers.load();
+        CannonMountRenderers.load();
+        PitchContraptionRendering.register();
+        BlockEntityRendererRegistry.register(CBCBlockEntities.CANNON_MOUNT,
+                context -> new PartsRenderer<>(CannonMountRenderers::mount));
+        mountTooltip(CBCBlockEntities.CANNON_MOUNT);
         AllModels.register(CBCBlocks.STEEL_SLIDING_BREECH, CTModel.of(new SlidingBreechCTBehaviour(
                 breechShift("steel_sliding_breech_side"), breechShift("steel_sliding_breech_side_hole"))));
         BlockEntityRendererRegistry.register(CBCBlockEntities.SLIDING_BREECH,

@@ -6,6 +6,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import rbasamoyai.createbigcannons.index.CBCBlockEntities;
 import rbasamoyai.createbigcannons.index.CBCBlocks;
+import rbasamoyai.createbigcannons.index.CBCContraptionTypes;
+import rbasamoyai.createbigcannons.index.CBCEntityTypes;
 
 public class CreateBigCannons implements ModInitializer {
     public static final String MOD_ID = "createbigcannons";
@@ -19,5 +21,7 @@ public class CreateBigCannons implements ModInitializer {
     public void onInitialize() {
         CBCBlocks.load();
         CBCBlockEntities.load();
+        CBCEntityTypes.load();
+        CBCContraptionTypes.load();
     }
 }

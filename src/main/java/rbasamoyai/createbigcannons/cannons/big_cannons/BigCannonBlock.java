@@ -21,6 +21,11 @@ public interface BigCannonBlock {
 
     BigCannonEnd getDefaultOpeningType();
 
+    /** Whether this section's end is open right now, which a breech can change. */
+    default BigCannonEnd getOpeningType(Level level, BlockState state, BlockPos pos) {
+        return this.getDefaultOpeningType();
+    }
+
     default boolean canConnectToSide(BlockState state, Direction face) {
         return this.getFacing(state).getAxis() == face.getAxis();
     }

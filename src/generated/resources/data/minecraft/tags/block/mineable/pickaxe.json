@@ -22,6 +22,7 @@
     "createbigcannons:bronze_sliding_breech",
     "createbigcannons:steel_sliding_breech",
     "createbigcannons:steel_screw_breech",
-    "createbigcannons:nethersteel_screw_breech"
+    "createbigcannons:nethersteel_screw_breech",
+    "createbigcannons:cannon_mount"
   ]
 }

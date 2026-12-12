@@ -9,7 +9,9 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import rbasamoyai.createbigcannons.cannon_control.cannon_mount.CannonMountBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -96,6 +98,20 @@ public class CBCBlocks {
             p -> new ScrewBreechBlock(p, CBCBigCannonMaterials.STEEL), STRONG().noOcclusion());
     public static final Block NETHERSTEEL_SCREW_BREECH = cannon("nethersteel_screw_breech",
             p -> new ScrewBreechBlock(p, CBCBigCannonMaterials.NETHERSTEEL), STRONG().noOcclusion());
+
+    public static final Block CANNON_MOUNT = machine("cannon_mount", CannonMountBlock::new,
+            BlockBehaviour.Properties.of().strength(2.0f, 6.0f).sound(SoundType.WOOD).noOcclusion()
+                    .isRedstoneConductor((state, level, pos) -> false));
+
+    private static Block machine(String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties) {
+        ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, CreateBigCannons.resource(name));
+        Block block = Registry.register(BuiltInRegistries.BLOCK, key, factory.apply(properties.setId(key)));
+        ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, CreateBigCannons.resource(name));
+        BlockItem item = new BlockItem(block, new Item.Properties().setId(itemKey).useBlockDescriptionPrefix());
+        item.registerBlocks(Item.BY_BLOCK, item);
+        ITEMS.add(Registry.register(BuiltInRegistries.ITEM, itemKey, item));
+        return block;
+    }
 
     private static BlockBehaviour.Properties METAL() {
         return BlockBehaviour.Properties.of().strength(5.0f, 6.0f).sound(SoundType.NETHERITE_BLOCK).requiresCorrectToolForDrops();

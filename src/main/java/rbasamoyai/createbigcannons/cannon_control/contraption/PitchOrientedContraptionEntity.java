@@ -1,0 +1,163 @@
+package rbasamoyai.createbigcannons.cannon_control.contraption;
+
+import com.zurrtum.create.catnip.math.VecHelper;
+import com.zurrtum.create.content.contraptions.Contraption;
+import com.zurrtum.create.content.contraptions.OrientedContraptionEntity;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.Explosion;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
+import rbasamoyai.createbigcannons.cannon_control.ControlPitchContraption;
+import rbasamoyai.createbigcannons.index.CBCEntityTypes;
+
+/** A contraption that pitches as well as turns, aimed by the block or entity that carries it. */
+public class PitchOrientedContraptionEntity extends OrientedContraptionEntity {
+    private BlockPos controllerPos;
+    private boolean updatesOwnRotation;
+
+    public PitchOrientedContraptionEntity(EntityType<? extends PitchOrientedContraptionEntity> type, Level level) {
+        super(type, level);
+    }
+
+    public static PitchOrientedContraptionEntity create(Level level, Contraption contraption, Direction initialOrientation,
+                                                        ControlPitchContraption.Block controller) {
+        PitchOrientedContraptionEntity entity = new PitchOrientedContraptionEntity(CBCEntityTypes.PITCH_ORIENTED_CONTRAPTION, level);
+        entity.setContraption(contraption);
+        entity.setInitialOrientation(initialOrientation);
+        entity.startAtInitialYaw();
+        entity.updatesOwnRotation = true;
+        entity.controllerPos = controller.getControllerBlockPos();
+        return entity;
+    }
+
+    @Override
+    protected void readAdditional(ValueInput view, boolean spawnPacket) {
+        super.readAdditional(view, spawnPacket);
+        view.read("ControllerRelative", BlockPos.CODEC)
+                .ifPresent(relative -> this.controllerPos = relative.offset(this.blockPosition()));
+        this.updatesOwnRotation = view.getBooleanOr("UpdatesOwnRotation", false);
+    }
+
+    @Override
+    protected void writeAdditional(ValueOutput view, boolean spawnPacket) {
+        super.writeAdditional(view, spawnPacket);
+        if (this.controllerPos != null) {
+            view.store("ControllerRelative", BlockPos.CODEC, this.controllerPos.subtract(this.blockPosition()));
+        }
+        view.putBoolean("UpdatesOwnRotation", this.updatesOwnRotation);
+        // the super method only writes horizontal orientations
+        view.store("InitialOrientation", Direction.CODEC, this.getInitialOrientation());
+    }
+
+    public @Nullable ControlPitchContraption getController() {
+        if (this.controllerPos != null) {
+            if (!this.level().isLoaded(this.controllerPos)) return null;
+            return this.level().getBlockEntity(this.controllerPos) instanceof ControlPitchContraption controller ? controller : null;
+        }
+        return this.getVehicle() instanceof ControlPitchContraption controller ? controller : null;
+    }
+
+    @Override
+    protected void tickContraption() {
+        super.tickContraption();
+
+        if (this.updatesOwnRotation) {
+            this.prevYaw = this.yaw;
+            this.prevPitch = this.pitch;
+            this.xRotO = this.getXRot();
+            this.yRotO = this.getYRot();
+        }
+
+        this.contraption.anchor = this.blockPosition();
+        Level level = this.level();
+        if (this.contraption instanceof AbstractMountedCannonContraption mounted) mounted.tick(level, this);
+
+        ControlPitchContraption controller = this.getController();
+        if (controller == null) {
+            if (!level.isClientSide()) this.disassemble();
+            return;
+        }
+        if (!controller.isAttachedTo(this)) {
+            controller.attach(this);
+            if (level.isClientSide()) this.setPos(this.getX(), this.getY(), this.getZ());
+        }
+    }
+
+    public float maximumDepression() {
+        ControlPitchContraption controller = this.getController();
+        return controller != null ? controller.maximumDepression() : 90f;
+    }
+
+    public float maximumElevation() {
+        ControlPitchContraption controller = this.getController();
+        return controller != null ? controller.maximumElevation() : 90f;
+    }
+
+    @Override
+    protected void onContraptionStalled() {
+        ControlPitchContraption controller = this.getController();
+        if (controller != null) controller.onStall();
+        super.onContraptionStalled();
+    }
+
+    @Override
+    public ContraptionRotationState getRotationState() {
+        return new CBCContraptionRotationState(this);
+    }
+
+    @Override
+    protected boolean updateOrientation(boolean rotationLock, boolean wasStalled, Entity riding, boolean isOnCoupling) {
+        return false;
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        float yawBefore = this.yaw;
+        super.onSyncedDataUpdated(key);
+        this.yaw = yawBefore;
+    }
+
+    @Override
+    public Vec3 applyRotation(Vec3 localPos, float partialTicks) {
+        localPos = VecHelper.rotate(localPos, this.getViewXRot(partialTicks), this.pitchAxis());
+        localPos = VecHelper.rotate(localPos, this.getViewYRot(partialTicks), Direction.Axis.Y);
+        localPos = VecHelper.rotate(localPos, this.getInitialYaw(), Direction.Axis.Y);
+        return localPos;
+    }
+
+    @Override
+    public Vec3 reverseRotation(Vec3 localPos, float partialTicks) {
+        localPos = VecHelper.rotate(localPos, -this.getInitialYaw(), Direction.Axis.Y);
+        localPos = VecHelper.rotate(localPos, -this.getViewYRot(partialTicks), Direction.Axis.Y);
+        localPos = VecHelper.rotate(localPos, -this.getViewXRot(partialTicks), this.pitchAxis());
+        return localPos;
+    }
+
+    private Direction.Axis pitchAxis() {
+        return this.getInitialOrientation().getAxis() == Direction.Axis.X ? Direction.Axis.Z : Direction.Axis.X;
+    }
+
+    public boolean canBeTurnedByController(ControlPitchContraption control) {
+        return this.contraption instanceof AbstractMountedCannonContraption cannon && cannon.canBeTurnedByController(control);
+    }
+
+    @Override
+    public Vec3 getDismountLocationForPassenger(LivingEntity passenger) {
+        Vec3 fallback = super.getDismountLocationForPassenger(passenger);
+        ControlPitchContraption controller = this.getController();
+        return controller != null ? controller.getDismountPositionForContraption(this) : fallback;
+    }
+
+    @Override
+    public boolean ignoreExplosion(Explosion explosion) {
+        return true;
+    }
+}
