@@ -4,6 +4,7 @@
   "package": "rbasamoyai.createbigcannons.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "ContraptionColliderMixin",
     "KineticBlockEntityMixin",
     "KineticNetworkMixin",
     "RotationPropagatorMixin"

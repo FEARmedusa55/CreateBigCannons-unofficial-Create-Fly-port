@@ -1,5 +1,6 @@
 package rbasamoyai.createbigcannons.cannon_control.contraption;
 
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.Vec3;
 import java.util.HashMap;
 import java.util.Map;
@@ -71,6 +72,14 @@ public class MountedBigCannonContraption extends AbstractMountedCannonContraptio
         this.initialOrientation = frontIsOpen ? positive : positive.getOpposite();
         this.startPos = (frontIsOpen ? back.endPos : front.endPos).subtract(pos);
         this.cannonMaterial = material;
+        for (BlockPos section : sections) {
+            if (level.getBlockEntity(section) instanceof IBigCannonBlockEntity cannon
+                    && IBigCannonBlockEntity.isLoaderPart(cannon.cannonBehavior().block().state())) {
+                throw new AssemblyException(Component.translatable(
+                        "exception.createbigcannons.cannon_mount.cannonLoaderInsideDuringAssembly",
+                        section.getX(), section.getY(), section.getZ()));
+            }
+        }
         this.anchor = pos;
         this.bounds = new AABB(BlockPos.ZERO);
         for (BlockPos section : sections) {

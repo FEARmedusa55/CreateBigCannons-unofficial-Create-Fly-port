@@ -1,5 +1,6 @@
 package rbasamoyai.createbigcannons.index;
 
+import rbasamoyai.createbigcannons.cannon_loading.CannonLoaderBlockEntity;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -37,6 +38,10 @@ public class CBCBlockEntities {
             BuiltInRegistries.BLOCK_ENTITY_TYPE, CreateBigCannons.resource("fuzed_block"),
             FabricBlockEntityTypeBuilder.create(FuzedBlockEntity::new,
                     CBCBlocks.HE_SHELL, CBCBlocks.SHRAPNEL_SHELL, CBCBlocks.AP_SHELL).build());
+
+    public static final BlockEntityType<CannonLoaderBlockEntity> CANNON_LOADER = Registry.register(
+            BuiltInRegistries.BLOCK_ENTITY_TYPE, CreateBigCannons.resource("cannon_loader"),
+            FabricBlockEntityTypeBuilder.create(CannonLoaderBlockEntity::new, CBCBlocks.CANNON_LOADER).build());
 
     public static void load() {
     }

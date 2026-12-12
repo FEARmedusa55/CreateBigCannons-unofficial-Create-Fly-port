@@ -1,5 +1,9 @@
 package rbasamoyai.createbigcannons.client;
 
+import com.zurrtum.create.client.foundation.blockEntity.behaviour.tooltip.LinearActuatorTooltipBehaviour;
+import com.zurrtum.create.client.content.kinetics.base.ShaftRenderer;
+import com.zurrtum.create.client.content.kinetics.base.SingleAxisRotatingVisual;
+import com.zurrtum.create.client.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import rbasamoyai.createbigcannons.index.CBCEntityTypes;
 import com.zurrtum.create.client.AllModels;
@@ -83,6 +87,12 @@ public class CreateBigCannonsClient implements ClientModInitializer {
         BlockEntityRendererRegistry.register(CBCBlockEntities.CANNON_MOUNT,
                 context -> new PartsRenderer<>(CannonMountRenderers::mount));
         mountTooltip(CBCBlockEntities.CANNON_MOUNT);
+        net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(CBCBlockEntities.CANNON_LOADER, ShaftRenderer::new);
+        SimpleBlockEntityVisualizer.builder(CBCBlockEntities.CANNON_LOADER)
+                .factory(SingleAxisRotatingVisual::shaft)
+                .skipVanillaRender(be -> true)
+                .apply();
+        BlockEntityBehaviour.addClient(CBCBlockEntities.CANNON_LOADER, LinearActuatorTooltipBehaviour::new);
         AllModels.register(CBCBlocks.STEEL_SLIDING_BREECH, CTModel.of(new SlidingBreechCTBehaviour(
                 breechShift("steel_sliding_breech_side"), breechShift("steel_sliding_breech_side_hole"))));
         BlockEntityRendererRegistry.register(CBCBlockEntities.SLIDING_BREECH,

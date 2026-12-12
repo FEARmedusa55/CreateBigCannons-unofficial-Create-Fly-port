@@ -40,6 +40,8 @@ public final class CBCDefaults {
     public static final int PROXIMITY_FUZE_SCALE = 5;
     public static final double PROXIMITY_FUZE_SPACING = 1.5;
 
+    public static final int MAX_LOADER_LENGTH = 64;
+
     private CBCDefaults() {
     }
 }

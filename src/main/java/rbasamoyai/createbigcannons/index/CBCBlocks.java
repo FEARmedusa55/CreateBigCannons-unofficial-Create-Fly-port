@@ -1,5 +1,7 @@
 package rbasamoyai.createbigcannons.index;
 
+import rbasamoyai.createbigcannons.cannon_loading.LoaderHeadBlock;
+import rbasamoyai.createbigcannons.cannon_loading.CannonLoaderBlock;
 import net.minecraft.tags.TagKey;
 import rbasamoyai.createbigcannons.equipment.manual_loading.RamRodItem;
 import rbasamoyai.createbigcannons.equipment.manual_loading.WormItem;
@@ -115,6 +117,14 @@ public class CBCBlocks {
             BlockBehaviour.Properties.of().strength(2.0f, 6.0f).sound(SoundType.WOOD).noOcclusion()
                     .isRedstoneConductor((state, level, pos) -> false));
 
+    public static final Block CANNON_LOADER = machine("cannon_loader", CannonLoaderBlock::new,
+            BlockBehaviour.Properties.of().strength(2.0f, 6.0f).sound(SoundType.WOOD).noOcclusion()
+                    .isRedstoneConductor((state, level, pos) -> false));
+    public static final Block RAM_HEAD = machine("ram_head", LoaderHeadBlock::ram,
+            BlockBehaviour.Properties.of().strength(1.5f).sound(SoundType.WOOD).noOcclusion());
+    public static final Block WORM_HEAD = machine("worm_head", LoaderHeadBlock::worm,
+            BlockBehaviour.Properties.of().strength(1.5f).sound(SoundType.METAL).noOcclusion());
+
     public static final Block POWDER_CHARGE = machine("powder_charge", PowderChargeBlock::new,
             BlockBehaviour.Properties.of().instabreak().sound(SoundType.WOOL));
     public static final Block SOLID_SHOT = machine("solid_shot",
@@ -209,6 +219,7 @@ public class CBCBlocks {
         item("timed_fuze", TimedFuzeItem::new, new Item.Properties().component(CBCDataComponents.FUZE_TIMER, 20));
         item("proximity_fuze", ProximityFuzeItem::new,
                 new Item.Properties().component(CBCDataComponents.DETONATION_DISTANCE, 1));
+        BlockStressValues.IMPACTS.register(CANNON_LOADER, () -> 4.0);
         BlockStressValues.IMPACTS.register(CAST_IRON_SLIDING_BREECH, () -> 16.0);
         BlockStressValues.IMPACTS.register(BRONZE_SLIDING_BREECH, () -> 12.0);
         BlockStressValues.IMPACTS.register(STEEL_SLIDING_BREECH, () -> 32.0);

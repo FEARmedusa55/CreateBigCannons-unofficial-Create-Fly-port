@@ -1,5 +1,6 @@
 package rbasamoyai.createbigcannons;
 
+import net.minecraft.world.item.ItemStack;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.minecraft.world.level.block.Block;
 import rbasamoyai.createbigcannons.cannons.big_cannons.IBigCannonBlockEntity;
@@ -38,6 +39,10 @@ public class CreateBigCannons implements ModInitializer {
             if (!level.isClientSide() && blockEntity instanceof IBigCannonBlockEntity cannon
                     && cannon.cannonBehavior().block().state().getBlock() instanceof BigCannonMunitionBlock munition) {
                 Block.popResource(level, pos, munition.getExtractedItem(cannon.cannonBehavior().block(), level.registryAccess()));
+                cannon.cannonBehavior().removeBlock();
+            } else if (!level.isClientSide() && blockEntity instanceof IBigCannonBlockEntity cannon
+                    && IBigCannonBlockEntity.isLoaderPart(cannon.cannonBehavior().block().state())) {
+                Block.popResource(level, pos, new ItemStack(cannon.cannonBehavior().block().state().getBlock()));
                 cannon.cannonBehavior().removeBlock();
             }
             return true;

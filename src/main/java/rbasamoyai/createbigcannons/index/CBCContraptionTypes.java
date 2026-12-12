@@ -1,5 +1,6 @@
 package rbasamoyai.createbigcannons.index;
 
+import rbasamoyai.createbigcannons.cannon_loading.CannonLoadingContraption;
 import com.zurrtum.create.api.contraption.ContraptionType;
 import com.zurrtum.create.api.registry.CreateRegistries;
 import net.minecraft.core.Registry;
@@ -9,6 +10,9 @@ import rbasamoyai.createbigcannons.cannon_control.contraption.MountedBigCannonCo
 public class CBCContraptionTypes {
     public static final ContraptionType MOUNTED_CANNON = Registry.register(CreateRegistries.CONTRAPTION_TYPE,
             CreateBigCannons.resource("mounted_cannon"), new ContraptionType(MountedBigCannonContraption::new));
+
+    public static final ContraptionType CANNON_LOADER = Registry.register(CreateRegistries.CONTRAPTION_TYPE,
+            CreateBigCannons.resource("cannon_loader"), new ContraptionType(CannonLoadingContraption::new));
 
     public static void load() {
     }
