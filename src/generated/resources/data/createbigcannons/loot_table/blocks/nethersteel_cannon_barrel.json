@@ -2,18 +2,17 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "bonus_rolls": 0.0,
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
+          "name": "createbigcannons:nethersteel_nugget",
+          "modifier": [
             {
               "add": false,
               "count": 10.0,
-              "function": "minecraft:set_count"
+              "type": "minecraft:set_count"
             }
-          ],
-          "name": "createbigcannons:nethersteel_nugget"
+          ]
         }
       ],
       "rolls": 1.0

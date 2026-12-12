@@ -1,23 +1,21 @@
 package rbasamoyai.createbigcannons.cannons;
 
+import com.zurrtum.create.api.behaviour.BlockEntityBehaviour;
+import com.zurrtum.create.foundation.blockEntity.SmartBlockEntity;
 import java.util.EnumSet;
-import java.util.Objects;
+import java.util.List;
 import java.util.Set;
-
-import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
-import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
-
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.StringTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
-public abstract class CannonBehavior extends BlockEntityBehaviour {
+
+
+
+public abstract class CannonBehavior extends BlockEntityBehaviour<SmartBlockEntity> {
 
 	protected final Set<Direction> connectedTowards = EnumSet.noneOf(Direction.class);
 	protected final Set<Direction> weldedTowards = EnumSet.noneOf(Direction.class);
@@ -90,64 +88,35 @@ public abstract class CannonBehavior extends BlockEntityBehaviour {
 	}
 
 	@Override
-	public void write(CompoundTag nbt, HolderLookup.Provider registries, boolean clientPacket) {
+	public void write(ValueOutput view, boolean clientPacket) {
 		if (this.currentFacing != null) {
-			nbt.putString("Facing", this.currentFacing.getSerializedName());
+			view.putString("Facing", this.currentFacing.getSerializedName());
 		}
-
-		ListTag connectionTag = new ListTag();
-		this.connectedTowards.stream()
-			.map(Direction::getSerializedName)
-			.map(StringTag::valueOf)
-			.forEach(connectionTag::add);
-		nbt.put("Connections", connectionTag);
-
-		ListTag weldsTag = new ListTag();
-		this.weldedTowards.stream()
-			.map(Direction::getSerializedName)
-			.map(StringTag::valueOf)
-			.forEach(weldsTag::add);
-		nbt.put("Welds", weldsTag);
-
-		super.write(nbt, registries, clientPacket);
+		view.store("Connections", Direction.CODEC.listOf(), List.copyOf(this.connectedTowards));
+		view.store("Welds", Direction.CODEC.listOf(), List.copyOf(this.weldedTowards));
+		super.write(view, clientPacket);
 	}
 
 	@Override
-	public void read(CompoundTag nbt, HolderLookup.Provider registries, boolean clientPacket) {
-        this.protectedFromSurroundingRemovals = true;
-		this.currentFacing = nbt.contains("Facing") ? Direction.byName(nbt.getString("Facing")) : null;
-
-		boolean updateFlag = false;
-		Set<Direction> oldConnected = EnumSet.noneOf(Direction.class);
-		oldConnected.addAll(this.connectedTowards);
-
+	public void read(ValueInput view, boolean clientPacket) {
+		this.protectedFromSurroundingRemovals = true;
+		this.currentFacing = view.getString("Facing").map(Direction::byName).orElse(null);
+		Set<Direction> before = EnumSet.noneOf(Direction.class);
+		before.addAll(this.connectedTowards);
+		before.addAll(this.weldedTowards);
 		this.connectedTowards.clear();
-		ListTag connectionTag = nbt.getList("Connections", Tag.TAG_STRING);
-		connectionTag.stream()
-			.map(Tag::getAsString)
-			.map(Direction::byName)
-			.filter(Objects::nonNull)
-			.forEach(this.connectedTowards::add);
-
-		Set<Direction> oldWelded = EnumSet.noneOf(Direction.class);
-		oldConnected.addAll(this.weldedTowards);
-
+		view.read("Connections", Direction.CODEC.listOf()).ifPresent(this.connectedTowards::addAll);
 		this.weldedTowards.clear();
-		ListTag weldsTag = nbt.getList("Welds", Tag.TAG_STRING);
-		weldsTag.stream()
-			.map(Tag::getAsString)
-			.map(Direction::byName)
-			.filter(Objects::nonNull)
-			.forEach(this.weldedTowards::add);
-
-		if (clientPacket && (!oldConnected.equals(this.connectedTowards) || !oldWelded.equals(this.weldedTowards))) {
-			if (this.getWorld() != null) {
-				BlockState blockState = this.blockEntity.getBlockState();
-				this.getWorld().sendBlockUpdated(this.getPos(), blockState, blockState, 8);
-			}
+		view.read("Welds", Direction.CODEC.listOf()).ifPresent(this.weldedTowards::addAll);
+		Set<Direction> after = EnumSet.noneOf(Direction.class);
+		after.addAll(this.connectedTowards);
+		after.addAll(this.weldedTowards);
+		// connected textures are part of the chunk mesh, so redraw when connections change
+		if (clientPacket && !before.equals(after) && this.getLevel() != null) {
+			BlockState blockState = this.blockEntity.getBlockState();
+			this.getLevel().sendBlockUpdated(this.getPos(), blockState, blockState, 8);
 		}
-
-		super.read(nbt, registries, clientPacket);
+		super.read(view, clientPacket);
 	}
 
 	public void setWelded(Direction face, boolean welded) {
@@ -161,10 +130,6 @@ public abstract class CannonBehavior extends BlockEntityBehaviour {
 	public boolean isWelded() { return !this.weldedTowards.isEmpty(); }
 	public boolean isWeldedOn(Direction dir) { return this.weldedTowards.contains(dir); }
 
-	public boolean canConnectToSide(Direction face) {
-		BlockState state = this.blockEntity.getBlockState();
-		return state.getBlock() instanceof CannonContraptionProviderBlock cBlock && cBlock.canConnectToSide(state, face);
-	}
 
     public boolean isProtectedFromSurroundingRemovals() { return this.protectedFromSurroundingRemovals; }
 

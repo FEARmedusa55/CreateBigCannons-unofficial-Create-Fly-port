@@ -1,3 +1,17 @@
+> [!IMPORTANT]
+> **This is an unofficial Minecraft 26.3 (Fabric / Create Fly) port, made with AI.**
+> The porting work (code changes, data conversion and test runs) was done by **Claude**, an AI model by
+> Anthropic, directed by the owner of this repository. Treat the code as AI-written: it has not had a
+> line-by-line human review.
+>
+> It is not made or endorsed by the original authors. Please report problems with this port here, not to them.
+>
+> - **Started from:** [Cannoneers-of-Create/CreateBigCannons](https://github.com/Cannoneers-of-Create/CreateBigCannons), branch `create-v6-1.21.1`
+> - **Status: unfinished. You cannot fire a cannon yet.** Only cannon chambers, barrels and breech ends are ported: they place, join and break.
+> - **Layout:** `src/` is the ported code; `reference/` holds the original code and data still to be ported
+> - **License:** MIT for code, CC BY-NC-SA 4.0 for art, as before (see `LICENSE.md`)
+> - **Modified:** December 2026
+
 # Create Big Cannons
 
 [![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/cannoneers-of-create/CreateBigCannons/build.yml)](../../actions/workflows/build.yml)

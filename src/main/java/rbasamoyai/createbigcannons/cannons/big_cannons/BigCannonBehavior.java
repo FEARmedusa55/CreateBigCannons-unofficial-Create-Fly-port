@@ -1,106 +1,73 @@
 package rbasamoyai.createbigcannons.cannons.big_cannons;
 
+import com.zurrtum.create.api.behaviour.BlockEntityBehaviour;
+import com.zurrtum.create.foundation.blockEntity.SmartBlockEntity;
+import com.zurrtum.create.foundation.blockEntity.behaviour.BehaviourType;
 import java.util.Optional;
 import java.util.function.Predicate;
-
-import javax.annotation.Nonnull;
-
-import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
-import com.simibubi.create.foundation.blockEntity.behaviour.BehaviourType;
-
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtUtils;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import rbasamoyai.createbigcannons.cannons.CannonBehavior;
-import rbasamoyai.createbigcannons.munitions.big_cannon.BigCannonMunitionBlock;
 
+/** A barrel section's connections, plus whatever block has been loaded into it. */
 public class BigCannonBehavior extends CannonBehavior {
+    public static final BehaviourType<BigCannonBehavior> TYPE = new BehaviourType<>();
+    public static final StructureBlockInfo EMPTY = new StructureBlockInfo(BlockPos.ZERO, Blocks.AIR.defaultBlockState(), null);
 
-	public static final BehaviourType<?> TYPE = new BehaviourType<>();
+    protected Optional<StructureBlockInfo> containedBlockInfo = Optional.empty();
+    protected final Predicate<StructureBlockInfo> predicate;
 
-	public static final StructureBlockInfo EMPTY = new StructureBlockInfo(BlockPos.ZERO, Blocks.AIR.defaultBlockState(), null);
+    public BigCannonBehavior(SmartBlockEntity be, Predicate<StructureBlockInfo> predicate) {
+        super(be);
+        this.predicate = predicate;
+    }
 
-	protected Optional<StructureBlockInfo> containedBlockInfo = Optional.empty();
-	protected Predicate<StructureBlockInfo> predicate;
+    public StructureBlockInfo block() {
+        return this.containedBlockInfo.orElse(EMPTY);
+    }
 
-	public BigCannonBehavior(SmartBlockEntity te, Predicate<StructureBlockInfo> predicate) {
-		super(te);
-		this.predicate = predicate;
-	}
+    public boolean canLoadBlock(StructureBlockInfo info) {
+        return this.predicate.test(info);
+    }
 
-	@Nonnull
-	public StructureBlockInfo block() {
-		return this.containedBlockInfo.orElse(EMPTY);
-	}
+    public boolean tryLoadingBlock(StructureBlockInfo info) {
+        if (!this.canLoadBlock(info)) return false;
+        this.loadBlock(info);
+        return true;
+    }
 
-	public boolean tryLoadingBlock(StructureBlockInfo info) {
-		if (!this.canLoadBlock(info)) return false;
-		this.loadBlock(info);
-		return true;
-	}
+    public void loadBlock(StructureBlockInfo info) {
+        this.containedBlockInfo = Optional.ofNullable(info);
+    }
 
-	@Override
-	protected void onRotate(Direction.Axis rotationAxis, Rotation rotation) {
-		if (this.containedBlockInfo.isPresent()) {
-			StructureBlockInfo oldInfo = this.containedBlockInfo.get();
-			if (oldInfo.state().getBlock() instanceof BigCannonMunitionBlock mblock) {
-				this.loadBlock(new StructureBlockInfo(oldInfo.pos(), mblock.onCannonRotate(oldInfo.state(), rotationAxis, rotation), oldInfo.nbt()));
-			}
-			this.blockEntity.setChanged();
-		}
-		super.onRotate(rotationAxis, rotation);
-	}
-
-	@Override
-	public void write(CompoundTag nbt, HolderLookup.Provider registries, boolean spawnPacket) {
-		super.write(nbt, registries, spawnPacket);
-		if (this.containedBlockInfo.isPresent()) {
-			StructureBlockInfo blockInfo = this.containedBlockInfo.get();
-			if (!blockInfo.state().isAir()) {
-				nbt.putLong("Pos", blockInfo.pos().asLong());
-				nbt.put("State", NbtUtils.writeBlockState(blockInfo.state()));
-				if (blockInfo.nbt() != null) {
-					nbt.put("Data", blockInfo.nbt());
-				}
-			}
-		}
-	}
-
-    @Override
-    public void writeSafe(CompoundTag nbt, HolderLookup.Provider registries) {
-        super.write(nbt, registries, false);
+    public void removeBlock() {
+        this.loadBlock(null);
     }
 
     @Override
-	public void read(CompoundTag nbt, HolderLookup.Provider registries, boolean clientPacket) {
-		super.read(nbt, registries, clientPacket);
-		BlockPos pos = BlockPos.of(nbt.getLong("Pos"));
-		BlockState state = NbtUtils.readBlockState(this.blockEntity.blockHolderGetter(), nbt.getCompound("State"));
-		CompoundTag tag = nbt.contains("Data") ? nbt.getCompound("Data") : null;
-		this.containedBlockInfo = Optional.of(new StructureBlockInfo(pos, state, tag));
-	}
+    public void write(ValueOutput view, boolean clientPacket) {
+        super.write(view, clientPacket);
+        this.containedBlockInfo.filter(info -> !info.state().isAir()).ifPresent(info -> {
+            view.putLong("Pos", info.pos().asLong());
+            view.store("State", BlockState.CODEC, info.state());
+            if (info.nbt() != null) view.store("Data", CompoundTag.CODEC, info.nbt());
+        });
+    }
 
-	public boolean canLoadBlock(StructureBlockInfo info) {
-		return this.predicate.test(info);
-	}
+    @Override
+    public void read(ValueInput view, boolean clientPacket) {
+        super.read(view, clientPacket);
+        this.containedBlockInfo = view.read("State", BlockState.CODEC).map(state -> new StructureBlockInfo(
+                BlockPos.of(view.getLongOr("Pos", 0)), state, view.read("Data", CompoundTag.CODEC).orElse(null)));
+    }
 
-	public void loadBlock(StructureBlockInfo info) {
-		this.containedBlockInfo = Optional.ofNullable(info);
-	}
-
-	public void removeBlock() {
-		this.loadBlock(null);
-	}
-
-	@Override
-	public BehaviourType<?> getType() {
-		return TYPE;
-	}
-
+    @Override
+    public BehaviourType<?> getType() {
+        return TYPE;
+    }
 }

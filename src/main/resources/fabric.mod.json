@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "createbigcannons",
+  "version": "${version}",
+  "name": "Create Big Cannons (unofficial Create Fly port)",
+  "description": "Artillery engineering comes to Create. Unofficial 26.3 Fabric port, unfinished.",
+  "authors": [
+    "rbasamoyai"
+  ],
+  "license": "MIT and CC-BY-NC-SA-4.0",
+  "icon": "icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "rbasamoyai.createbigcannons.CreateBigCannons"
+    ],
+    "client": [
+      "rbasamoyai.createbigcannons.client.CreateBigCannonsClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": ">=26.3- <26.4-",
+    "fabric-api": "*",
+    "create": ">=6.0.9-3 <6.1.0",
+    "ritchiesprojectilelib": ">=2.1.2"
+  }
+}
