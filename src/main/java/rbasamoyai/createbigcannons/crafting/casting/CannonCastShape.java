@@ -9,4 +9,6 @@ public record CannonCastShape(String id, int diameter, boolean texturesCanConnec
     public static final CannonCastShape LARGE = new CannonCastShape("large", 18, true);
     public static final CannonCastShape VERY_LARGE = new CannonCastShape("very_large", 20, true);
     public static final CannonCastShape CANNON_END = new CannonCastShape("cannon_end", 16, true);
+    public static final CannonCastShape SLIDING_BREECH = new CannonCastShape("sliding_breech", 16, true);
+    public static final CannonCastShape SCREW_BREECH = new CannonCastShape("screw_breech", 16, false);
 }

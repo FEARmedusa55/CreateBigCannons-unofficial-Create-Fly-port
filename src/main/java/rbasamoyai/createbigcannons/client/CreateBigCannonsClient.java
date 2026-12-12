@@ -7,6 +7,9 @@ import com.zurrtum.create.client.infrastructure.model.CTModel;
 import net.fabricmc.api.ClientModInitializer;
 import net.minecraft.world.level.block.Block;
 import rbasamoyai.createbigcannons.CreateBigCannons;
+import rbasamoyai.createbigcannons.index.CBCBlockEntities;
+import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
+import com.zurrtum.create.client.foundation.block.connected.CTSpriteShiftEntry;
 import rbasamoyai.createbigcannons.index.CBCBlocks;
 
 public class CreateBigCannonsClient implements ClientModInitializer {
@@ -25,6 +28,24 @@ public class CreateBigCannonsClient implements ClientModInitializer {
         }
     };
 
+    /** The same four cases laid out two by two, as Create's vertical type has them. */
+    private static final CTType BREECH = new CTType(CreateBigCannons.resource("breech"), 4, CTType.VERTICAL) {
+        @Override
+        public int getTextureIndex(int context) {
+            return CANNON.getTextureIndex(context);
+        }
+
+        @Override
+        public boolean replaceOriginal() {
+            return true;
+        }
+    };
+
+    private static CTSpriteShiftEntry breechShift(String name) {
+        return CTSpriteShifter.getCT(BREECH, CreateBigCannons.resource("block/sliding_breech/" + name),
+                CreateBigCannons.resource("block/sliding_breech/" + name + "_connected"));
+    }
+
     private static void connected(Block block, String texture) {
         AllModels.register(block, CTModel.of(new CannonCTBehaviour(CTSpriteShifter.getCT(CANNON,
                 CreateBigCannons.resource("block/" + texture + "_side"),
@@ -33,6 +54,13 @@ public class CreateBigCannonsClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        BreechRenderers.load();
+        AllModels.register(CBCBlocks.STEEL_SLIDING_BREECH, CTModel.of(new SlidingBreechCTBehaviour(
+                breechShift("steel_sliding_breech_side"), breechShift("steel_sliding_breech_side_hole"))));
+        BlockEntityRendererRegistry.register(CBCBlockEntities.SLIDING_BREECH,
+                context -> new PartsRenderer<>(BreechRenderers::sliding));
+        BlockEntityRendererRegistry.register(CBCBlockEntities.SCREW_BREECH,
+                context -> new PartsRenderer<>(BreechRenderers::screw));
         connected(CBCBlocks.STEEL_CANNON_BARREL, "cannon_barrel/steel_cannon_barrel");
         connected(CBCBlocks.BUILT_UP_STEEL_CANNON_BARREL, "cannon_barrel/built_up_steel_cannon_barrel");
         connected(CBCBlocks.STEEL_CANNON_CHAMBER, "cannon_chamber/steel_cannon_chamber");

@@ -54,12 +54,15 @@ class CannonCTBehaviour extends ConnectedTextureBehaviour.Base {
         return be.cannonBehavior().isConnectedTo(towards) || otherBe.cannonBehavior().isConnectedTo(towards.getOpposite());
     }
 
+    /** A barrel pointing the positive way has its texture's up and down the other way round. */
+    protected boolean flipped(BigCannonBlock cannon, BlockState state) {
+        return cannon.getFacing(state).getAxisDirection() == Direction.AxisDirection.POSITIVE;
+    }
+
     @Override
     public int buildContext(BlockAndTintGetter reader, BlockPos pos, BlockState state, Direction face, CTType type) {
         int context = super.buildContext(reader, pos, state, face, type);
-        // a barrel pointing the positive way has its texture's up and down the other way round
-        if (state.getBlock() instanceof BigCannonBlock cannon
-                && cannon.getFacing(state).getAxisDirection() == Direction.AxisDirection.POSITIVE) {
+        if (state.getBlock() instanceof BigCannonBlock cannon && this.flipped(cannon, state)) {
             boolean up = (context & CTType.UP_FLAG) != 0;
             boolean down = (context & CTType.DOWN_FLAG) != 0;
             context = (down ? CTType.UP_FLAG : 0) | (up ? CTType.DOWN_FLAG : 0);

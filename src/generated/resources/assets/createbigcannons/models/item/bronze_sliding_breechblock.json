@@ -4,6 +4,7 @@
     "bottom": "createbigcannons:block/sliding_breech/bronze_sliding_breech_breechblock_bottom",
     "end": "createbigcannons:block/sliding_breech/bronze_sliding_breech_breechblock_end",
     "side": "createbigcannons:block/sliding_breech/bronze_sliding_breech_breechblock_side",
-    "top": "createbigcannons:block/sliding_breech/bronze_sliding_breech_breechblock_top"
+    "top": "createbigcannons:block/sliding_breech/bronze_sliding_breech_breechblock_top",
+    "particle": "createbigcannons:block/sliding_breech/bronze_sliding_breech_breechblock_bottom"
   }
 }

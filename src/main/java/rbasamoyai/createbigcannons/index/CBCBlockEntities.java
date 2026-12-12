@@ -5,6 +5,8 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import rbasamoyai.createbigcannons.CreateBigCannons;
+import rbasamoyai.createbigcannons.cannons.big_cannons.breeches.screw_breech.ScrewBreechBlockEntity;
+import rbasamoyai.createbigcannons.cannons.big_cannons.breeches.sliding_breech.SlidingBreechBlockEntity;
 import rbasamoyai.createbigcannons.cannons.big_cannons.BigCannonBlockEntity;
 import rbasamoyai.createbigcannons.cannons.big_cannons.cannon_end.BigCannonEndBlockEntity;
 
@@ -16,6 +18,14 @@ public class CBCBlockEntities {
     public static final BlockEntityType<BigCannonEndBlockEntity> CANNON_END = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
             CreateBigCannons.resource("cannon_end"), FabricBlockEntityTypeBuilder.create(BigCannonEndBlockEntity::new,
                     CBCBlocks.LOG_CANNON_END, CBCBlocks.WROUGHT_IRON_CANNON_END, CBCBlocks.CAST_IRON_CANNON_END, CBCBlocks.BRONZE_CANNON_END).build());
+
+    public static final BlockEntityType<SlidingBreechBlockEntity> SLIDING_BREECH = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
+            CreateBigCannons.resource("sliding_breech"), FabricBlockEntityTypeBuilder.create(SlidingBreechBlockEntity::new,
+                    CBCBlocks.CAST_IRON_SLIDING_BREECH, CBCBlocks.BRONZE_SLIDING_BREECH, CBCBlocks.STEEL_SLIDING_BREECH).build());
+
+    public static final BlockEntityType<ScrewBreechBlockEntity> SCREW_BREECH = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
+            CreateBigCannons.resource("screw_breech"), FabricBlockEntityTypeBuilder.create(ScrewBreechBlockEntity::new,
+                    CBCBlocks.STEEL_SCREW_BREECH, CBCBlocks.NETHERSTEEL_SCREW_BREECH).build());
 
     public static void load() {
     }

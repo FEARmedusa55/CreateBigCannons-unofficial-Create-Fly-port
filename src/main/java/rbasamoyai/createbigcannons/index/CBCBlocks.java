@@ -14,6 +14,9 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import rbasamoyai.createbigcannons.CreateBigCannons;
+import rbasamoyai.createbigcannons.cannons.big_cannons.breeches.sliding_breech.SlidingBreechBlock;
+import rbasamoyai.createbigcannons.cannons.big_cannons.breeches.screw_breech.ScrewBreechBlock;
+import com.zurrtum.create.api.stress.BlockStressValues;
 import rbasamoyai.createbigcannons.cannons.big_cannons.BigCannonBlockItem;
 import rbasamoyai.createbigcannons.cannons.big_cannons.BigCannonTubeBlock;
 import rbasamoyai.createbigcannons.cannons.big_cannons.cannon_end.BigCannonEndBlock;
@@ -83,6 +86,17 @@ public class CBCBlocks {
             p -> BigCannonTubeBlock.veryLarge(p, CBCBigCannonMaterials.NETHERSTEEL),
             STRONG());
 
+    public static final Block CAST_IRON_SLIDING_BREECH = cannon("cast_iron_sliding_breech",
+            p -> new SlidingBreechBlock(p, CBCBigCannonMaterials.CAST_IRON), METAL().noOcclusion());
+    public static final Block BRONZE_SLIDING_BREECH = cannon("bronze_sliding_breech",
+            p -> new SlidingBreechBlock(p, CBCBigCannonMaterials.BRONZE), METAL().noOcclusion());
+    public static final Block STEEL_SLIDING_BREECH = cannon("steel_sliding_breech",
+            p -> new SlidingBreechBlock(p, CBCBigCannonMaterials.STEEL), STRONG().noOcclusion());
+    public static final Block STEEL_SCREW_BREECH = cannon("steel_screw_breech",
+            p -> new ScrewBreechBlock(p, CBCBigCannonMaterials.STEEL), STRONG().noOcclusion());
+    public static final Block NETHERSTEEL_SCREW_BREECH = cannon("nethersteel_screw_breech",
+            p -> new ScrewBreechBlock(p, CBCBigCannonMaterials.NETHERSTEEL), STRONG().noOcclusion());
+
     private static BlockBehaviour.Properties METAL() {
         return BlockBehaviour.Properties.of().strength(5.0f, 6.0f).sound(SoundType.NETHERITE_BLOCK).requiresCorrectToolForDrops();
     }
@@ -114,6 +128,11 @@ public class CBCBlocks {
         for (String name : new String[]{"cast_iron_nugget", "bronze_scrap", "steel_scrap", "nethersteel_nugget"}) {
             scrap(name);
         }
+        BlockStressValues.IMPACTS.register(CAST_IRON_SLIDING_BREECH, () -> 16.0);
+        BlockStressValues.IMPACTS.register(BRONZE_SLIDING_BREECH, () -> 12.0);
+        BlockStressValues.IMPACTS.register(STEEL_SLIDING_BREECH, () -> 32.0);
+        BlockStressValues.IMPACTS.register(STEEL_SCREW_BREECH, () -> 16.0);
+        BlockStressValues.IMPACTS.register(NETHERSTEEL_SCREW_BREECH, () -> 40.0);
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, CreateBigCannons.resource("base"), FabricCreativeModeTab.builder()
                 .title(Component.translatable("itemGroup.createbigcannons"))
                 .icon(() -> CAST_IRON_CANNON_BARREL.asItem().getDefaultInstance())
