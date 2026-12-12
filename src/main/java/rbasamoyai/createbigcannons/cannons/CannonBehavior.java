@@ -1,5 +1,6 @@
 package rbasamoyai.createbigcannons.cannons;
 
+import net.minecraft.world.level.block.Block;
 import com.zurrtum.create.api.behaviour.BlockEntityBehaviour;
 import com.zurrtum.create.foundation.blockEntity.SmartBlockEntity;
 import java.util.EnumSet;
@@ -111,10 +112,11 @@ public abstract class CannonBehavior extends BlockEntityBehaviour<SmartBlockEnti
 		Set<Direction> after = EnumSet.noneOf(Direction.class);
 		after.addAll(this.connectedTowards);
 		after.addAll(this.weldedTowards);
-		// connected textures are part of the chunk mesh, so redraw when connections change
+		// Connected textures are part of the chunk mesh, so redraw when connections change. Not as an urgent
+		// redraw (flag 8): that can overtake an older one still being built, which then leaves the blocks undrawn.
 		if (clientPacket && !before.equals(after) && this.getLevel() != null) {
 			BlockState blockState = this.blockEntity.getBlockState();
-			this.getLevel().sendBlockUpdated(this.getPos(), blockState, blockState, 8);
+			this.getLevel().sendBlockUpdated(this.getPos(), blockState, blockState, Block.UPDATE_CLIENTS);
 		}
 		super.read(view, clientPacket);
 	}
