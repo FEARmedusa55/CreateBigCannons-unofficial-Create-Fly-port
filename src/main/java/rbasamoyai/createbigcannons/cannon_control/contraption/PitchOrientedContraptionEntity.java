@@ -1,5 +1,16 @@
 package rbasamoyai.createbigcannons.cannon_control.contraption;
 
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
+import rbasamoyai.createbigcannons.cannons.big_cannons.BigCannonBlock;
+import rbasamoyai.createbigcannons.cannons.big_cannons.IBigCannonBlockEntity;
+import rbasamoyai.createbigcannons.equipment.manual_loading.HandloadingTool;
+import rbasamoyai.createbigcannons.munitions.big_cannon.BigCannonMunitionBlock;
 import com.zurrtum.create.catnip.math.VecHelper;
 import com.zurrtum.create.content.contraptions.Contraption;
 import com.zurrtum.create.content.contraptions.OrientedContraptionEntity;
@@ -154,6 +165,42 @@ public class PitchOrientedContraptionEntity extends OrientedContraptionEntity {
         Vec3 fallback = super.getDismountLocationForPassenger(passenger);
         ControlPitchContraption controller = this.getController();
         return controller != null ? controller.getDismountPositionForContraption(this) : fallback;
+    }
+
+    /** Loading by hand: a munition or loading tool used on an open end of the assembled cannon. */
+    @Override
+    public boolean handlePlayerInteraction(Player player, BlockPos localPos, Direction side, InteractionHand hand) {
+        StructureBlockInfo info = this.contraption.getBlocks().get(localPos);
+        ItemStack stack = player.getItemInHand(hand);
+        if (hand != InteractionHand.MAIN_HAND || info == null
+                || !(this.contraption instanceof MountedBigCannonContraption cannon)
+                || !(info.state().getBlock() instanceof BigCannonBlock block)
+                || block.getFacing(info.state()).getAxis() != side.getAxis()) {
+            return super.handlePlayerInteraction(player, localPos, side, hand);
+        }
+        Level level = this.level();
+        if (Block.byItem(stack.getItem()) instanceof BigCannonMunitionBlock munition) {
+            if (level.isClientSide()) return true;
+            IBigCannonBlockEntity section = cannon.cannonAt(level, localPos);
+            if (section == null || section.cannonBehavior().isConnectedTo(side)) return false;
+            StructureBlockInfo load = munition.getHandloadingInfo(stack, localPos, side);
+            if (section.cannonBehavior().tryLoadingBlock(load)) {
+                cannon.saveCannonAt(level, this, localPos);
+                SoundType sound = load.state().getSoundType();
+                level.playSound(null, player.blockPosition(), sound.getPlaceSound(), SoundSource.BLOCKS,
+                        sound.getVolume(), sound.getPitch());
+                if (!player.isCreative()) stack.shrink(1);
+            }
+            return true;
+        }
+        if (stack.getItem() instanceof HandloadingTool tool && !player.getCooldowns().isOnCooldown(stack)) {
+            if (level.isClientSide()) return true;
+            IBigCannonBlockEntity section = cannon.cannonAt(level, localPos);
+            if (section == null || section.cannonBehavior().isConnectedTo(side)) return false;
+            tool.onUseOnCannon(player, level, localPos, side, cannon, this);
+            return true;
+        }
+        return super.handlePlayerInteraction(player, localPos, side, hand);
     }
 
     @Override

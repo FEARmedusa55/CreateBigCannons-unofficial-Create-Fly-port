@@ -1,5 +1,10 @@
 package rbasamoyai.createbigcannons.index;
 
+import net.minecraft.tags.TagKey;
+import rbasamoyai.createbigcannons.equipment.manual_loading.RamRodItem;
+import rbasamoyai.createbigcannons.equipment.manual_loading.WormItem;
+import rbasamoyai.createbigcannons.munitions.big_cannon.ProjectileBlock;
+import rbasamoyai.createbigcannons.munitions.big_cannon.propellant.PowderChargeBlock;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
@@ -103,6 +108,33 @@ public class CBCBlocks {
             BlockBehaviour.Properties.of().strength(2.0f, 6.0f).sound(SoundType.WOOD).noOcclusion()
                     .isRedstoneConductor((state, level, pos) -> false));
 
+    public static final Block POWDER_CHARGE = machine("powder_charge", PowderChargeBlock::new,
+            BlockBehaviour.Properties.of().instabreak().sound(SoundType.WOOL));
+    public static final Block SOLID_SHOT = machine("solid_shot",
+            p -> new ProjectileBlock(p, () -> CBCEntityTypes.SHOT),
+            BlockBehaviour.Properties.of().strength(2.0f, 3.0f).sound(SoundType.NETHERITE_BLOCK).noOcclusion());
+
+    public static final TagKey<Block> THICK_TUBING = tag("thick_tubing");
+    public static final TagKey<Block> REDUCES_SPREAD = tag("reduces_spread");
+
+    private static TagKey<Block> tag(String name) {
+        return TagKey.create(Registries.BLOCK, CreateBigCannons.resource(name));
+    }
+
+    /** The original's big_cannon_breech_strength data; other ends are as strong as their material. */
+    public static int breechStrength(Block block, int materialStrength) {
+        if (block == CAST_IRON_SLIDING_BREECH) return 2;
+        if (block == BRONZE_SLIDING_BREECH || block == STEEL_SLIDING_BREECH) return 4;
+        if (block == STEEL_SCREW_BREECH) return 8;
+        if (block == NETHERSTEEL_SCREW_BREECH) return 10;
+        return materialStrength;
+    }
+
+    private static void item(String name, Function<Item.Properties, Item> factory, Item.Properties properties) {
+        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, CreateBigCannons.resource(name));
+        ITEMS.add(Registry.register(BuiltInRegistries.ITEM, key, factory.apply(properties.setId(key))));
+    }
+
     private static Block machine(String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties) {
         ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, CreateBigCannons.resource(name));
         Block block = Registry.register(BuiltInRegistries.BLOCK, key, factory.apply(properties.setId(key)));
@@ -144,6 +176,10 @@ public class CBCBlocks {
         for (String name : new String[]{"cast_iron_nugget", "bronze_scrap", "steel_scrap", "nethersteel_nugget"}) {
             scrap(name);
         }
+        item("ram_rod", RamRodItem::new, new Item.Properties().stacksTo(1));
+        item("worm", WormItem::new, new Item.Properties().stacksTo(1));
+        item("empty_powder_charge", Item::new, new Item.Properties());
+        item("packed_gunpowder", Item::new, new Item.Properties());
         BlockStressValues.IMPACTS.register(CAST_IRON_SLIDING_BREECH, () -> 16.0);
         BlockStressValues.IMPACTS.register(BRONZE_SLIDING_BREECH, () -> 12.0);
         BlockStressValues.IMPACTS.register(STEEL_SLIDING_BREECH, () -> 32.0);

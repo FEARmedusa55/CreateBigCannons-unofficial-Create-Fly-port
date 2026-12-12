@@ -1,5 +1,6 @@
 package rbasamoyai.createbigcannons.index;
 
+import rbasamoyai.createbigcannons.munitions.big_cannon.solid_shot.SolidShotProjectile;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -21,6 +22,19 @@ public class CBCEntityTypes {
                     .fireImmune()
                     .sized(1, 1)
                     .build(PITCH_KEY));
+
+    private static final ResourceKey<EntityType<?>> SHOT_KEY =
+            ResourceKey.create(Registries.ENTITY_TYPE, CreateBigCannons.resource("shot"));
+
+    public static final EntityType<SolidShotProjectile> SHOT = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE, SHOT_KEY,
+            EntityType.Builder.<SolidShotProjectile>of(SolidShotProjectile::new, MobCategory.MISC)
+                    .clientTrackingRange(16)
+                    .updateInterval(1)
+                    .fireImmune()
+                    .sized(0.8f, 0.8f)
+                    .eyeHeight(0)
+                    .build(SHOT_KEY));
 
     public static void load() {
     }

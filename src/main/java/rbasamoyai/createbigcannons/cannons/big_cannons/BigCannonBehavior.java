@@ -1,5 +1,8 @@
 package rbasamoyai.createbigcannons.cannons.big_cannons;
 
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.Rotation;
+import rbasamoyai.createbigcannons.munitions.big_cannon.BigCannonMunitionBlock;
 import com.zurrtum.create.api.behaviour.BlockEntityBehaviour;
 import com.zurrtum.create.foundation.blockEntity.SmartBlockEntity;
 import com.zurrtum.create.foundation.blockEntity.behaviour.BehaviourType;
@@ -47,6 +50,18 @@ public class BigCannonBehavior extends CannonBehavior {
 
     public void removeBlock() {
         this.loadBlock(null);
+    }
+
+    /** A turned cannon turns what is loaded in it. */
+    @Override
+    protected void onRotate(Direction.Axis rotationAxis, Rotation rotation) {
+        this.containedBlockInfo.ifPresent(info -> {
+            if (info.state().getBlock() instanceof BigCannonMunitionBlock munition) {
+                this.loadBlock(new StructureBlockInfo(info.pos(),
+                        munition.onCannonRotate(info.state(), rotationAxis, rotation), info.nbt()));
+            }
+        });
+        super.onRotate(rotationAxis, rotation);
     }
 
     @Override

@@ -1,5 +1,7 @@
 package rbasamoyai.createbigcannons.client;
 
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import rbasamoyai.createbigcannons.index.CBCEntityTypes;
 import com.zurrtum.create.client.AllModels;
 import com.zurrtum.create.client.foundation.block.connected.CTSpriteShifter;
 import com.zurrtum.create.client.foundation.block.connected.CTType;
@@ -65,6 +67,7 @@ public class CreateBigCannonsClient implements ClientModInitializer {
         BreechRenderers.load();
         CannonMountRenderers.load();
         PitchContraptionRendering.register();
+        EntityRendererRegistry.register(CBCEntityTypes.SHOT, BigCannonProjectileRenderer::new);
         BlockEntityRendererRegistry.register(CBCBlockEntities.CANNON_MOUNT,
                 context -> new PartsRenderer<>(CannonMountRenderers::mount));
         mountTooltip(CBCBlockEntities.CANNON_MOUNT);

@@ -26,6 +26,11 @@ public interface BigCannonBlock {
         return this.getDefaultOpeningType();
     }
 
+    /** The same for a section of an assembled cannon, which has no place in the world. */
+    default BigCannonEnd getOpeningType(BlockState state, BlockEntity be) {
+        return this.getDefaultOpeningType();
+    }
+
     default boolean canConnectToSide(BlockState state, Direction face) {
         return this.getFacing(state).getAxis() == face.getAxis();
     }

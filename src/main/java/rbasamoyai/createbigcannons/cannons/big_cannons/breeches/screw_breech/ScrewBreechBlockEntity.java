@@ -1,5 +1,6 @@
 package rbasamoyai.createbigcannons.cannons.big_cannons.breeches.screw_breech;
 
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 import com.zurrtum.create.api.behaviour.BlockEntityBehaviour;
 import com.zurrtum.create.content.kinetics.base.KineticBlockEntity;
 import java.util.List;
@@ -28,6 +29,12 @@ public class ScrewBreechBlockEntity extends KineticBlockEntity implements IBigCa
     public void addBehaviours(List<BlockEntityBehaviour<?>> behaviours) {
         super.addBehaviours(behaviours);
         behaviours.add(this.cannonBehavior = new BigCannonBehavior(this, this::canLoadBlock));
+    }
+
+    /** Loaded from the barrel side only. */
+    @Override
+    public boolean canLoadBlock(StructureBlockInfo info) {
+        return false;
     }
 
     @Override

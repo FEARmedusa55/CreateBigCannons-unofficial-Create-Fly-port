@@ -1,5 +1,6 @@
 package rbasamoyai.createbigcannons.cannon_control.cannon_mount;
 
+import net.minecraft.server.level.ServerLevel;
 import com.zurrtum.create.AllClientHandle;
 import com.zurrtum.create.AllSoundEvents;
 import com.zurrtum.create.api.behaviour.BlockEntityBehaviour;
@@ -174,10 +175,14 @@ public class CannonMountBlockEntity extends KineticBlockEntity
             }
             this.sendData();
         }
-        // Firing comes with the loading and munition blocks; for now the state only records the signal.
         if (firePowered != prevFirePowered) {
             this.level.setBlock(this.worldPosition,
                     this.getBlockState().setValue(CannonMountBlock.FIRE_POWERED, firePowered), 3);
+            if (firePowered && this.running && this.mountedContraption != null && this.mountedContraption.isAlive()
+                    && this.level instanceof ServerLevel server
+                    && this.mountedContraption.getContraption() instanceof MountedBigCannonContraption cannon) {
+                cannon.fireShot(server, this.mountedContraption);
+            }
         }
     }
 

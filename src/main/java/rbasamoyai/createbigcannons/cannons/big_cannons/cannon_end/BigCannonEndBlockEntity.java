@@ -1,5 +1,6 @@
 package rbasamoyai.createbigcannons.cannons.big_cannons.cannon_end;
 
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 import com.zurrtum.create.api.behaviour.BlockEntityBehaviour;
 import com.zurrtum.create.foundation.blockEntity.SmartBlockEntity;
 import java.util.List;
@@ -20,6 +21,12 @@ public class BigCannonEndBlockEntity extends SmartBlockEntity implements IBigCan
     @Override
     public void addBehaviours(List<BlockEntityBehaviour<?>> behaviours) {
         behaviours.add(this.cannonBehavior = new BigCannonBehavior(this, this::canLoadBlock));
+    }
+
+    /** Loaded from the barrel side only. */
+    @Override
+    public boolean canLoadBlock(StructureBlockInfo info) {
+        return false;
     }
 
     @Override

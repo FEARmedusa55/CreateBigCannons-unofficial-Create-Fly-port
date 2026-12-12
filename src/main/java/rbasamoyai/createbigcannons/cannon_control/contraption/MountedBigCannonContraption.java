@@ -1,5 +1,30 @@
 package rbasamoyai.createbigcannons.cannon_control.contraption;
 
+import net.minecraft.world.phys.Vec3;
+import java.util.HashMap;
+import java.util.Map;
+import org.jspecify.annotations.Nullable;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
+import rbasamoyai.createbigcannons.cannon_control.ControlPitchContraption;
+import rbasamoyai.createbigcannons.cannons.big_cannons.BigCannonBehavior;
+import rbasamoyai.createbigcannons.cannons.big_cannons.material.BigCannonMaterialProperties;
+import rbasamoyai.createbigcannons.config.CBCDefaults;
+import rbasamoyai.createbigcannons.index.CBCBlocks;
+import rbasamoyai.createbigcannons.index.CBCSounds;
+import rbasamoyai.createbigcannons.munitions.big_cannon.AbstractBigCannonProjectile;
+import rbasamoyai.createbigcannons.munitions.big_cannon.ProjectileBlock;
+import rbasamoyai.createbigcannons.munitions.big_cannon.propellant.PowderChargeBlock;
+import rbasamoyai.ritchiesprojectilelib.RitchiesProjectileLib;
+import rbasamoyai.ritchiesprojectilelib.effects.screen_shake.ScreenShakeEffect;
 import com.zurrtum.create.api.contraption.ContraptionType;
 import com.zurrtum.create.content.contraptions.AssemblyException;
 import java.util.ArrayList;
@@ -22,6 +47,8 @@ import rbasamoyai.createbigcannons.index.CBCContraptionTypes;
 /** A big cannon: the joined sections of one material, closed at one end and open at the other. */
 public class MountedBigCannonContraption extends AbstractMountedCannonContraption {
     private BigCannonMaterial cannonMaterial;
+    /** Block entities for the cannon's sections, built from the stored data when first needed. */
+    private final Map<BlockPos, BlockEntity> cannonBlockEntities = new HashMap<>();
 
     @Override
     public boolean assemble(Level level, BlockPos pos) throws AssemblyException {
@@ -83,6 +110,225 @@ public class MountedBigCannonContraption extends AbstractMountedCannonContraptio
                 && level.getBlockEntity(from) instanceof IBigCannonBlockEntity fromBe
                 && nextBe.cannonBehavior().isConnectedTo(direction.getOpposite())
                 && fromBe.cannonBehavior().isConnectedTo(direction);
+    }
+
+    /** The section at this position of the assembled cannon, or null. */
+    public @Nullable IBigCannonBlockEntity cannonAt(Level level, BlockPos localPos) {
+        BlockEntity be = this.cannonBlockEntities.get(localPos);
+        if (be == null) {
+            StructureBlockInfo info = this.getBlocks().get(localPos);
+            if (info == null || info.nbt() == null) return null;
+            be = BlockEntity.loadStatic(localPos, info.state(), info.nbt(), level.registryAccess());
+            if (be == null) return null;
+            this.cannonBlockEntities.put(localPos.immutable(), be);
+        }
+        return be instanceof IBigCannonBlockEntity cannon ? cannon : null;
+    }
+
+    /** Puts a changed section back into the contraption, so it is kept and placed back correctly. */
+    public void saveCannonAt(Level level, PitchOrientedContraptionEntity entity, BlockPos localPos) {
+        BlockEntity be = this.cannonBlockEntities.get(localPos);
+        StructureBlockInfo info = this.getBlocks().get(localPos);
+        if (be == null || info == null) return;
+        CompoundTag tag = be.saveWithFullMetadata(level.registryAccess());
+        tag.remove("x");
+        tag.remove("y");
+        tag.remove("z");
+        this.getBlocks().put(info.pos(), new StructureBlockInfo(info.pos(), info.state(), tag));
+    }
+
+    /** Whether munitions can pass this block in the given direction. */
+    public boolean isOpenAlong(Level level, BlockPos localPos, Direction direction) {
+        StructureBlockInfo info = this.getBlocks().get(localPos);
+        if (info == null || !(info.state().getBlock() instanceof BigCannonBlock block)) return false;
+        IBigCannonBlockEntity cannon = this.cannonAt(level, localPos);
+        return cannon != null && block.getOpeningType(info.state(), (BlockEntity) cannon) == BigCannonEnd.OPEN
+                && block.getFacing(info.state()).getAxis() == direction.getAxis();
+    }
+
+    public int getMaxSafeCharges() {
+        StructureBlockInfo breech = this.getBlocks().get(this.startPos.relative(this.initialOrientation.getOpposite()));
+        if (breech == null) return 0;
+        int materialStrength = this.cannonMaterial.properties().maxSafePropellantStress();
+        return Math.max(Math.min(materialStrength, CBCBlocks.breechStrength(breech.state().getBlock(), materialStrength)), 0);
+    }
+
+    /** Runs down the barrel from the breech, burning charges and picking up the projectile. */
+    public void fireShot(ServerLevel level, PitchOrientedContraptionEntity entity) {
+        RandomSource random = level.getRandom();
+        BlockPos currentPos = this.startPos;
+        int count = 0;
+        int maxSafeCharges = this.getMaxSafeCharges();
+        float spreadReduction = this.cannonMaterial.properties().spreadReductionPerBarrel();
+        float minimumSpread = this.cannonMaterial.properties().minimumSpread();
+        boolean airGap = false;
+
+        float charges = 0;
+        float recoil = 0;
+        float stress = 0;
+        float spread = 0;
+        int barrelTravelled = 0;
+
+        StructureBlockInfo loaded = null;
+        AbstractBigCannonProjectile projectile = null;
+
+        IBigCannonBlockEntity cannon;
+        while ((cannon = this.cannonAt(level, currentPos)) != null) {
+            BigCannonBehavior behavior = cannon.cannonBehavior();
+            StructureBlockInfo contained = behavior.block();
+            StructureBlockInfo section = this.getBlocks().get(currentPos);
+            Block block = contained.state().getBlock();
+
+            if (contained.state().isAir()) {
+                if (count == 0) return;
+                if (projectile == null) {
+                    airGap = true;
+                    charges = Math.max(charges - 1, 0);
+                } else {
+                    ++barrelTravelled;
+                    if (section.state().is(CBCBlocks.REDUCES_SPREAD)) spread = Math.max(spread - spreadReduction, minimumSpread);
+                    if (projectile.canSquib() && this.cannonMaterial.properties().mayGetStuck(charges, barrelTravelled)
+                            && random.nextFloat() <= CBCDefaults.SQUIB_CHANCE) {
+                        this.squib(level, entity, currentPos, loaded);
+                        this.playMisfire(level, entity, currentPos, section, 10);
+                        return;
+                    }
+                }
+            } else if (block instanceof PowderChargeBlock charge) {
+                if (count == 0 && !charge.canBeIgnited(contained.state())) return;
+                float multiplier = charge.powerMultiplier(contained.state());
+                charges += multiplier * CBCDefaults.CHARGE_STRENGTH;
+                recoil = Math.max(0, multiplier * CBCDefaults.CHARGE_RECOIL);
+                stress += multiplier * CBCDefaults.CHARGE_STRESS;
+                spread += multiplier * CBCDefaults.CHARGE_SPREAD;
+                behavior.removeBlock();
+                this.saveCannonAt(level, entity, currentPos);
+                boolean thin = !section.state().is(CBCBlocks.THICK_TUBING);
+                if (thin && random.nextFloat() <= CBCDefaults.BARREL_CHARGE_BURST_CHANCE
+                        || stress > maxSafeCharges && random.nextFloat() <= CBCDefaults.OVERLOAD_BURST_CHANCE) {
+                    this.fail(currentPos, level, entity, (int) charges);
+                    return;
+                }
+                if (airGap && random.nextFloat() <= CBCDefaults.INTERRUPTED_IGNITION_CHANCE) {
+                    this.playMisfire(level, entity, currentPos, section, 5);
+                    return;
+                }
+                airGap = false;
+            } else if (block instanceof ProjectileBlock shell && projectile == null) {
+                if (airGap && random.nextFloat() <= CBCDefaults.INTERRUPTED_IGNITION_CHANCE) {
+                    this.playMisfire(level, entity, currentPos, section, 5);
+                    return;
+                }
+                loaded = contained;
+                behavior.removeBlock();
+                this.saveCannonAt(level, entity, currentPos);
+                if (section.state().is(CBCBlocks.REDUCES_SPREAD)) spread = Math.max(spread - spreadReduction, minimumSpread);
+                projectile = shell.createProjectile(level);
+                charges += projectile.addedChargePower();
+                if (charges <= 0 || charges < projectile.minimumChargePower()) {
+                    this.squib(level, entity, currentPos, loaded);
+                    return;
+                }
+                airGap = false;
+            } else {
+                // a second projectile, or anything else in the way
+                this.fail(currentPos, level, entity, (int) charges);
+                return;
+            }
+            currentPos = currentPos.relative(this.initialOrientation);
+            if (section.state().getBlock() instanceof BigCannonBlock tube
+                    && tube.getDefaultOpeningType() == BigCannonEnd.OPEN) {
+                ++count;
+            }
+        }
+
+        StructureBlockInfo beyond = this.getBlocks().get(currentPos);
+        if (projectile != null && beyond != null && !beyond.state().isAir()) {
+            this.fail(currentPos, level, entity, (int) charges);
+            return;
+        }
+        if (charges < minimumSpread) charges = minimumSpread;
+
+        Vec3 spawnPos = entity.toGlobalVector(Vec3.atCenterOf(currentPos.relative(this.initialOrientation)), 0);
+        Vec3 centre = entity.toGlobalVector(Vec3.atCenterOf(BlockPos.ZERO), 0);
+        Vec3 direction = spawnPos.subtract(centre).normalize();
+        spawnPos = spawnPos.subtract(direction.scale(2));
+
+        if (projectile != null) {
+            projectile.setPos(spawnPos);
+            projectile.shoot(direction.x, direction.y, direction.z, charges, spread);
+            projectile.setOrientation(projectile.getDeltaMovement());
+            projectile.addUntouchableEntity(entity, 1);
+            level.addFreshEntity(projectile);
+            recoil += projectile.addedRecoil();
+        }
+
+        ControlPitchContraption controller = entity.getController();
+        if (controller != null) controller.onRecoil(direction.scale(-recoil), centre, entity);
+        this.playBlast(level, spawnPos, direction, charges);
+    }
+
+    /** Leaves the projectile stuck where it got to. */
+    private void squib(Level level, PitchOrientedContraptionEntity entity, BlockPos pos,
+                       @Nullable StructureBlockInfo projectile) {
+        IBigCannonBlockEntity cannon = this.cannonAt(level, pos);
+        if (cannon == null || projectile == null) return;
+        cannon.cannonBehavior().loadBlock(projectile);
+        this.saveCannonAt(level, entity, pos);
+    }
+
+    private void playMisfire(ServerLevel level, PitchOrientedContraptionEntity entity, BlockPos pos,
+                             StructureBlockInfo section, float volume) {
+        Vec3 at = entity.toGlobalVector(Vec3.atCenterOf(pos.relative(this.initialOrientation)), 0);
+        level.playSound(null, at.x, at.y, at.z, section.state().getSoundType().getBreakSound(), SoundSource.BLOCKS, volume, 0);
+    }
+
+    /** Muzzle smoke, noise and shaking. The original's own particles are not ported yet. */
+    private void playBlast(ServerLevel level, Vec3 muzzle, Vec3 direction, float charges) {
+        float soundPower = Mth.clamp(charges / 16f, 0, 1);
+        float tone = 2 + soundPower * -8 + level.getRandom().nextFloat() * 4f - 2f;
+        float pitch = (float) Mth.clamp(Math.pow(2, tone / 12f), 0, 2);
+        level.playSound(null, muzzle.x, muzzle.y, muzzle.z, CBCSounds.FIRE_BIG_CANNON, SoundSource.BLOCKS,
+                10 + soundPower * 30, pitch);
+
+        Vec3 mouth = muzzle.add(direction);
+        level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, true, true, mouth.x, mouth.y, mouth.z, 1, 0, 0, 0, 0);
+        for (int i = 0; i < 60; ++i) {
+            Vec3 at = mouth.add(direction.scale(level.getRandom().nextDouble() * charges * 1.5));
+            level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, true, true, at.x, at.y, at.z, 1, 0.3, 0.3, 0.3, 0.02);
+        }
+
+        double shakeDistance = charges * CBCDefaults.BIG_CANNON_BLAST_DISTANCE_MULTIPLIER;
+        for (ServerPlayer player : level.players()) {
+            double distance = Math.sqrt(player.distanceToSqr(muzzle));
+            if (distance >= shakeDistance) continue;
+            float shake = (float) (Math.min(45, charges * 6) * (1 - distance / shakeDistance));
+            RitchiesProjectileLib.shakePlayerScreen(player,
+                    new ScreenShakeEffect(0, shake, shake * 0.5f, shake * 0.5f, 1, 1, 1, muzzle.x, muzzle.y, muzzle.z));
+        }
+    }
+
+    /** A burst cannon: weak materials split where they failed, others shatter completely. */
+    private void fail(BlockPos localPos, ServerLevel level, PitchOrientedContraptionEntity entity, int charges) {
+        Vec3 point = entity.toGlobalVector(Vec3.atCenterOf(localPos), 1);
+        float scale = CBCDefaults.FAILURE_EXPLOSION_POWER;
+        if (this.cannonMaterial.properties().failureMode() == BigCannonMaterialProperties.FailureMode.RUPTURE) {
+            int reach = Mth.ceil(scale);
+            BlockPos start = localPos.relative(this.initialOrientation.getOpposite(), reach);
+            for (int i = 0; i < reach * 2 + 1; ++i) {
+                BlockPos pos = start.relative(this.initialOrientation, i);
+                this.getBlocks().remove(pos);
+                this.cannonBlockEntities.remove(pos);
+            }
+            ControlPitchContraption controller = entity.getController();
+            if (controller != null) controller.disassemble();
+            level.explode(null, point.x, point.y, point.z, 2 * scale + 1, Level.ExplosionInteraction.NONE);
+        } else {
+            this.getBlocks().clear();
+            this.cannonBlockEntities.clear();
+            entity.discard();
+            level.explode(null, point.x, point.y, point.z, charges * scale, Level.ExplosionInteraction.BLOCK);
+        }
     }
 
     @Override

@@ -15,6 +15,10 @@ public interface ControlPitchContraption {
 
     void disassemble();
 
+    /** Only carriages move when fired. */
+    default void onRecoil(Vec3 recoilForce, Vec3 recoilPoint, AbstractContraptionEntity cannon) {
+    }
+
     Vec3 getDismountPositionForContraption(PitchOrientedContraptionEntity contraption);
 
     float maximumDepression();

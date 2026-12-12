@@ -1,5 +1,6 @@
 package rbasamoyai.createbigcannons.cannons.big_cannons.breeches.screw_breech;
 
+import net.minecraft.world.level.block.entity.BlockEntity;
 import com.zurrtum.create.catnip.data.Iterate;
 import com.zurrtum.create.content.kinetics.base.DirectionalKineticBlock;
 import com.zurrtum.create.foundation.block.IBE;
@@ -74,6 +75,11 @@ public class ScrewBreechBlock extends DirectionalKineticBlock implements IBE<Scr
 
     @Override
     public BigCannonEnd getOpeningType(Level level, BlockState state, BlockPos pos) {
+        return state.getValue(OPEN);
+    }
+
+    @Override
+    public BigCannonEnd getOpeningType(BlockState state, BlockEntity be) {
         return state.getValue(OPEN);
     }
 

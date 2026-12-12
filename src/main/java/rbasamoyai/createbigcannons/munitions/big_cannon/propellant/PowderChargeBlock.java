@@ -1,0 +1,102 @@
+package rbasamoyai.createbigcannons.munitions.big_cannon.propellant;
+
+import com.zurrtum.create.AllShapes;
+import com.zurrtum.create.catnip.math.VoxelShaper;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
+import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import rbasamoyai.createbigcannons.config.CBCDefaults;
+import rbasamoyai.createbigcannons.index.CBCDataComponents;
+import rbasamoyai.createbigcannons.munitions.big_cannon.BigCannonMunitionBlock;
+
+/** Standard big cannon propellant. Setting it off outside a cannon is not ported yet. */
+public class PowderChargeBlock extends RotatedPillarBlock implements BigCannonMunitionBlock {
+    public static final BooleanProperty DAMP = BooleanProperty.create("damp");
+
+    private final VoxelShaper shapes = new AllShapes.Builder(Block.box(3, 0, 3, 13, 16, 13)).forAxis();
+
+    public PowderChargeBlock(Properties properties) {
+        super(properties);
+        this.registerDefaultState(this.defaultBlockState().setValue(DAMP, false));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(DAMP);
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        boolean inWater = context.getLevel().getFluidState(context.getClickedPos()).getType() == Fluids.WATER;
+        boolean damp = inWater || context.getItemInHand().getOrDefault(CBCDataComponents.DAMP, false);
+        return super.getStateForPlacement(context).setValue(DAMP, damp);
+    }
+
+    @Override
+    protected boolean isRandomlyTicking(BlockState state) {
+        return state.getValue(DAMP);
+    }
+
+    @Override
+    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        if (state.getValue(DAMP)) level.setBlock(pos, state.setValue(DAMP, false), 3);
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return this.shapes.get(state.getValue(AXIS));
+    }
+
+    public float powerMultiplier(BlockState state) {
+        return state.getValue(DAMP) ? CBCDefaults.DAMP_STRENGTH_DEBUFF : 1;
+    }
+
+    /** A damp bag next to the breech does not catch. */
+    public boolean canBeIgnited(BlockState state) {
+        return !state.getValue(DAMP);
+    }
+
+    @Override
+    public boolean canBeLoaded(BlockState state, Direction.Axis axis) {
+        return axis == state.getValue(AXIS);
+    }
+
+    @Override
+    public BlockState onCannonRotate(BlockState oldState, Direction.Axis rotationAxis, Rotation rotation) {
+        Direction.Axis axis = oldState.getValue(AXIS);
+        if (axis == rotationAxis) return oldState;
+        Direction facing = Direction.fromAxisAndDirection(axis, Direction.AxisDirection.POSITIVE);
+        for (int i = 0; i < rotation.ordinal(); ++i) facing = facing.getClockWise(rotationAxis);
+        return oldState.setValue(AXIS, facing.getAxis());
+    }
+
+    @Override
+    public StructureBlockInfo getHandloadingInfo(ItemStack stack, BlockPos localPos, Direction cannonOrientation) {
+        BlockState state = this.defaultBlockState().setValue(AXIS, cannonOrientation.getAxis())
+                .setValue(DAMP, stack.getOrDefault(CBCDataComponents.DAMP, false));
+        return new StructureBlockInfo(localPos, state, null);
+    }
+
+    @Override
+    public ItemStack getExtractedItem(StructureBlockInfo info) {
+        ItemStack result = new ItemStack(this);
+        if (info.state().getValue(DAMP)) result.set(CBCDataComponents.DAMP, true);
+        return result;
+    }
+}

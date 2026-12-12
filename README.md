@@ -7,7 +7,7 @@
 > It is not made or endorsed by the original authors. Please report problems with this port here, not to them.
 >
 > - **Started from:** [Cannoneers-of-Create/CreateBigCannons](https://github.com/Cannoneers-of-Create/CreateBigCannons), branch `create-v6-1.21.1`
-> - **Status: unfinished. You cannot fire a cannon yet.** Ported so far: cannon chambers, barrels, breech ends, the sliding and screw breeches (which open and close with rotational power), and the cannon mount, which assembles a big cannon and aims it with rotational power.
+> - **Status: unfinished. A big cannon can be hand loaded and fired.** Ported so far: cannon chambers, barrels, breech ends, the sliding and screw breeches, the cannon mount (assembles and aims a big cannon), powder charges, solid shot, the ram rod and worm, and firing, including squibs and burst cannons. Not yet: shells and fuzes, mechanical loading, autocannons, cannon crafting, the other mounts and most effects.
 > - **Layout:** `src/` is the ported code; `reference/` holds the original code and data still to be ported
 > - **License:** MIT for code, CC BY-NC-SA 4.0 for art, as before (see `LICENSE.md`)
 > - **Modified:** December 2026

@@ -1,0 +1,11 @@
+package rbasamoyai.createbigcannons.munitions;
+
+/** A projectile's numbers, as the original keeps them in munition_properties data. */
+public record BigCannonProjectileProperties(float entityDamage, float durabilityMass, boolean ignoresEntityArmor,
+                                            double gravity, double drag, float knockback, float addedChargePower,
+                                            float minimumChargePower, boolean canSquib, float addedRecoil,
+                                            double penetration, double toughness, double deflection) {
+    /** munition_properties/projectiles/shot.json */
+    public static final BigCannonProjectileProperties SOLID_SHOT = new BigCannonProjectileProperties(
+            30, 3, true, -0.05, 0.01, 2, 0, 1, true, 1, 1.1, 2, 0.86);
+}

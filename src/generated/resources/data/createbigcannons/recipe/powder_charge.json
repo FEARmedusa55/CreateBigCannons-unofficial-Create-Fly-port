@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "createbigcannons:packed_gunpowder",
+    "createbigcannons:empty_powder_charge"
+  ],
+  "result": {
+    "id": "createbigcannons:powder_charge"
+  }
+}

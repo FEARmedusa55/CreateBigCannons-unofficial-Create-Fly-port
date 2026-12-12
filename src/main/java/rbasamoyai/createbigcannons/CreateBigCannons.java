@@ -1,5 +1,11 @@
 package rbasamoyai.createbigcannons;
 
+import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
+import net.minecraft.world.level.block.Block;
+import rbasamoyai.createbigcannons.cannons.big_cannons.IBigCannonBlockEntity;
+import rbasamoyai.createbigcannons.index.CBCDataComponents;
+import rbasamoyai.createbigcannons.index.CBCSounds;
+import rbasamoyai.createbigcannons.munitions.big_cannon.BigCannonMunitionBlock;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
@@ -19,9 +25,20 @@ public class CreateBigCannons implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        CBCDataComponents.load();
+        CBCSounds.load();
         CBCBlocks.load();
         CBCBlockEntities.load();
         CBCEntityTypes.load();
         CBCContraptionTypes.load();
+        // breaking a loaded section gives back what was in it
+        PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, blockEntity) -> {
+            if (!level.isClientSide() && blockEntity instanceof IBigCannonBlockEntity cannon
+                    && cannon.cannonBehavior().block().state().getBlock() instanceof BigCannonMunitionBlock munition) {
+                Block.popResource(level, pos, munition.getExtractedItem(cannon.cannonBehavior().block()));
+                cannon.cannonBehavior().removeBlock();
+            }
+            return true;
+        });
     }
 }

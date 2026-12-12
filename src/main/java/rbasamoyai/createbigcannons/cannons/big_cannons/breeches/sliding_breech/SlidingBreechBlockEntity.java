@@ -1,5 +1,6 @@
 package rbasamoyai.createbigcannons.cannons.big_cannons.breeches.sliding_breech;
 
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 import com.zurrtum.create.api.behaviour.BlockEntityBehaviour;
 import com.zurrtum.create.content.contraptions.ControlledContraptionEntity;
 import com.zurrtum.create.content.contraptions.TranslatingContraption;
@@ -40,6 +41,11 @@ public class SlidingBreechBlockEntity extends KineticBlockEntity implements IBig
 
     public boolean isOpen() {
         return this.openProgress >= 1.0f;
+    }
+
+    @Override
+    public boolean canLoadBlock(StructureBlockInfo info) {
+        return this.isOpen() && IBigCannonBlockEntity.super.canLoadBlock(info);
     }
 
     public BigCannonEnd getOpeningType() {

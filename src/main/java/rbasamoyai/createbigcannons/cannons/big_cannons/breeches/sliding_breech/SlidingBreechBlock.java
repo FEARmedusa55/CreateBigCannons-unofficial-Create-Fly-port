@@ -1,5 +1,6 @@
 package rbasamoyai.createbigcannons.cannons.big_cannons.breeches.sliding_breech;
 
+import net.minecraft.world.level.block.entity.BlockEntity;
 import com.zurrtum.create.content.kinetics.base.DirectionalAxisKineticBlock;
 import com.zurrtum.create.foundation.block.IBE;
 import net.minecraft.core.BlockPos;
@@ -48,6 +49,11 @@ public class SlidingBreechBlock extends DirectionalAxisKineticBlock implements I
     @Override
     public BigCannonEnd getOpeningType(Level level, BlockState state, BlockPos pos) {
         return level.getBlockEntity(pos) instanceof SlidingBreechBlockEntity breech ? breech.getOpeningType() : BigCannonEnd.OPEN;
+    }
+
+    @Override
+    public BigCannonEnd getOpeningType(BlockState state, BlockEntity be) {
+        return be instanceof SlidingBreechBlockEntity breech ? breech.getOpeningType() : BigCannonEnd.OPEN;
     }
 
     @Override
