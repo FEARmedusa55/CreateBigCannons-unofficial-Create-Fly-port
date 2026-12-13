@@ -78,7 +78,7 @@ public abstract class AbstractAutocannonProjectile extends AbstractCannonProject
         BlockPos pos = hit.getBlockPos();
         Vec3 location = hit.getLocation();
         BigCannonProjectileProperties properties = this.properties();
-        BlockArmor armor = BlockArmor.of(state);
+        BlockArmor armor = BlockArmor.of(level, pos, state);
         Vec3 velocity = this.getDeltaMovement();
         velocity = velocity.add(this.getForces(velocity));
         double incidence = Math.max(0, velocity.normalize().dot(hit.getDirection().getUnitVec3().reverse()));

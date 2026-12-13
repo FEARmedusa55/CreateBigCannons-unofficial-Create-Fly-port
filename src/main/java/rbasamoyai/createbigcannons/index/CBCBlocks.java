@@ -1,5 +1,6 @@
 package rbasamoyai.createbigcannons.index;
 
+import rbasamoyai.createbigcannons.munitions.ArmorInspectionToolItem;
 import rbasamoyai.createbigcannons.cannon_control.carriage.CannonCarriageBlock;
 import rbasamoyai.createbigcannons.munitions.big_cannon.fluid_shell.FluidShellBlock;
 import rbasamoyai.createbigcannons.crafting.builtup.BuiltUpCannonBlock;
@@ -414,6 +415,7 @@ public class CBCBlocks {
         BlockStressValues.IMPACTS.register(CANNON_DRILL, () -> 8.0);
         item("tracer_tip", Item::new, new Item.Properties());
         item("pair_of_cannon_wheels", Item::new, new Item.Properties());
+        item("block_armor_inspection_tool", ArmorInspectionToolItem::new, new Item.Properties().stacksTo(1));
         item("impact_fuze", ImpactFuzeItem::new, new Item.Properties());
         item("timed_fuze", TimedFuzeItem::new, new Item.Properties().component(CBCDataComponents.FUZE_TIMER, 20));
         item("proximity_fuze", ProximityFuzeItem::new,

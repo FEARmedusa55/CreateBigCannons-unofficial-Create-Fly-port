@@ -143,7 +143,7 @@ public class ShrapnelBurst extends ProjectileBurst {
         BlockState state = server.getBlockState(pos);
         if (state.isAir()) return;
         double[] velocity = sub.velocity();
-        BlockArmor armor = BlockArmor.of(state);
+        BlockArmor armor = BlockArmor.of(server, pos, state);
         double momentum = this.mass() * new Vec3(velocity[0], velocity[1], velocity[2]).length()
                 * (armor.hardness() > 0.5 ? 0.25 : 1);
         server.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, state),

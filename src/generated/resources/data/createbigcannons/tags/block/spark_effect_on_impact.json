@@ -1,0 +1,432 @@
+{
+  "values": [
+    {
+      "id": "minecraft:iron_block",
+      "required": false
+    },
+    {
+      "id": "minecraft:iron_door",
+      "required": false
+    },
+    {
+      "id": "minecraft:iron_bars",
+      "required": false
+    },
+    {
+      "id": "minecraft:iron_trapdoor",
+      "required": false
+    },
+    {
+      "id": "minecraft:heavy_weighted_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "minecraft:raw_iron_block",
+      "required": false
+    },
+    {
+      "id": "minecraft:gold_block",
+      "required": false
+    },
+    {
+      "id": "minecraft:raw_gold_block",
+      "required": false
+    },
+    {
+      "id": "minecraft:light_weighted_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "minecraft:netherite_block",
+      "required": false
+    },
+    {
+      "id": "minecraft:ancient_debris",
+      "required": false
+    },
+    {
+      "id": "minecraft:raw_copper_block",
+      "required": false
+    },
+    {
+      "id": "minecraft:copper_block",
+      "required": false
+    },
+    {
+      "id": "minecraft:exposed_copper",
+      "required": false
+    },
+    {
+      "id": "minecraft:weathered_copper",
+      "required": false
+    },
+    {
+      "id": "minecraft:oxidized_copper",
+      "required": false
+    },
+    {
+      "id": "minecraft:cut_copper",
+      "required": false
+    },
+    {
+      "id": "minecraft:exposed_cut_copper",
+      "required": false
+    },
+    {
+      "id": "minecraft:weathered_cut_copper",
+      "required": false
+    },
+    {
+      "id": "minecraft:oxidized_cut_copper",
+      "required": false
+    },
+    {
+      "id": "minecraft:cut_copper_stairs",
+      "required": false
+    },
+    {
+      "id": "minecraft:exposed_cut_copper_stairs",
+      "required": false
+    },
+    {
+      "id": "minecraft:weathered_cut_copper_stairs",
+      "required": false
+    },
+    {
+      "id": "minecraft:oxidized_cut_copper_stairs",
+      "required": false
+    },
+    {
+      "id": "minecraft:cut_copper_slab",
+      "required": false
+    },
+    {
+      "id": "minecraft:exposed_cut_copper_slab",
+      "required": false
+    },
+    {
+      "id": "minecraft:weathered_cut_copper_slab",
+      "required": false
+    },
+    {
+      "id": "minecraft:oxidized_cut_copper_slab",
+      "required": false
+    },
+    {
+      "id": "minecraft:waxed_copper_block",
+      "required": false
+    },
+    {
+      "id": "minecraft:waxed_exposed_copper",
+      "required": false
+    },
+    {
+      "id": "minecraft:waxed_weathered_copper",
+      "required": false
+    },
+    {
+      "id": "minecraft:waxed_oxidized_copper",
+      "required": false
+    },
+    {
+      "id": "minecraft:waxed_cut_copper",
+      "required": false
+    },
+    {
+      "id": "minecraft:waxed_exposed_cut_copper",
+      "required": false
+    },
+    {
+      "id": "minecraft:waxed_weathered_cut_copper",
+      "required": false
+    },
+    {
+      "id": "minecraft:waxed_oxidized_cut_copper",
+      "required": false
+    },
+    {
+      "id": "minecraft:waxed_cut_copper_stairs",
+      "required": false
+    },
+    {
+      "id": "minecraft:waxed_exposed_cut_copper_stairs",
+      "required": false
+    },
+    {
+      "id": "minecraft:waxed_weathered_cut_copper_stairs",
+      "required": false
+    },
+    {
+      "id": "minecraft:waxed_oxidized_cut_copper_stairs",
+      "required": false
+    },
+    {
+      "id": "minecraft:waxed_cut_copper_slab",
+      "required": false
+    },
+    {
+      "id": "minecraft:waxed_exposed_cut_copper_slab",
+      "required": false
+    },
+    {
+      "id": "minecraft:waxed_weathered_cut_copper_slab",
+      "required": false
+    },
+    {
+      "id": "minecraft:waxed_oxidized_cut_copper_slab",
+      "required": false
+    },
+    {
+      "id": "create:zinc_block",
+      "required": false
+    },
+    {
+      "id": "create:andesite_alloy_block",
+      "required": false
+    },
+    {
+      "id": "create:industrial_iron_block",
+      "required": false
+    },
+    {
+      "id": "create:railway_casing",
+      "required": false
+    },
+    {
+      "id": "create:brass_block",
+      "required": false
+    },
+    {
+      "id": "create:andesite_bars",
+      "required": false
+    },
+    {
+      "id": "create:brass_bars",
+      "required": false
+    },
+    {
+      "id": "create:copper_bars",
+      "required": false
+    },
+    {
+      "id": "create:metal_girder",
+      "required": false
+    },
+    {
+      "id": "create:metal_girder_encased_shaft",
+      "required": false
+    },
+    {
+      "id": "create:item_vault",
+      "required": false
+    },
+    {
+      "id": "create:fluid_tank",
+      "required": false
+    },
+    {
+      "id": "create:fluid_pipe",
+      "required": false
+    },
+    {
+      "id": "create:fluid_valve",
+      "required": false
+    },
+    {
+      "id": "create:mechanical_pump",
+      "required": false
+    },
+    {
+      "id": "create:copper_shingles",
+      "required": false
+    },
+    {
+      "id": "create:exposed_copper_shingles",
+      "required": false
+    },
+    {
+      "id": "create:weathered_copper_shingles",
+      "required": false
+    },
+    {
+      "id": "create:oxidized_copper_shingles",
+      "required": false
+    },
+    {
+      "id": "create:copper_shingle_slab",
+      "required": false
+    },
+    {
+      "id": "create:exposed_copper_shingle_slab",
+      "required": false
+    },
+    {
+      "id": "create:weathered_copper_shingle_slab",
+      "required": false
+    },
+    {
+      "id": "create:oxidized_copper_shingle_slab",
+      "required": false
+    },
+    {
+      "id": "create:copper_shingle_stairs",
+      "required": false
+    },
+    {
+      "id": "create:exposed_copper_shingle_stairs",
+      "required": false
+    },
+    {
+      "id": "create:weathered_copper_shingle_stairs",
+      "required": false
+    },
+    {
+      "id": "create:oxidized_copper_shingle_stairs",
+      "required": false
+    },
+    {
+      "id": "create:waxed_copper_shingles",
+      "required": false
+    },
+    {
+      "id": "create:waxed_exposed_copper_shingles",
+      "required": false
+    },
+    {
+      "id": "create:waxed_weathered_copper_shingles",
+      "required": false
+    },
+    {
+      "id": "create:waxed_oxidized_copper_shingles",
+      "required": false
+    },
+    {
+      "id": "create:waxed_copper_shingle_slab",
+      "required": false
+    },
+    {
+      "id": "create:waxed_exposed_copper_shingle_slab",
+      "required": false
+    },
+    {
+      "id": "create:waxed_weathered_copper_shingle_slab",
+      "required": false
+    },
+    {
+      "id": "create:waxed_oxidized_copper_shingle_slab",
+      "required": false
+    },
+    {
+      "id": "create:waxed_copper_shingle_stairs",
+      "required": false
+    },
+    {
+      "id": "create:waxed_exposed_copper_shingle_stairs",
+      "required": false
+    },
+    {
+      "id": "create:waxed_weathered_copper_shingle_stairs",
+      "required": false
+    },
+    {
+      "id": "create:waxed_oxidized_copper_shingle_stairs",
+      "required": false
+    },
+    {
+      "id": "create:copper_tiles",
+      "required": false
+    },
+    {
+      "id": "create:exposed_copper_tiles",
+      "required": false
+    },
+    {
+      "id": "create:weathered_copper_tiles",
+      "required": false
+    },
+    {
+      "id": "create:oxidized_copper_tiles",
+      "required": false
+    },
+    {
+      "id": "create:copper_tile_slab",
+      "required": false
+    },
+    {
+      "id": "create:exposed_copper_tile_slab",
+      "required": false
+    },
+    {
+      "id": "create:weathered_copper_tile_slab",
+      "required": false
+    },
+    {
+      "id": "create:oxidized_copper_tile_slab",
+      "required": false
+    },
+    {
+      "id": "create:copper_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "create:exposed_copper_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "create:weathered_copper_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "create:oxidized_copper_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "create:waxed_copper_tiles",
+      "required": false
+    },
+    {
+      "id": "create:waxed_exposed_copper_tiles",
+      "required": false
+    },
+    {
+      "id": "create:waxed_weathered_copper_tiles",
+      "required": false
+    },
+    {
+      "id": "create:waxed_oxidized_copper_tiles",
+      "required": false
+    },
+    {
+      "id": "create:waxed_copper_tile_slab",
+      "required": false
+    },
+    {
+      "id": "create:waxed_exposed_copper_tile_slab",
+      "required": false
+    },
+    {
+      "id": "create:waxed_weathered_copper_tile_slab",
+      "required": false
+    },
+    {
+      "id": "create:waxed_oxidized_copper_tile_slab",
+      "required": false
+    },
+    {
+      "id": "create:waxed_copper_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "create:waxed_exposed_copper_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "create:waxed_weathered_copper_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "create:waxed_oxidized_copper_tile_stairs",
+      "required": false
+    }
+  ]
+}

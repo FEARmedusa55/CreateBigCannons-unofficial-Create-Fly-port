@@ -47,7 +47,7 @@ public abstract class AbstractBigCannonProjectile extends AbstractCannonProjecti
         BlockPos pos = blockHit.getBlockPos();
         Vec3 location = blockHit.getLocation();
 
-        BlockArmor armor = BlockArmor.of(state);
+        BlockArmor armor = BlockArmor.of(level, pos, state);
         boolean unbreakable = state.getDestroySpeed(level, pos) == -1;
 
         Vec3 velocity = this.getDeltaMovement();

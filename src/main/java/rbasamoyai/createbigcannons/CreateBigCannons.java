@@ -1,5 +1,6 @@
 package rbasamoyai.createbigcannons;
 
+import rbasamoyai.createbigcannons.munitions.BlockArmor;
 import rbasamoyai.createbigcannons.network.CannonControlPayload;
 import rbasamoyai.createbigcannons.effects.CBCParticles;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
@@ -38,6 +39,7 @@ public class CreateBigCannons implements ModInitializer {
     public void onInitialize() {
         CBCDataComponents.load();
         CBCSounds.load();
+        BlockArmor.register();
         CannonControlPayload.register();
         CBCParticles.load();
         CBCBlocks.load();
