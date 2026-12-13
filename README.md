@@ -7,7 +7,7 @@
 > It is not made or endorsed by the original authors. Please report problems with this port here, not to them.
 >
 > - **Started from:** [Cannoneers-of-Create/CreateBigCannons](https://github.com/Cannoneers-of-Create/CreateBigCannons), branch `create-v6-1.21.1`
-> - **Status: unfinished but playable.** Ported: big cannons (all materials, sliding and screw breeches, drop mortar), autocannons, the cannon, fixed, extension and yaw mounts, hand loading and the Cannon Loader, shot, shells and fuzes, and cannon crafting (molten metals, casting, the cannon drill, built-up layers), with JEI information pages. Not yet: the fluid shell and traffic cone, the cannon carriage, loading with pistons, gantries or pulleys, welding, the seated autocannon, tracers, most particle effects and Ponder. Several machines are simpler than the original.
+> - **Status: unfinished but playable.** Ported: big cannons (all materials, sliding and screw breeches, drop mortar), autocannons, the cannon, fixed, extension and yaw mounts, hand loading and the Cannon Loader, shot, shells and fuzes, and cannon crafting (molten metals, casting, the cannon drill, built-up layers), with JEI information pages. Not yet: the cannon carriage, loading with pistons, gantries or pulleys, the seated autocannon, tracers on big shells, most particle effects and Ponder. Several machines are simpler than the original.
 > - **Layout:** `src/` is the ported code; `reference/` holds the original code and data still to be ported
 > - **License:** MIT for code, CC BY-NC-SA 4.0 for art, as before (see `LICENSE.md`)
 > - **Modified:** December 2026
