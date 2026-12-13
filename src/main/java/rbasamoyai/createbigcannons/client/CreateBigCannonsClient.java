@@ -1,5 +1,6 @@
 package rbasamoyai.createbigcannons.client;
 
+import com.zurrtum.create.client.ponder.foundation.PonderIndex;
 import com.zurrtum.create.content.kinetics.base.KineticBlockEntity;
 import com.zurrtum.create.client.foundation.blockEntity.behaviour.tooltip.LinearActuatorTooltipBehaviour;
 import com.zurrtum.create.client.content.kinetics.base.ShaftRenderer;
@@ -107,6 +108,7 @@ public class CreateBigCannonsClient implements ClientModInitializer {
         MenuScreens.register(CBCMenuTypes.SET_TIMED_FUZE, FuzeSettingScreen::new);
         MenuScreens.register(CBCMenuTypes.SET_PROXIMITY_FUZE, FuzeSettingScreen::new);
         ShellTooltips.register();
+        PonderIndex.addPlugin(new CBCPonder());
         CastingClient.register();
         shaft(CBCBlockEntities.CANNON_DRILL);
         BlockEntityRendererRegistry.register(CBCBlockEntities.CANNON_MOUNT,
