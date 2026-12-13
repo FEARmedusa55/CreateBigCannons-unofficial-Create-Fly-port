@@ -32,7 +32,7 @@ class ShellTooltips {
         });
     }
 
-    private static Component setting(ItemStack stack) {
+    static Component setting(ItemStack stack) {
         if (stack.getItem() instanceof TimedFuzeItem) {
             int time = stack.getOrDefault(CBCDataComponents.FUZE_TIMER, 20);
             return Component.translatable("createbigcannons.gui.set_timed_fuze.time", time / 20, time % 20);

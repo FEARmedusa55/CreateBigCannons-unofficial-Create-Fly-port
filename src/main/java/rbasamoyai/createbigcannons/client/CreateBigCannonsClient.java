@@ -109,6 +109,10 @@ public class CreateBigCannonsClient implements ClientModInitializer {
         MenuScreens.register(CBCMenuTypes.SET_TIMED_FUZE, FuzeSettingScreen::new);
         MenuScreens.register(CBCMenuTypes.SET_PROXIMITY_FUZE, FuzeSettingScreen::new);
         ShellTooltips.register();
+        ItemInfo.register();
+        LookOverlay.register();
+        BlockEntityBehaviour.addClient(CBCBlockEntities.CANNON_DRILL,
+                com.zurrtum.create.client.foundation.blockEntity.behaviour.tooltip.KineticTooltipBehaviour::new);
         ObjModel.register();
         CarriageRenderer.load();
         CannonControls.register();

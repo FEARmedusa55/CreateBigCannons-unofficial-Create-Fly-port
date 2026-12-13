@@ -15,7 +15,7 @@ import rbasamoyai.createbigcannons.network.CannonControlPayload;
 
 /** While riding a cannon: move keys drive, C pitches, attack fires, the wheel sets the rate of fire. */
 public final class CannonControls {
-    private static final KeyMapping PITCH = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+    static final KeyMapping PITCH = KeyMappingHelper.registerKeyMapping(new KeyMapping(
             "key." + CreateBigCannons.MOD_ID + ".pitch_mode", InputConstants.Type.KEYBOARD, InputConstants.KEY_C,
             KeyMapping.Category.MISC));
 

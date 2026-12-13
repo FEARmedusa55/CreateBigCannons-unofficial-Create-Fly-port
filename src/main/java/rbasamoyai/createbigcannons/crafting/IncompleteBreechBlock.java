@@ -59,6 +59,15 @@ public class IncompleteBreechBlock extends UnboredCannonBlock {
         }
     }
 
+    public Item[] requiredItems() {
+        return this.parts.get();
+    }
+
+    /** How many of them are already in. */
+    public int progress(BlockState state) {
+        return state.hasProperty(Staged.STAGE) ? state.getValue(Staged.STAGE) : 0;
+    }
+
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
