@@ -1,5 +1,7 @@
 package rbasamoyai.createbigcannons.index;
 
+import rbasamoyai.createbigcannons.crafting.builtup.BuiltUpCannonBlock;
+import rbasamoyai.createbigcannons.crafting.builtup.BigCannonLayerBlock;
 import com.zurrtum.create.AllItems;
 import rbasamoyai.createbigcannons.crafting.boring.CannonDrillBlock;
 import rbasamoyai.createbigcannons.crafting.casting.FinishedCannonCastBlock;
@@ -265,6 +267,36 @@ public class CBCBlocks {
         machine("autocannon_breech_cast_mould", p -> new CannonCastMouldBlock(p, Block.box(4, 0, 4, 12, 17, 12), "autocannon_breech"),
                 BlockBehaviour.Properties.of().strength(2.0f).sound(SoundType.WOOD).noOcclusion());
         machine("autocannon_recoil_spring_cast_mould", p -> new CannonCastMouldBlock(p, Block.box(5, 0, 5, 11, 17, 11), "autocannon_recoil_spring"),
+                BlockBehaviour.Properties.of().strength(2.0f).sound(SoundType.WOOD).noOcclusion());
+    }
+
+    static {
+        machine("built_up_cannon", BuiltUpCannonBlock::new, CAST_PART());
+        machine("unbored_very_small_steel_cannon_layer", UnboredCannonBlock::new, CAST_PART());
+        machine("very_small_steel_cannon_layer", p -> new BigCannonLayerBlock(p, "steel", 0), CAST_PART());
+        machine("unbored_small_steel_cannon_layer", UnboredCannonBlock::new, CAST_PART());
+        machine("small_steel_cannon_layer", p -> new BigCannonLayerBlock(p, "steel", 1), CAST_PART());
+        machine("unbored_medium_steel_cannon_layer", UnboredCannonBlock::new, CAST_PART());
+        machine("medium_steel_cannon_layer", p -> new BigCannonLayerBlock(p, "steel", 2), CAST_PART());
+        machine("unbored_large_steel_cannon_layer", UnboredCannonBlock::new, CAST_PART());
+        machine("large_steel_cannon_layer", p -> new BigCannonLayerBlock(p, "steel", 3), CAST_PART());
+        machine("unbored_very_large_steel_cannon_layer", UnboredCannonBlock::new, CAST_PART());
+        machine("very_large_steel_cannon_layer", p -> new BigCannonLayerBlock(p, "steel", 4), CAST_PART());
+        machine("unbored_very_small_nethersteel_cannon_layer", UnboredCannonBlock::new, CAST_PART());
+        machine("very_small_nethersteel_cannon_layer", p -> new BigCannonLayerBlock(p, "nethersteel", 0), CAST_PART());
+        machine("unbored_small_nethersteel_cannon_layer", UnboredCannonBlock::new, CAST_PART());
+        machine("small_nethersteel_cannon_layer", p -> new BigCannonLayerBlock(p, "nethersteel", 1), CAST_PART());
+        machine("unbored_medium_nethersteel_cannon_layer", UnboredCannonBlock::new, CAST_PART());
+        machine("medium_nethersteel_cannon_layer", p -> new BigCannonLayerBlock(p, "nethersteel", 2), CAST_PART());
+        machine("unbored_large_nethersteel_cannon_layer", UnboredCannonBlock::new, CAST_PART());
+        machine("large_nethersteel_cannon_layer", p -> new BigCannonLayerBlock(p, "nethersteel", 3), CAST_PART());
+        machine("unbored_very_large_nethersteel_cannon_layer", UnboredCannonBlock::new, CAST_PART());
+        machine("very_large_nethersteel_cannon_layer", p -> new BigCannonLayerBlock(p, "nethersteel", 4), CAST_PART());
+        machine("small_cast_mould", p -> new CannonCastMouldBlock(p, Block.box(1, 0, 1, 15, 17, 15), "small"),
+                BlockBehaviour.Properties.of().strength(2.0f).sound(SoundType.WOOD).noOcclusion());
+        machine("large_cast_mould", p -> new CannonCastMouldBlock(p, Block.box(0, 0, 0, 16, 17, 16), "large"),
+                BlockBehaviour.Properties.of().strength(2.0f).sound(SoundType.WOOD).noOcclusion());
+        machine("very_large_cast_mould", p -> new CannonCastMouldBlock(p, Block.box(0, 0, 0, 16, 17, 16), "very_large"),
                 BlockBehaviour.Properties.of().strength(2.0f).sound(SoundType.WOOD).noOcclusion());
     }
 

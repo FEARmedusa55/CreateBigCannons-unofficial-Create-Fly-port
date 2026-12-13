@@ -20,6 +20,9 @@
     ],
     "client": [
       "rbasamoyai.createbigcannons.client.CreateBigCannonsClient"
+    ],
+    "jei_mod_plugin": [
+      "rbasamoyai.createbigcannons.compat.CBCJeiPlugin"
     ]
   },
   "depends": {

@@ -738,5 +738,16 @@
   "tooltip.createbigcannons.jei_info.added_fuze": "+ Fuze",
   "tooltip.createbigcannons.jei_info.added_power": "+ Power",
   "tooltip.createbigcannons.tracer": "+ Tracer",
-  "item.createbigcannons.autocannon_ammo_container": "Autocannon Ammo Container"
+  "item.createbigcannons.autocannon_ammo_container": "Autocannon Ammo Container",
+  "jei.createbigcannons.cast": "Cast molten %1$s in a %2$s. Put the mould down, right-click it with casting sand, then with an empty hand (large moulds need a clear 3x3). Stack casts for longer pours, on solid ground, and pipe metal in from the top until full. After 20 seconds, right-click the leftover sand away.",
+  "jei.createbigcannons.bore": "Put a Cannon Drill in line with the unbored part and give it rotation. It bores every unbored part ahead of it, up to 16 blocks.",
+  "jei.createbigcannons.sliding": "Bore the unbored sliding breech, then right-click it with a Shaft and then the matching Sliding Breechblock.",
+  "jei.createbigcannons.screw": "Bore the unbored screw breech, then right-click it with a Shaft and then the matching Screw Lock.",
+  "jei.createbigcannons.auto_breech": "Bore the unbored autocannon breech, then right-click it with the matching Breech Extractor.",
+  "jei.createbigcannons.spring": "Bore the unbored recoil spring, then right-click it with a Recoil Spring.",
+  "jei.createbigcannons.layers": "Big steel and nethersteel parts are built from cast and bored layers. Put down the Very Small layer and right-click it with the Small, Medium, Large and Very Large layers, in that order. Heat it from below with lava, fire, a lit campfire, magma or a fed Blaze Burner for 10 seconds. 1 layer makes a barrel, 2 a built-up barrel, 3 a chamber, 4 a built-up chamber, 5 a thick chamber.",
+  "jei.createbigcannons.melt": "Made by melting ingots in a Basin under a Mechanical Mixer, heated by a Blaze Burner (nethersteel needs it superheated).",
+  "jei.createbigcannons.combine": "In a crafting grid: a Filled Autocannon Cartridge with an AP or Flak round, or a shell or Flak round with a fuze. A placed shell also takes a fuze by right-clicking its nose (the base for an AP shell).",
+  "jei.createbigcannons.cannon": "Building a cannon: an end or breech, chambers, then barrels, all the same metal, in a line. Put a Cannon Mount two blocks below a chamber. Load the shot first, then powder charges. Redstone behind the mount assembles it; redstone in front fires.",
+  "jei.createbigcannons.autocannon": "Building an autocannon: a breech, a recoil spring, then barrels, facing the way it shoots. Put a Cannon Mount two blocks below, feed the breech rounds or an ammo container, and power the front of the mount. A stronger signal fires faster."
 }

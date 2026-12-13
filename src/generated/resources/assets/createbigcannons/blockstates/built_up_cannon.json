@@ -1,28 +1,210 @@
 {
   "variants": {
-    "facing=down": {
-      "model": "createbigcannons:block/built_up_cannon",
+    "facing=down,layers=2,nether=false": {
+      "model": "createbigcannons:block/small_steel_cannon_layer",
       "x": 180
     },
-    "facing=east": {
-      "model": "createbigcannons:block/built_up_cannon",
+    "facing=east,layers=2,nether=false": {
+      "model": "createbigcannons:block/small_steel_cannon_layer",
       "x": 90,
       "y": 90
     },
-    "facing=north": {
-      "model": "createbigcannons:block/built_up_cannon",
+    "facing=north,layers=2,nether=false": {
+      "model": "createbigcannons:block/small_steel_cannon_layer",
       "x": 90
     },
-    "facing=south": {
-      "model": "createbigcannons:block/built_up_cannon",
+    "facing=south,layers=2,nether=false": {
+      "model": "createbigcannons:block/small_steel_cannon_layer",
       "x": 90,
       "y": 180
     },
-    "facing=up": {
-      "model": "createbigcannons:block/built_up_cannon"
+    "facing=up,layers=2,nether=false": {
+      "model": "createbigcannons:block/small_steel_cannon_layer"
     },
-    "facing=west": {
-      "model": "createbigcannons:block/built_up_cannon",
+    "facing=west,layers=2,nether=false": {
+      "model": "createbigcannons:block/small_steel_cannon_layer",
+      "x": 90,
+      "y": 270
+    },
+    "facing=down,layers=3,nether=false": {
+      "model": "createbigcannons:block/medium_steel_cannon_layer",
+      "x": 180
+    },
+    "facing=east,layers=3,nether=false": {
+      "model": "createbigcannons:block/medium_steel_cannon_layer",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north,layers=3,nether=false": {
+      "model": "createbigcannons:block/medium_steel_cannon_layer",
+      "x": 90
+    },
+    "facing=south,layers=3,nether=false": {
+      "model": "createbigcannons:block/medium_steel_cannon_layer",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up,layers=3,nether=false": {
+      "model": "createbigcannons:block/medium_steel_cannon_layer"
+    },
+    "facing=west,layers=3,nether=false": {
+      "model": "createbigcannons:block/medium_steel_cannon_layer",
+      "x": 90,
+      "y": 270
+    },
+    "facing=down,layers=4,nether=false": {
+      "model": "createbigcannons:block/large_steel_cannon_layer",
+      "x": 180
+    },
+    "facing=east,layers=4,nether=false": {
+      "model": "createbigcannons:block/large_steel_cannon_layer",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north,layers=4,nether=false": {
+      "model": "createbigcannons:block/large_steel_cannon_layer",
+      "x": 90
+    },
+    "facing=south,layers=4,nether=false": {
+      "model": "createbigcannons:block/large_steel_cannon_layer",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up,layers=4,nether=false": {
+      "model": "createbigcannons:block/large_steel_cannon_layer"
+    },
+    "facing=west,layers=4,nether=false": {
+      "model": "createbigcannons:block/large_steel_cannon_layer",
+      "x": 90,
+      "y": 270
+    },
+    "facing=down,layers=5,nether=false": {
+      "model": "createbigcannons:block/very_large_steel_cannon_layer",
+      "x": 180
+    },
+    "facing=east,layers=5,nether=false": {
+      "model": "createbigcannons:block/very_large_steel_cannon_layer",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north,layers=5,nether=false": {
+      "model": "createbigcannons:block/very_large_steel_cannon_layer",
+      "x": 90
+    },
+    "facing=south,layers=5,nether=false": {
+      "model": "createbigcannons:block/very_large_steel_cannon_layer",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up,layers=5,nether=false": {
+      "model": "createbigcannons:block/very_large_steel_cannon_layer"
+    },
+    "facing=west,layers=5,nether=false": {
+      "model": "createbigcannons:block/very_large_steel_cannon_layer",
+      "x": 90,
+      "y": 270
+    },
+    "facing=down,layers=2,nether=true": {
+      "model": "createbigcannons:block/small_nethersteel_cannon_layer",
+      "x": 180
+    },
+    "facing=east,layers=2,nether=true": {
+      "model": "createbigcannons:block/small_nethersteel_cannon_layer",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north,layers=2,nether=true": {
+      "model": "createbigcannons:block/small_nethersteel_cannon_layer",
+      "x": 90
+    },
+    "facing=south,layers=2,nether=true": {
+      "model": "createbigcannons:block/small_nethersteel_cannon_layer",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up,layers=2,nether=true": {
+      "model": "createbigcannons:block/small_nethersteel_cannon_layer"
+    },
+    "facing=west,layers=2,nether=true": {
+      "model": "createbigcannons:block/small_nethersteel_cannon_layer",
+      "x": 90,
+      "y": 270
+    },
+    "facing=down,layers=3,nether=true": {
+      "model": "createbigcannons:block/medium_nethersteel_cannon_layer",
+      "x": 180
+    },
+    "facing=east,layers=3,nether=true": {
+      "model": "createbigcannons:block/medium_nethersteel_cannon_layer",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north,layers=3,nether=true": {
+      "model": "createbigcannons:block/medium_nethersteel_cannon_layer",
+      "x": 90
+    },
+    "facing=south,layers=3,nether=true": {
+      "model": "createbigcannons:block/medium_nethersteel_cannon_layer",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up,layers=3,nether=true": {
+      "model": "createbigcannons:block/medium_nethersteel_cannon_layer"
+    },
+    "facing=west,layers=3,nether=true": {
+      "model": "createbigcannons:block/medium_nethersteel_cannon_layer",
+      "x": 90,
+      "y": 270
+    },
+    "facing=down,layers=4,nether=true": {
+      "model": "createbigcannons:block/large_nethersteel_cannon_layer",
+      "x": 180
+    },
+    "facing=east,layers=4,nether=true": {
+      "model": "createbigcannons:block/large_nethersteel_cannon_layer",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north,layers=4,nether=true": {
+      "model": "createbigcannons:block/large_nethersteel_cannon_layer",
+      "x": 90
+    },
+    "facing=south,layers=4,nether=true": {
+      "model": "createbigcannons:block/large_nethersteel_cannon_layer",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up,layers=4,nether=true": {
+      "model": "createbigcannons:block/large_nethersteel_cannon_layer"
+    },
+    "facing=west,layers=4,nether=true": {
+      "model": "createbigcannons:block/large_nethersteel_cannon_layer",
+      "x": 90,
+      "y": 270
+    },
+    "facing=down,layers=5,nether=true": {
+      "model": "createbigcannons:block/very_large_nethersteel_cannon_layer",
+      "x": 180
+    },
+    "facing=east,layers=5,nether=true": {
+      "model": "createbigcannons:block/very_large_nethersteel_cannon_layer",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north,layers=5,nether=true": {
+      "model": "createbigcannons:block/very_large_nethersteel_cannon_layer",
+      "x": 90
+    },
+    "facing=south,layers=5,nether=true": {
+      "model": "createbigcannons:block/very_large_nethersteel_cannon_layer",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up,layers=5,nether=true": {
+      "model": "createbigcannons:block/very_large_nethersteel_cannon_layer"
+    },
+    "facing=west,layers=5,nether=true": {
+      "model": "createbigcannons:block/very_large_nethersteel_cannon_layer",
       "x": 90,
       "y": 270
     }

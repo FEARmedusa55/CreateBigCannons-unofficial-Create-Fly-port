@@ -30,8 +30,9 @@ public final class CastingTable {
         boolean soft = metal.equals("cast_iron") || metal.equals("bronze");
         boolean any = !metal.equals("nethersteel");
         return switch (shape) {
-            case "very_small" -> soft ? "unbored_" + metal + "_cannon_barrel" : null;
-            case "medium" -> soft ? "unbored_" + metal + "_cannon_chamber" : null;
+            case "very_small" -> soft ? "unbored_" + metal + "_cannon_barrel" : "unbored_very_small_" + metal + "_cannon_layer";
+            case "medium" -> soft ? "unbored_" + metal + "_cannon_chamber" : "unbored_medium_" + metal + "_cannon_layer";
+            case "small", "large", "very_large" -> soft ? null : "unbored_" + shape + "_" + metal + "_cannon_layer";
             case "cannon_end" -> soft ? metal + "_cannon_end" : null;
             case "sliding_breech" -> any ? "unbored_" + metal + "_sliding_breech" : null;
             case "screw_breech" -> soft ? null : "unbored_" + metal + "_screw_breech";

@@ -78,8 +78,8 @@ public class CannonDrillBlockEntity extends KineticBlockEntity {
         level.setBlock(pos, bored, Block.UPDATE_ALL);
         level.playSound(null, pos, state.getSoundType().getBreakSound(), SoundSource.BLOCKS, 1, 1);
 
-        String scrap = name.startsWith("cast_iron") ? "cast_iron_nugget" : name.startsWith("bronze") ? "bronze_scrap"
-                : name.startsWith("steel") ? "steel_scrap" : "nethersteel_nugget";
+        String scrap = name.contains("cast_iron") ? "cast_iron_nugget" : name.contains("bronze") ? "bronze_scrap"
+                : name.contains("nethersteel") ? "nethersteel_nugget" : "steel_scrap";
         Item item = BuiltInRegistries.ITEM.getValue(CreateBigCannons.resource(scrap));
         Block.popResource(level, pos, new ItemStack(item, 3));
     }
