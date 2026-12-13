@@ -1,5 +1,6 @@
 package rbasamoyai.createbigcannons.index;
 
+import rbasamoyai.createbigcannons.cannon_control.contraption.MountedAutocannonContraption;
 import rbasamoyai.createbigcannons.cannon_loading.CannonLoadingContraption;
 import com.zurrtum.create.api.contraption.ContraptionType;
 import com.zurrtum.create.api.registry.CreateRegistries;
@@ -13,6 +14,9 @@ public class CBCContraptionTypes {
 
     public static final ContraptionType CANNON_LOADER = Registry.register(CreateRegistries.CONTRAPTION_TYPE,
             CreateBigCannons.resource("cannon_loader"), new ContraptionType(CannonLoadingContraption::new));
+
+    public static final ContraptionType MOUNTED_AUTOCANNON = Registry.register(CreateRegistries.CONTRAPTION_TYPE,
+            CreateBigCannons.resource("mounted_autocannon"), new ContraptionType(MountedAutocannonContraption::new));
 
     public static void load() {
     }

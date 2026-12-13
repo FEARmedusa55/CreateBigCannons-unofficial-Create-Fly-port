@@ -1,5 +1,9 @@
 package rbasamoyai.createbigcannons.index;
 
+import rbasamoyai.createbigcannons.munitions.autocannon.FlakBurst;
+import rbasamoyai.createbigcannons.munitions.autocannon.FlakProjectile;
+import rbasamoyai.createbigcannons.munitions.autocannon.MachineGunProjectile;
+import rbasamoyai.createbigcannons.munitions.autocannon.APProjectile;
 import rbasamoyai.createbigcannons.munitions.big_cannon.drop_mortar_shell.DropMortarShellProjectile;
 import rbasamoyai.createbigcannons.munitions.big_cannon.smoke_shell.SmokeEmitterEntity;
 import rbasamoyai.createbigcannons.munitions.big_cannon.smoke_shell.SmokeShellProjectile;
@@ -81,6 +85,26 @@ public class CBCEntityTypes {
                     .updateInterval(20)
                     .fireImmune()
                     .sized(1, 1));
+
+    public static final EntityType<APProjectile> AP_AUTOCANNON = round("ap_autocannon", APProjectile::new);
+    public static final EntityType<MachineGunProjectile> MACHINE_GUN_BULLET =
+            round("machine_gun_bullet", MachineGunProjectile::new);
+    public static final EntityType<FlakProjectile> FLAK_AUTOCANNON = round("flak_autocannon", FlakProjectile::new);
+    public static final EntityType<FlakBurst> FLAK_BURST = register("flak_burst",
+            EntityType.Builder.<FlakBurst>of(FlakBurst::new, MobCategory.MISC)
+                    .clientTrackingRange(16)
+                    .updateInterval(1)
+                    .fireImmune()
+                    .sized(0.8f, 0.8f));
+
+    private static <T extends Entity> EntityType<T> round(String name, EntityType.EntityFactory<T> factory) {
+        return register(name, EntityType.Builder.of(factory, MobCategory.MISC)
+                .clientTrackingRange(16)
+                .updateInterval(1)
+                .fireImmune()
+                .sized(0.2f, 0.2f)
+                .eyeHeight(0));
+    }
 
     private static <T extends AbstractBigCannonProjectile> EntityType<T> projectile(String name,
                                                                                   EntityType.EntityFactory<T> factory) {

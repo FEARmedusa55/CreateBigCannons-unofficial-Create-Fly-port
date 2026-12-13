@@ -1,5 +1,7 @@
 package rbasamoyai.createbigcannons.cannon_control.contraption;
 
+import rbasamoyai.createbigcannons.cannons.autocannon.AutocannonBreechBlockEntity;
+import rbasamoyai.createbigcannons.cannons.autocannon.AutocannonBaseBlock;
 import rbasamoyai.createbigcannons.munitions.big_cannon.drop_mortar_shell.DropMortarShellBlock;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
@@ -173,6 +175,18 @@ public class PitchOrientedContraptionEntity extends OrientedContraptionEntity {
     public boolean handlePlayerInteraction(Player player, BlockPos localPos, Direction side, InteractionHand hand) {
         StructureBlockInfo info = this.contraption.getBlocks().get(localPos);
         ItemStack stack = player.getItemInHand(hand);
+        if (hand == InteractionHand.MAIN_HAND && info != null
+                && this.contraption instanceof MountedAutocannonContraption autocannon
+                && info.state().getBlock() instanceof AutocannonBaseBlock) {
+            AutocannonBreechBlockEntity breech = autocannon.breech(this.level());
+            if (breech == null || !stack.isEmpty() && !breech.accepts(stack)) {
+                return super.handlePlayerInteraction(player, localPos, side, hand);
+            }
+            if (!this.level().isClientSide()) {
+                if (stack.isEmpty() ? breech.takeOut(player) : breech.insert(player, hand)) autocannon.saveBreech(this.level());
+            }
+            return true;
+        }
         if (hand != InteractionHand.MAIN_HAND || info == null
                 || !(this.contraption instanceof MountedBigCannonContraption cannon)
                 || !(info.state().getBlock() instanceof BigCannonBlock block)

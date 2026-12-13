@@ -1,5 +1,6 @@
 package rbasamoyai.createbigcannons.cannon_control.contraption;
 
+import rbasamoyai.createbigcannons.cannons.autocannon.AutocannonBaseBlock;
 import rbasamoyai.createbigcannons.cannons.big_cannons.BigCannonBlock;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.state.BlockState;
@@ -34,6 +35,7 @@ public abstract class AbstractMountedCannonContraption extends Contraption {
 
     /** The kind of cannon that starts at this block, or null. */
     public static AbstractMountedCannonContraption forBlock(BlockState state) {
+        if (state.getBlock() instanceof AutocannonBaseBlock) return new MountedAutocannonContraption();
         return state.getBlock() instanceof BigCannonBlock ? new MountedBigCannonContraption() : null;
     }
 

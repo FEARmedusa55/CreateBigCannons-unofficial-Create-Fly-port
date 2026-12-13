@@ -1,5 +1,6 @@
 package rbasamoyai.createbigcannons.client;
 
+import rbasamoyai.createbigcannons.cannon_control.contraption.MountedAutocannonContraption;
 import rbasamoyai.createbigcannons.cannon_control.fixed_cannon_mount.FixedCannonMountBlockEntity;
 import rbasamoyai.createbigcannons.cannon_control.cannon_mount.ExtendsCannonMount;
 import com.zurrtum.create.client.api.goggles.IHaveGoggleInformation;
@@ -55,6 +56,12 @@ class CannonMountTooltip extends TooltipBehaviour<SmartBlockEntity>
         if (Math.abs(pitch) < 1e-1f) pitch = 0;
         angle(tooltip, "yaw", Mth.positiveModulo(cannon.yaw, 360));
         angle(tooltip, "pitch", Mth.wrapDegrees(pitch));
+        if (cannon.getContraption() instanceof MountedAutocannonContraption autocannon) {
+            int rate = autocannon.roundsPerMinute(cannon.level());
+            CreateLang.builder().add(Component.translatable(PREFIX + "autocannon_rate_of_fire").withStyle(ChatFormatting.GRAY)
+                            .append(Component.translatable(PREFIX + "autocannon_rate_of_fire.value", rate).withStyle(ChatFormatting.WHITE)))
+                    .forGoggles(tooltip);
+        }
         return true;
     }
 

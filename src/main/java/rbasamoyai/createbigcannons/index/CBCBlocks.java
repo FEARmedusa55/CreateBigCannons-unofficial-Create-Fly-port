@@ -1,5 +1,12 @@
 package rbasamoyai.createbigcannons.index;
 
+import net.minecraft.world.item.component.ItemContainerContents;
+import net.minecraft.world.item.ItemStack;
+import rbasamoyai.createbigcannons.cannons.autocannon.AutocannonMaterial;
+import rbasamoyai.createbigcannons.cannons.autocannon.AutocannonBlockItem;
+import rbasamoyai.createbigcannons.cannons.autocannon.AutocannonRecoilSpringBlock;
+import rbasamoyai.createbigcannons.cannons.autocannon.AutocannonBreechBlock;
+import rbasamoyai.createbigcannons.cannons.autocannon.AutocannonBarrelBlock;
 import rbasamoyai.createbigcannons.munitions.big_cannon.drop_mortar_shell.DropMortarShellBlock;
 import rbasamoyai.createbigcannons.cannons.big_cannons.drop_mortar.DropMortarEndBlock;
 import rbasamoyai.createbigcannons.munitions.fuzes.WiredFuzeItem;
@@ -125,6 +132,25 @@ public class CBCBlocks {
     public static final Block NETHERSTEEL_SCREW_BREECH = cannon("nethersteel_screw_breech",
             p -> new ScrewBreechBlock(p, CBCBigCannonMaterials.NETHERSTEEL), STRONG().noOcclusion());
 
+    public static final Block CAST_IRON_AUTOCANNON_BARREL = autocannon("cast_iron_autocannon_barrel",
+            p -> new AutocannonBarrelBlock(p, AutocannonMaterial.CAST_IRON), METAL().noOcclusion());
+    public static final Block CAST_IRON_AUTOCANNON_BREECH = autocannon("cast_iron_autocannon_breech",
+            p -> new AutocannonBreechBlock(p, AutocannonMaterial.CAST_IRON), METAL().noOcclusion());
+    public static final Block CAST_IRON_AUTOCANNON_RECOIL_SPRING = autocannon("cast_iron_autocannon_recoil_spring",
+            p -> new AutocannonRecoilSpringBlock(p, AutocannonMaterial.CAST_IRON), METAL().noOcclusion());
+    public static final Block BRONZE_AUTOCANNON_BARREL = autocannon("bronze_autocannon_barrel",
+            p -> new AutocannonBarrelBlock(p, AutocannonMaterial.BRONZE), METAL().noOcclusion());
+    public static final Block BRONZE_AUTOCANNON_BREECH = autocannon("bronze_autocannon_breech",
+            p -> new AutocannonBreechBlock(p, AutocannonMaterial.BRONZE), METAL().noOcclusion());
+    public static final Block BRONZE_AUTOCANNON_RECOIL_SPRING = autocannon("bronze_autocannon_recoil_spring",
+            p -> new AutocannonRecoilSpringBlock(p, AutocannonMaterial.BRONZE), METAL().noOcclusion());
+    public static final Block STEEL_AUTOCANNON_BARREL = autocannon("steel_autocannon_barrel",
+            p -> new AutocannonBarrelBlock(p, AutocannonMaterial.STEEL), STRONG().noOcclusion());
+    public static final Block STEEL_AUTOCANNON_BREECH = autocannon("steel_autocannon_breech",
+            p -> new AutocannonBreechBlock(p, AutocannonMaterial.STEEL), STRONG().noOcclusion());
+    public static final Block STEEL_AUTOCANNON_RECOIL_SPRING = autocannon("steel_autocannon_recoil_spring",
+            p -> new AutocannonRecoilSpringBlock(p, AutocannonMaterial.STEEL), STRONG().noOcclusion());
+
     public static final Block CANNON_MOUNT = machine("cannon_mount", CannonMountBlock::new,
             BlockBehaviour.Properties.of().strength(2.0f, 6.0f).sound(SoundType.WOOD).noOcclusion()
                     .isRedstoneConductor((state, level, pos) -> false));
@@ -228,6 +254,16 @@ public class CBCBlocks {
         return block;
     }
 
+    private static Block autocannon(String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties) {
+        ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, CreateBigCannons.resource(name));
+        Block block = Registry.register(BuiltInRegistries.BLOCK, key, factory.apply(properties.setId(key)));
+        ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, CreateBigCannons.resource(name));
+        AutocannonBlockItem item = new AutocannonBlockItem(block, new Item.Properties().setId(itemKey).useBlockDescriptionPrefix());
+        item.registerBlocks(Item.BY_BLOCK, item);
+        ITEMS.add(Registry.register(BuiltInRegistries.ITEM, itemKey, item));
+        return block;
+    }
+
     private static void scrap(String name) {
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, CreateBigCannons.resource(name));
         ITEMS.add(Registry.register(BuiltInRegistries.ITEM, key, new Item(new Item.Properties().setId(key))));
@@ -264,7 +300,27 @@ public class CBCBlocks {
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, CreateBigCannons.resource("base"), FabricCreativeModeTab.builder()
                 .title(Component.translatable("itemGroup.createbigcannons"))
                 .icon(() -> CAST_IRON_CANNON_BARREL.asItem().getDefaultInstance())
-                .displayItems((parameters, output) -> ITEMS.forEach(output::accept))
+                .displayItems((parameters, output) -> {
+                    ITEMS.forEach(output::accept);
+                    for (Item item : CBCItems.all()) {
+                        // cartridges come ready to fire, one for each round
+                        if (item == CBCItems.AUTOCANNON_CARTRIDGE) {
+                            for (Item round : new Item[]{CBCItems.AP_AUTOCANNON_ROUND, CBCItems.FLAK_AUTOCANNON_ROUND}) {
+                                ItemStack shell = new ItemStack(round);
+                                if (round == CBCItems.FLAK_AUTOCANNON_ROUND) {
+                                    shell.set(CBCDataComponents.FUZE, ItemContainerContents.fromItems(
+                                            List.of(new ItemStack(BuiltInRegistries.ITEM.getValue(
+                                                    CreateBigCannons.resource("impact_fuze"))))));
+                                }
+                                ItemStack cartridge = new ItemStack(item);
+                                cartridge.set(CBCDataComponents.PROJECTILE, ItemContainerContents.fromItems(List.of(shell)));
+                                output.accept(cartridge);
+                            }
+                        } else {
+                            output.accept(item);
+                        }
+                    }
+                })
                 .build());
     }
 }

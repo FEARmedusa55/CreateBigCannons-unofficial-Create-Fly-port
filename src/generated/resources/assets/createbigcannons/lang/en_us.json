@@ -737,5 +737,6 @@
   "tag.createbigcannons.stone": "Stone",
   "tooltip.createbigcannons.jei_info.added_fuze": "+ Fuze",
   "tooltip.createbigcannons.jei_info.added_power": "+ Power",
-  "tooltip.createbigcannons.tracer": "+ Tracer"
+  "tooltip.createbigcannons.tracer": "+ Tracer",
+  "item.createbigcannons.autocannon_ammo_container": "Autocannon Ammo Container"
 }

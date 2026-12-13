@@ -19,6 +19,10 @@ public class CBCDataComponents {
     public static final DataComponentType<ItemContainerContents> FUZE = register("fuze",
             DataComponentType.<ItemContainerContents>builder().persistent(ItemContainerContents.CODEC)
                     .networkSynchronized(ItemContainerContents.STREAM_CODEC));
+    /** The round in an autocannon cartridge. */
+    public static final DataComponentType<ItemContainerContents> PROJECTILE = register("projectile",
+            DataComponentType.<ItemContainerContents>builder().persistent(ItemContainerContents.CODEC)
+                    .networkSynchronized(ItemContainerContents.STREAM_CODEC));
     public static final DataComponentType<Integer> FUZE_TIMER = integer("fuze_timer");
     public static final DataComponentType<Integer> DETONATION_DISTANCE = integer("detonation_distance");
     public static final DataComponentType<Integer> FUZE_DAMAGE = integer("fuze_damage");

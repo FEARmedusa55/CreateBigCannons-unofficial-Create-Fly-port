@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "createbigcannons:block/autocannon_ammo_containers/regular_filled"
+  }
+}

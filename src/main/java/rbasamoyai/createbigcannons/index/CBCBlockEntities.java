@@ -1,5 +1,7 @@
 package rbasamoyai.createbigcannons.index;
 
+import rbasamoyai.createbigcannons.cannons.autocannon.AutocannonBreechBlockEntity;
+import rbasamoyai.createbigcannons.cannons.autocannon.AutocannonBlockEntity;
 import rbasamoyai.createbigcannons.cannon_control.fixed_cannon_mount.FixedCannonMountBlockEntity;
 import rbasamoyai.createbigcannons.cannon_control.cannon_mount.YawControllerBlockEntity;
 import rbasamoyai.createbigcannons.cannon_control.cannon_mount.CannonMountExtensionBlockEntity;
@@ -59,6 +61,16 @@ public class CBCBlockEntities {
     public static final BlockEntityType<FixedCannonMountBlockEntity> FIXED_CANNON_MOUNT = Registry.register(
             BuiltInRegistries.BLOCK_ENTITY_TYPE, CreateBigCannons.resource("fixed_cannon_mount"),
             FabricBlockEntityTypeBuilder.create(FixedCannonMountBlockEntity::new, CBCBlocks.FIXED_CANNON_MOUNT).build());
+
+    public static final BlockEntityType<AutocannonBlockEntity> AUTOCANNON = Registry.register(
+            BuiltInRegistries.BLOCK_ENTITY_TYPE, CreateBigCannons.resource("autocannon"),
+            FabricBlockEntityTypeBuilder.<AutocannonBlockEntity>create(AutocannonBlockEntity::new,
+                    CBCBlocks.CAST_IRON_AUTOCANNON_BARREL, CBCBlocks.CAST_IRON_AUTOCANNON_RECOIL_SPRING, CBCBlocks.BRONZE_AUTOCANNON_BARREL, CBCBlocks.BRONZE_AUTOCANNON_RECOIL_SPRING, CBCBlocks.STEEL_AUTOCANNON_BARREL, CBCBlocks.STEEL_AUTOCANNON_RECOIL_SPRING).build());
+
+    public static final BlockEntityType<AutocannonBreechBlockEntity> AUTOCANNON_BREECH = Registry.register(
+            BuiltInRegistries.BLOCK_ENTITY_TYPE, CreateBigCannons.resource("autocannon_breech"),
+            FabricBlockEntityTypeBuilder.create(AutocannonBreechBlockEntity::new,
+                    CBCBlocks.CAST_IRON_AUTOCANNON_BREECH, CBCBlocks.BRONZE_AUTOCANNON_BREECH, CBCBlocks.STEEL_AUTOCANNON_BREECH).build());
 
     public static void load() {
     }

@@ -16,6 +16,8 @@ public class CannonDamageSource extends DamageSource {
 
     public static final ResourceKey<DamageType> GRAPESHOT = key("grapeshot");
 
+    public static final ResourceKey<DamageType> FLAK = key("flak");
+
     private final boolean bypassArmor;
 
     private CannonDamageSource(Level level, ResourceKey<DamageType> type, boolean bypassArmor) {

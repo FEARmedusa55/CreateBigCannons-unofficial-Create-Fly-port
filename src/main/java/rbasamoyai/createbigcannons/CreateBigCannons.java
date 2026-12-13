@@ -1,5 +1,7 @@
 package rbasamoyai.createbigcannons;
 
+import rbasamoyai.createbigcannons.index.CBCItems;
+import rbasamoyai.createbigcannons.cannons.autocannon.AutocannonBlockEntity;
 import net.minecraft.world.item.ItemStack;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.minecraft.world.level.block.Block;
@@ -30,12 +32,17 @@ public class CreateBigCannons implements ModInitializer {
         CBCDataComponents.load();
         CBCSounds.load();
         CBCBlocks.load();
+        CBCItems.all();
         CBCBlockEntities.load();
         CBCEntityTypes.load();
         CBCContraptionTypes.load();
         CBCMenuTypes.load();
         // breaking a loaded section gives back what was in it
         PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, blockEntity) -> {
+            if (!level.isClientSide() && blockEntity instanceof AutocannonBlockEntity autocannon) {
+                autocannon.contents().forEach(stack -> Block.popResource(level, pos, stack));
+                return true;
+            }
             if (!level.isClientSide() && blockEntity instanceof IBigCannonBlockEntity cannon
                     && cannon.cannonBehavior().block().state().getBlock() instanceof BigCannonMunitionBlock munition) {
                 Block.popResource(level, pos, munition.getExtractedItem(cannon.cannonBehavior().block(), level.registryAccess()));
