@@ -1,5 +1,6 @@
 package rbasamoyai.createbigcannons.index;
 
+import rbasamoyai.createbigcannons.munitions.autocannon.AutocannonCartridgeItem;
 import com.zurrtum.create.content.processing.sequenced.SequencedAssemblyItem;
 import java.util.function.Function;
 import net.minecraft.core.Registry;
@@ -13,7 +14,7 @@ import rbasamoyai.createbigcannons.munitions.autocannon.FlakRoundItem;
 
 /** The autocannon's ammunition. The other items are still registered with the blocks. */
 public class CBCItems {
-    public static final Item AUTOCANNON_CARTRIDGE = register("autocannon_cartridge", Item::new);
+    public static final Item AUTOCANNON_CARTRIDGE = register("autocannon_cartridge", AutocannonCartridgeItem::new);
     public static final Item EMPTY_AUTOCANNON_CARTRIDGE = register("empty_autocannon_cartridge", Item::new);
     public static final Item FILLED_AUTOCANNON_CARTRIDGE = register("filled_autocannon_cartridge", Item::new);
     public static final Item AP_AUTOCANNON_ROUND = register("ap_autocannon_round", Item::new);

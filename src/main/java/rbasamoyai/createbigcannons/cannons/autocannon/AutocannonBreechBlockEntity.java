@@ -1,5 +1,7 @@
 package rbasamoyai.createbigcannons.cannons.autocannon;
 
+import net.minecraft.network.chat.Component;
+import rbasamoyai.createbigcannons.index.CBCItems;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -33,8 +35,24 @@ public class AutocannonBreechBlockEntity extends AutocannonBlockEntity {
         super(CBCBlockEntities.AUTOCANNON_BREECH, pos, state);
     }
 
+    /** Whether using this on the breech is about loading it, whether or not it will go in. */
     public boolean accepts(ItemStack stack) {
-        return stack.getItem() instanceof AutocannonAmmoContainerItem || AutocannonAmmo.canFire(stack);
+        return stack.getItem() instanceof AutocannonAmmoContainerItem || AutocannonAmmo.canFire(stack) || refusal(stack) != null;
+    }
+
+    /** Why this piece of ammunition cannot be loaded as it is, or null. */
+    private static String refusal(ItemStack stack) {
+        if (AutocannonAmmo.canFire(stack)) return null;
+        if (stack.is(CBCItems.AUTOCANNON_CARTRIDGE) || stack.is(CBCItems.FILLED_AUTOCANNON_CARTRIDGE)) return "no_round";
+        if (stack.is(CBCItems.EMPTY_AUTOCANNON_CARTRIDGE)) return "empty";
+        if (stack.is(CBCItems.EMPTY_MACHINE_GUN_ROUND)) return "empty_machine_gun";
+        if (stack.is(CBCItems.AP_AUTOCANNON_ROUND) || stack.is(CBCItems.FLAK_AUTOCANNON_ROUND)) return "loose_round";
+        return null;
+    }
+
+    private static boolean say(Player player, String key) {
+        player.sendOverlayMessage(Component.translatable("createbigcannons.autocannon_breech." + key));
+        return false;
     }
 
     /** Takes rounds or an ammo container out of the player's hand. */
@@ -46,7 +64,10 @@ public class AutocannonBreechBlockEntity extends AutocannonBlockEntity {
             if (!player.isCreative()) stack.shrink(1);
             if (!old.isEmpty() && !player.addItem(old)) player.drop(old, false, net.minecraft.util.Prediction.SERVER_ONLY);
         } else {
-            if (this.queue.size() >= QUEUE_LIMIT || !AutocannonAmmo.canFire(stack)) return false;
+            String refused = refusal(stack);
+            if (refused != null) return say(player, refused);
+            if (!AutocannonAmmo.canFire(stack)) return false;
+            if (this.queue.size() >= QUEUE_LIMIT) return say(player, "full");
             while (this.queue.size() < QUEUE_LIMIT && !stack.isEmpty()) {
                 this.queue.add(stack.copyWithCount(1));
                 if (player.isCreative()) break;

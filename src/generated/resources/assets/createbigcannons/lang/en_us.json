@@ -576,10 +576,10 @@
   "item.createbigcannons.delayed_inertia_fuze.tooltip.shell_info.chance": "Impact Chance: _%s%%_",
   "item.createbigcannons.delayed_inertia_fuze.tooltip.shell_info.item": "Time to Detonate: %ss %s ticks",
   "item.createbigcannons.delayed_inertia_fuze.tooltip.summary": "Detonates a _short time_ after _hitting_ something. This fuze is _more sophisticated_ than the Delayed Impact Fuze and detonates more reliably. It will also work as a _base fuze._",
-  "item.createbigcannons.empty_autocannon_cartridge": "Empty Autocannon Cartridge",
-  "item.createbigcannons.empty_machine_gun_round": "Empty Machine Gun Round",
+  "item.createbigcannons.empty_autocannon_cartridge": "Empty Autocannon Casing",
+  "item.createbigcannons.empty_machine_gun_round": "Empty Machine Gun Casing",
   "item.createbigcannons.empty_powder_charge": "Empty Powder Charge",
-  "item.createbigcannons.filled_autocannon_cartridge": "Filled Autocannon Cartridge",
+  "item.createbigcannons.filled_autocannon_cartridge": "Filled Autocannon Cartridge (no round)",
   "item.createbigcannons.flak_autocannon_round": "Flak Autocannon Round",
   "item.createbigcannons.flak_autocannon_round.tooltip": "FLAK AUTOCANNON ROUND",
   "item.createbigcannons.flak_autocannon_round.tooltip.behaviour1": "Releases _shrapnel_ in its direction. The shrapnel _spreads out over a wide area._",
@@ -749,5 +749,13 @@
   "jei.createbigcannons.melt": "Made by melting ingots in a Basin under a Mechanical Mixer, heated by a Blaze Burner (nethersteel needs it superheated).",
   "jei.createbigcannons.combine": "In a crafting grid: a Filled Autocannon Cartridge with an AP or Flak round, or a shell or Flak round with a fuze. A placed shell also takes a fuze by right-clicking its nose (the base for an AP shell).",
   "jei.createbigcannons.cannon": "Building a cannon: an end or breech, chambers, then barrels, all the same metal, in a line. Put a Cannon Mount two blocks below a chamber. Load the shot first, then powder charges. Redstone behind the mount assembles it; redstone in front fires.",
-  "jei.createbigcannons.autocannon": "Building an autocannon: a breech, a recoil spring, then barrels, facing the way it shoots. Put a Cannon Mount two blocks below, feed the breech rounds or an ammo container, and power the front of the mount. A stronger signal fires faster."
+  "jei.createbigcannons.autocannon": "Building an autocannon: a breech, a recoil spring, then barrels, facing the way it shoots. Put a Cannon Mount two blocks below, feed the breech rounds or an ammo container, and power the front of the mount. A stronger signal fires faster.",
+  "item.createbigcannons.autocannon_cartridge.ap": "AP Autocannon Cartridge",
+  "item.createbigcannons.autocannon_cartridge.flak": "Flak Autocannon Cartridge",
+  "item.createbigcannons.autocannon_cartridge.no_round": "Autocannon Cartridge (no round)",
+  "createbigcannons.autocannon_breech.no_round": "No round in this cartridge. Combine it with an AP or Flak round in a crafting grid.",
+  "createbigcannons.autocannon_breech.empty": "Empty casing. It needs gunpowder and a round first.",
+  "createbigcannons.autocannon_breech.empty_machine_gun": "Empty casing. Make it into a Machine Gun Round first.",
+  "createbigcannons.autocannon_breech.loose_round": "Loose round. Combine it with a Filled Autocannon Cartridge first.",
+  "createbigcannons.autocannon_breech.full": "The breech is full. Use an empty hand to take a round out."
 }
