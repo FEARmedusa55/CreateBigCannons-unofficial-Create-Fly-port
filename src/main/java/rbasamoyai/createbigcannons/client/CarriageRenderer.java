@@ -53,7 +53,7 @@ public class CarriageRenderer extends EntityRenderer<CannonCarriageEntity, Carri
     public void extractRenderState(CannonCarriageEntity carriage, State state, float partialTicks) {
         super.extractRenderState(carriage, state, partialTicks);
         state.parts.clear();
-        state.yaw = carriage.getYRot(partialTicks);
+        state.yaw = Mth.rotLerp(partialTicks, carriage.yRotO, carriage.getYRot());
         BlockState block = CBCBlocks.CANNON_CARRIAGE.defaultBlockState();
         add(state, CachedBuffers.partial(carriage.isSaddled() ? SADDLE : BODY, block).translate(-0.5, 0, -0.5));
         add(state, CachedBuffers.partial(AXLE, block).translate(-0.5, (float) CannonCarriageEntity.CANNON_HEIGHT, -0.5)

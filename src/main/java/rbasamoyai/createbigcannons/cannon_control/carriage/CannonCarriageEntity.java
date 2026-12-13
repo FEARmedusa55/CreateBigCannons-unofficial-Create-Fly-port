@@ -1,5 +1,7 @@
 package rbasamoyai.createbigcannons.cannon_control.carriage;
 
+import net.minecraft.world.entity.LinearInterpolationHandler;
+import net.minecraft.world.entity.InterpolationHandler;
 import com.zurrtum.create.AllItems;
 import com.zurrtum.create.AllSoundEvents;
 import com.zurrtum.create.content.contraptions.AbstractContraptionEntity;
@@ -68,6 +70,12 @@ public class CannonCarriageEntity extends Entity implements ControlPitchContrapt
         builder.define(AXLE, 0f);
     }
 
+    /** Positions from the server are eased in over a few ticks, inside the tick, so riders keep step. */
+    @Override
+    protected InterpolationHandler createInterpolationHandler() {
+        return LinearInterpolationHandler.create(this, 3);
+    }
+
     public boolean isSaddled() {
         return this.entityData.get(SADDLED);
     }
@@ -113,6 +121,7 @@ public class CannonCarriageEntity extends Entity implements ControlPitchContrapt
         super.tick();
         PitchOrientedContraptionEntity cannon = this.cannon();
         if (this.level().isClientSide()) {
+            this.getInterpolation().interpolate();
             if (cannon != null) this.aim(cannon);
             return;
         }
@@ -155,6 +164,9 @@ public class CannonCarriageEntity extends Entity implements ControlPitchContrapt
     private void aim(PitchOrientedContraptionEntity cannon) {
         Direction direction = cannon.getInitialOrientation();
         float sign = (direction.getAxisDirection() == Direction.AxisDirection.POSITIVE) == (direction.getAxis() == Direction.Axis.X) ? 1 : -1;
+        // where it was last tick, for drawing the moments between
+        cannon.prevPitch = cannon.pitch;
+        cannon.prevYaw = cannon.yaw;
         cannon.pitch = -this.axlePitch() * sign;
         cannon.yaw = this.getYRot();
     }

@@ -1,5 +1,6 @@
 package rbasamoyai.createbigcannons.cannon_control.contraption;
 
+import rbasamoyai.createbigcannons.cannon_control.carriage.CannonCarriageEntity;
 import rbasamoyai.createbigcannons.cannons.autocannon.AutocannonBreechBlockEntity;
 import rbasamoyai.createbigcannons.cannons.autocannon.AutocannonBaseBlock;
 import rbasamoyai.createbigcannons.munitions.big_cannon.drop_mortar_shell.DropMortarShellBlock;
@@ -93,7 +94,8 @@ public class PitchOrientedContraptionEntity extends OrientedContraptionEntity {
     protected void tickContraption() {
         super.tickContraption();
 
-        if (this.updatesOwnRotation) {
+        // a carriage sets these itself, or turning would not be drawn smoothly
+        if (this.updatesOwnRotation && !(this.getVehicle() instanceof CannonCarriageEntity)) {
             this.prevYaw = this.yaw;
             this.prevPitch = this.pitch;
             this.xRotO = this.getXRot();
