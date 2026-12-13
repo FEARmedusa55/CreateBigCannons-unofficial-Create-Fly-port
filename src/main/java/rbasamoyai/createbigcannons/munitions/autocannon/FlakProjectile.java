@@ -1,5 +1,7 @@
 package rbasamoyai.createbigcannons.munitions.autocannon;
 
+import rbasamoyai.createbigcannons.effects.CBCParticles;
+import rbasamoyai.createbigcannons.effects.CBCEffects;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
@@ -32,6 +34,7 @@ public class FlakProjectile extends AbstractAutocannonProjectile {
         this.burst = true;
         this.removeNextTick = true;
         ShellExplosions.explode(server, this, at, 1, 2.5f, CBCSounds.SHRAPNEL_SHELL_EXPLOSION, 4);
+        CBCEffects.send(server, CBCParticles.FLAK_CLOUD, at, Vec3.ZERO, 1, 1, 0);
         ShrapnelBurst.spawnCone(CBCEntityTypes.FLAK_BURST, server, at, this.getDeltaMovement(), 15, 0.25);
         return true;
     }

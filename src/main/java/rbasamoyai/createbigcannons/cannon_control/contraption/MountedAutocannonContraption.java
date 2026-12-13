@@ -1,5 +1,7 @@
 package rbasamoyai.createbigcannons.cannon_control.contraption;
 
+import rbasamoyai.createbigcannons.effects.CBCParticles;
+import rbasamoyai.createbigcannons.effects.CBCEffects;
 import com.zurrtum.create.api.contraption.ContraptionType;
 import com.zurrtum.create.content.contraptions.AssemblyException;
 import java.util.ArrayList;
@@ -203,8 +205,7 @@ public class MountedAutocannonContraption extends AbstractMountedCannonContrapti
         boolean machineGun = AutocannonAmmo.isMachineGun(round);
         level.playSound(null, spawn.x, spawn.y, spawn.z, machineGun ? CBCSounds.FIRE_MACHINE_GUN : CBCSounds.FIRE_AUTOCANNON,
                 SoundSource.BLOCKS, 8, machineGun ? 0.75f : 1);
-        level.sendParticles(net.minecraft.core.particles.ParticleTypes.SMOKE, true, true,
-                muzzle.x - direction.x * 0.4, muzzle.y - direction.y * 0.4, muzzle.z - direction.z * 0.4, 6, 0.1, 0.1, 0.1, 0.02);
+        CBCEffects.send(level, CBCParticles.AUTOCANNON_PLUME, muzzle.subtract(direction.scale(0.4)), direction, 1, 0, 0);
     }
 
     /** The empty casing drops out under the breech. */

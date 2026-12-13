@@ -1,5 +1,8 @@
 package rbasamoyai.createbigcannons.munitions.big_cannon;
 
+import rbasamoyai.createbigcannons.effects.CBCParticles;
+import rbasamoyai.createbigcannons.effects.CBCEffects;
+import rbasamoyai.createbigcannons.effects.CBCEffectOptions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -32,7 +35,7 @@ public abstract class AbstractBigCannonProjectile extends AbstractCannonProjecti
         if (!this.level().isClientSide() || this.isInGround() || this.isRemoved()) return;
         for (int i = 0; i < 4; ++i) {
             double partial = i * 0.25;
-            this.level().addAlwaysVisibleParticle(ParticleTypes.LARGE_SMOKE, true,
+            this.level().addAlwaysVisibleParticle(new CBCEffectOptions(CBCParticles.TRAIL_SMOKE, 1.6f, 0, 100), true,
                     Mth.lerp(partial, this.xOld, this.getX()), Mth.lerp(partial, this.yOld, this.getY()),
                     Mth.lerp(partial, this.zOld, this.getZ()), 0, 0, 0);
         }
@@ -83,6 +86,7 @@ public abstract class AbstractBigCannonProjectile extends AbstractCannonProjecti
         float durabilityPenalty = ((float) Math.max(0, hardnessPenalty) + 1) * (float) toughness / (float) incidentSpeed;
 
         state.onProjectileHit(level, state, blockHit, this);
+        CBCEffects.blockHit(level, state, location, normal, true);
         level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, state),
                 location.x, location.y, location.z, 40, 0.3, 0.3, 0.3, 0.2);
 

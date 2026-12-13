@@ -1,5 +1,6 @@
 package rbasamoyai.createbigcannons;
 
+import rbasamoyai.createbigcannons.effects.CBCParticles;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
 import rbasamoyai.createbigcannons.index.CBCFluids;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -36,6 +37,7 @@ public class CreateBigCannons implements ModInitializer {
     public void onInitialize() {
         CBCDataComponents.load();
         CBCSounds.load();
+        CBCParticles.load();
         CBCBlocks.load();
         CBCItems.all();
         Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, resource("combine_munition"), CombineMunitionRecipe.SERIALIZER);

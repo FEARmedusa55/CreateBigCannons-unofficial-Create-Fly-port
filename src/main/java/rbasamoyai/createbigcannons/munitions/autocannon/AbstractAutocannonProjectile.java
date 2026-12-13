@@ -1,5 +1,8 @@
 package rbasamoyai.createbigcannons.munitions.autocannon;
 
+import rbasamoyai.createbigcannons.effects.CBCParticles;
+import rbasamoyai.createbigcannons.effects.CBCEffects;
+import rbasamoyai.createbigcannons.effects.CBCEffectOptions;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -64,7 +67,7 @@ public abstract class AbstractAutocannonProjectile extends AbstractCannonProject
     private void trail() {
         for (int i = 0; i < 3; ++i) {
             double partial = i / 3.0;
-            this.level().addAlwaysVisibleParticle(this.entityData.get(TRACER) ? ParticleTypes.FLAME : ParticleTypes.SMOKE, true, Mth.lerp(partial, this.xOld, this.getX()),
+            this.level().addAlwaysVisibleParticle(this.entityData.get(TRACER) ? ParticleTypes.FLAME : new CBCEffectOptions(CBCParticles.TRAIL_SMOKE, 0.6f, 0, 30), true, Mth.lerp(partial, this.xOld, this.getX()),
                     Mth.lerp(partial, this.yOld, this.getY()), Mth.lerp(partial, this.zOld, this.getZ()), 0, 0, 0);
         }
     }
@@ -91,6 +94,7 @@ public abstract class AbstractAutocannonProjectile extends AbstractCannonProject
         }
 
         state.onProjectileHit(level, state, hit, this);
+        CBCEffects.blockHit(level, state, location, hit.getDirection().getUnitVec3(), false);
         level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, state), location.x, location.y, location.z,
                 6, 0.1, 0.1, 0.1, 0.1);
         SoundType sound = state.getSoundType();

@@ -1,5 +1,7 @@
 package rbasamoyai.createbigcannons.cannon_control.contraption;
 
+import rbasamoyai.createbigcannons.effects.CBCParticles;
+import rbasamoyai.createbigcannons.effects.CBCEffects;
 import net.minecraft.world.entity.Entity;
 import com.zurrtum.create.content.contraptions.StructureTransform;
 import net.minecraft.world.item.ItemStack;
@@ -303,29 +305,15 @@ public class MountedBigCannonContraption extends AbstractMountedCannonContraptio
         level.playSound(null, at.x, at.y, at.z, section.state().getSoundType().getBreakSound(), SoundSource.BLOCKS, volume, 0);
     }
 
-    /** Muzzle smoke, noise and shaking. The original's own particles are not ported yet. */
+    /** Muzzle smoke and flame, and a bang that shakes whoever it reaches. */
     private void playBlast(ServerLevel level, Vec3 muzzle, Vec3 direction, float charges) {
         float soundPower = Mth.clamp(charges / 16f, 0, 1);
         float tone = 2 + soundPower * -8 + level.getRandom().nextFloat() * 4f - 2f;
         float pitch = (float) Mth.clamp(Math.pow(2, tone / 12f), 0, 2);
-        level.playSound(null, muzzle.x, muzzle.y, muzzle.z, CBCSounds.FIRE_BIG_CANNON, SoundSource.BLOCKS,
-                10 + soundPower * 30, pitch);
-
         Vec3 mouth = muzzle.add(direction);
-        level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, true, true, mouth.x, mouth.y, mouth.z, 1, 0, 0, 0, 0);
-        for (int i = 0; i < 60; ++i) {
-            Vec3 at = mouth.add(direction.scale(level.getRandom().nextDouble() * charges * 1.5));
-            level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, true, true, at.x, at.y, at.z, 1, 0.3, 0.3, 0.3, 0.02);
-        }
-
-        double shakeDistance = charges * CBCDefaults.BIG_CANNON_BLAST_DISTANCE_MULTIPLIER;
-        for (ServerPlayer player : level.players()) {
-            double distance = Math.sqrt(player.distanceToSqr(muzzle));
-            if (distance >= shakeDistance) continue;
-            float shake = (float) (Math.min(45, charges * 6) * (1 - distance / shakeDistance));
-            RitchiesProjectileLib.shakePlayerScreen(player,
-                    new ScreenShakeEffect(0, shake, shake * 0.5f, shake * 0.5f, 1, 1, 1, muzzle.x, muzzle.y, muzzle.z));
-        }
+        CBCEffects.send(level, CBCParticles.BIG_CANNON_PLUME, mouth, direction, Math.max(4, charges * 2), charges, 0);
+        CBCEffects.send(level, CBCParticles.CANNON_BLAST_WAVE, mouth, Vec3.ZERO, 16 * (10 + soundPower * 30), charges * 6,
+                Math.round(pitch * 100));
     }
 
     /** A burst cannon: weak materials split where they failed, others shatter completely. */
@@ -405,6 +393,7 @@ public class MountedBigCannonContraption extends AbstractMountedCannonContraptio
         level.addFreshEntity(projectile);
         ControlPitchContraption controller = entity.getController();
         if (controller != null) controller.onRecoil(direction.scale(-0.1), centre, entity);
+        CBCEffects.send(level, CBCParticles.DROP_MORTAR_PLUME, spawnPos.add(direction), direction, 1, 0, 0);
         this.playBlast(level, spawnPos, direction, 2);
     }
 

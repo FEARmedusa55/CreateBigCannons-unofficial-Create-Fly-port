@@ -1,15 +1,15 @@
 {
 	"textures": [
-		"createbigcannons:cannon_smoke_0",
-		"createbigcannons:cannon_smoke_1",
-		"createbigcannons:cannon_smoke_2",
-		"createbigcannons:cannon_smoke_3",
-		"createbigcannons:cannon_smoke_4",
-		"createbigcannons:cannon_smoke_5",
-		"createbigcannons:cannon_smoke_6",
-		"createbigcannons:cannon_smoke_7",
-		"createbigcannons:cannon_smoke_8",
-		"createbigcannons:cannon_smoke_9",
-		"createbigcannons:cannon_smoke_10"
+		"createbigcannons:cannon_smoke_fallback0",
+		"createbigcannons:cannon_smoke_fallback1",
+		"createbigcannons:cannon_smoke_fallback2",
+		"createbigcannons:cannon_smoke_fallback3",
+		"createbigcannons:cannon_smoke_fallback4",
+		"createbigcannons:cannon_smoke_fallback5",
+		"createbigcannons:cannon_smoke_fallback6",
+		"createbigcannons:cannon_smoke_fallback7",
+		"createbigcannons:cannon_smoke_fallback8",
+		"createbigcannons:cannon_smoke_fallback9",
+		"createbigcannons:cannon_smoke_fallback10"
 	]
 }

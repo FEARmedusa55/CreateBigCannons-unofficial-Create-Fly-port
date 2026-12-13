@@ -1,5 +1,6 @@
 package rbasamoyai.createbigcannons.munitions;
 
+import rbasamoyai.createbigcannons.effects.CBCEffects;
 import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.WeakHashMap;
@@ -79,6 +80,10 @@ public abstract class AbstractCannonProjectile extends Projectile {
         }
 
         if (!this.isInGround() && !this.level().isClientSide()) this.clipAndDamage();
+        if (this.level() instanceof ServerLevel water && !this.isInGround()) {
+            CBCEffects.splash(water, this.position(), this.position().add(this.getDeltaMovement()),
+                    this.getBbWidth() > 0.5f);
+        }
 
         this.onTickRotate();
 

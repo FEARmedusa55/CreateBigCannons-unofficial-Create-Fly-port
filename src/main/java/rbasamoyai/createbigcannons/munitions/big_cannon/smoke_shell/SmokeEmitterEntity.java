@@ -1,5 +1,7 @@
 package rbasamoyai.createbigcannons.munitions.big_cannon.smoke_shell;
 
+import rbasamoyai.createbigcannons.effects.CBCParticles;
+import rbasamoyai.createbigcannons.effects.CBCEffectOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
@@ -32,7 +34,7 @@ public class SmokeEmitterEntity extends Entity {
         if (this.tickCount % 4 != 0) return;
         RandomSource random = this.level().getRandom();
         for (int i = 0; i < 30; ++i) {
-            this.level().addAlwaysVisibleParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE, true,
+            this.level().addAlwaysVisibleParticle(new CBCEffectOptions(CBCParticles.SMOKE_SHELL_SMOKE, 1.2f, 0, 90), true,
                     this.getX() + (random.nextDouble() - 0.5) * SIZE,
                     this.getY() + (random.nextDouble() - 0.3) * SIZE * 0.6,
                     this.getZ() + (random.nextDouble() - 0.5) * SIZE,

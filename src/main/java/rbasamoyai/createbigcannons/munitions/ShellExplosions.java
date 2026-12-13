@@ -1,5 +1,8 @@
 package rbasamoyai.createbigcannons.munitions;
 
+import rbasamoyai.createbigcannons.index.CBCSounds;
+import rbasamoyai.createbigcannons.effects.CBCParticles;
+import rbasamoyai.createbigcannons.effects.CBCEffects;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
@@ -40,10 +43,15 @@ public final class ShellExplosions {
         level.explode(source, damage, BLOCKS_ONLY, at.x, at.y, at.z, blockPower, false, Level.ExplosionInteraction.BLOCK,
                 ParticleTypes.EXPLOSION, ParticleTypes.EXPLOSION_EMITTER, WeightedList.of(),
                 BuiltInRegistries.SOUND_EVENT.wrapAsHolder(sound));
-        level.playSound(null, at.x, at.y, at.z, sound, SoundSource.BLOCKS, volume,
-                0.8f + level.getRandom().nextFloat() * 0.4f);
-        level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, true, true, at.x, at.y, at.z,
-                (int) (blockPower * 5), blockPower / 4, blockPower / 4, blockPower / 4, 0.03);
+        boolean fragments = sound == CBCSounds.SHRAPNEL_SHELL_EXPLOSION;
+        CBCEffects.send(level, CBCParticles.SHELL_BLAST_WAVE, at, Vec3.ZERO, 16 * volume, blockPower * 4,
+                80 + level.getRandom().nextInt(40));
+        if (fragments) {
+            CBCEffects.send(level, CBCParticles.SHRAPNEL_CLOUD, at, Vec3.ZERO, 1.2f, 1.5f, 0);
+        } else {
+            CBCEffects.send(level, CBCParticles.SHELL_EXPLOSION_CLOUD, at, Vec3.ZERO, 1,
+                    (float) Math.clamp(blockPower / 4.0, 0.7, 2.5), 0);
+        }
     }
 
     private static void hurt(ServerLevel level, Entity source, DamageSource damage, Vec3 at, float power) {
