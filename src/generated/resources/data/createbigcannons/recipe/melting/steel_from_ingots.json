@@ -1,0 +1,14 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    "#c:ingots/steel"
+  ],
+  "processing_time": 180,
+  "fluid_results": [
+    {
+      "amount": 7290,
+      "id": "createbigcannons:molten_steel"
+    }
+  ]
+}

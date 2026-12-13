@@ -105,6 +105,8 @@ public class CreateBigCannonsClient implements ClientModInitializer {
         MenuScreens.register(CBCMenuTypes.SET_TIMED_FUZE, FuzeSettingScreen::new);
         MenuScreens.register(CBCMenuTypes.SET_PROXIMITY_FUZE, FuzeSettingScreen::new);
         ShellTooltips.register();
+        CastingClient.register();
+        shaft(CBCBlockEntities.CANNON_DRILL);
         BlockEntityRendererRegistry.register(CBCBlockEntities.CANNON_MOUNT,
                 context -> new PartsRenderer<>(CannonMountRenderers::mount));
         mountTooltip(CBCBlockEntities.CANNON_MOUNT);

@@ -1,0 +1,16 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    "#c:ingots/copper",
+    "#c:ingots/zinc",
+    "create:cinder_flour"
+  ],
+  "processing_time": 200,
+  "results": [
+    {
+      "count": 2,
+      "id": "createbigcannons:bronze_ingot"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    "#c:ingots/nethersteel"
+  ],
+  "processing_time": 180,
+  "fluid_results": [
+    {
+      "amount": 7290,
+      "id": "createbigcannons:molten_nethersteel"
+    }
+  ]
+}

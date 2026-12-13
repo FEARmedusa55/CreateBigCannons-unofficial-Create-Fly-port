@@ -1,5 +1,13 @@
 package rbasamoyai.createbigcannons.index;
 
+import com.zurrtum.create.AllItems;
+import rbasamoyai.createbigcannons.crafting.boring.CannonDrillBlock;
+import rbasamoyai.createbigcannons.crafting.casting.FinishedCannonCastBlock;
+import rbasamoyai.createbigcannons.crafting.casting.CannonCastMouldBlock;
+import rbasamoyai.createbigcannons.crafting.casting.CannonCastBlock;
+import rbasamoyai.createbigcannons.crafting.IncompleteBreechBlock;
+import rbasamoyai.createbigcannons.crafting.UnboredSlidingBreechBlock;
+import rbasamoyai.createbigcannons.crafting.UnboredCannonBlock;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.item.ItemStack;
 import rbasamoyai.createbigcannons.cannons.autocannon.AutocannonMaterial;
@@ -192,6 +200,74 @@ public class CBCBlocks {
     public static final Block SHRAPNEL_SHELL = shell("shrapnel_shell", () -> CBCEntityTypes.SHRAPNEL_SHELL, false);
     public static final Block AP_SHELL = shell("ap_shell", () -> CBCEntityTypes.AP_SHELL, true);
 
+    public static final Block CASTING_SAND = machine("casting_sand", Block::new,
+            BlockBehaviour.Properties.of().strength(0.6f).sound(SoundType.SAND));
+    public static final Block CANNON_CAST = machine("cannon_cast", CannonCastBlock::new,
+            BlockBehaviour.Properties.of().strength(1.0f).sound(SoundType.SAND).noOcclusion());
+    public static final Block FINISHED_CANNON_CAST = machine("finished_cannon_cast", FinishedCannonCastBlock::new,
+            BlockBehaviour.Properties.of().strength(0.6f).sound(SoundType.SAND).noOcclusion());
+    public static final Block CANNON_DRILL = machine("cannon_drill", CannonDrillBlock::new,
+            BlockBehaviour.Properties.of().strength(2.0f, 6.0f).sound(SoundType.WOOD).noOcclusion());
+
+    static {
+        machine("unbored_cast_iron_cannon_barrel", UnboredCannonBlock::new, CAST_PART());
+        machine("unbored_cast_iron_cannon_chamber", UnboredCannonBlock::new, CAST_PART());
+        machine("unbored_bronze_cannon_barrel", UnboredCannonBlock::new, CAST_PART());
+        machine("unbored_bronze_cannon_chamber", UnboredCannonBlock::new, CAST_PART());
+        machine("unbored_cast_iron_sliding_breech", UnboredSlidingBreechBlock::new, CAST_PART());
+        machine("unbored_cast_iron_autocannon_barrel", UnboredCannonBlock::new, CAST_PART());
+        machine("unbored_cast_iron_autocannon_breech", UnboredCannonBlock::new, CAST_PART());
+        machine("unbored_cast_iron_autocannon_recoil_spring", UnboredCannonBlock::new, CAST_PART());
+        machine("unbored_bronze_sliding_breech", UnboredSlidingBreechBlock::new, CAST_PART());
+        machine("unbored_bronze_autocannon_barrel", UnboredCannonBlock::new, CAST_PART());
+        machine("unbored_bronze_autocannon_breech", UnboredCannonBlock::new, CAST_PART());
+        machine("unbored_bronze_autocannon_recoil_spring", UnboredCannonBlock::new, CAST_PART());
+        machine("unbored_steel_sliding_breech", UnboredSlidingBreechBlock::new, CAST_PART());
+        machine("unbored_steel_autocannon_barrel", UnboredCannonBlock::new, CAST_PART());
+        machine("unbored_steel_autocannon_breech", UnboredCannonBlock::new, CAST_PART());
+        machine("unbored_steel_autocannon_recoil_spring", UnboredCannonBlock::new, CAST_PART());
+        machine("unbored_steel_screw_breech", UnboredCannonBlock::new, CAST_PART());
+        machine("unbored_nethersteel_screw_breech", UnboredCannonBlock::new, CAST_PART());
+        machine("incomplete_cast_iron_sliding_breech", p -> new IncompleteBreechBlock.Sliding(p,
+                () -> new Item[]{AllItems.SHAFT, part("cast_iron_sliding_breechblock")}, () -> CAST_IRON_SLIDING_BREECH), CAST_PART());
+        machine("incomplete_cast_iron_autocannon_breech", p -> new IncompleteBreechBlock(p,
+                () -> new Item[]{part("cast_iron_autocannon_breech_extractor")}, () -> CAST_IRON_AUTOCANNON_BREECH), CAST_PART());
+        machine("incomplete_cast_iron_autocannon_recoil_spring", p -> new IncompleteBreechBlock(p,
+                () -> new Item[]{part("recoil_spring")}, () -> CAST_IRON_AUTOCANNON_RECOIL_SPRING), CAST_PART());
+        machine("incomplete_bronze_sliding_breech", p -> new IncompleteBreechBlock.Sliding(p,
+                () -> new Item[]{AllItems.SHAFT, part("bronze_sliding_breechblock")}, () -> BRONZE_SLIDING_BREECH), CAST_PART());
+        machine("incomplete_bronze_autocannon_breech", p -> new IncompleteBreechBlock(p,
+                () -> new Item[]{part("bronze_autocannon_breech_extractor")}, () -> BRONZE_AUTOCANNON_BREECH), CAST_PART());
+        machine("incomplete_bronze_autocannon_recoil_spring", p -> new IncompleteBreechBlock(p,
+                () -> new Item[]{part("recoil_spring")}, () -> BRONZE_AUTOCANNON_RECOIL_SPRING), CAST_PART());
+        machine("incomplete_steel_sliding_breech", p -> new IncompleteBreechBlock.Sliding(p,
+                () -> new Item[]{AllItems.SHAFT, part("steel_sliding_breechblock")}, () -> STEEL_SLIDING_BREECH), CAST_PART());
+        machine("incomplete_steel_autocannon_breech", p -> new IncompleteBreechBlock(p,
+                () -> new Item[]{part("steel_autocannon_breech_extractor")}, () -> STEEL_AUTOCANNON_BREECH), CAST_PART());
+        machine("incomplete_steel_autocannon_recoil_spring", p -> new IncompleteBreechBlock(p,
+                () -> new Item[]{part("recoil_spring")}, () -> STEEL_AUTOCANNON_RECOIL_SPRING), CAST_PART());
+        machine("incomplete_steel_screw_breech", p -> new IncompleteBreechBlock.Staged(p,
+                () -> new Item[]{AllItems.SHAFT, part("steel_screw_lock")}, () -> STEEL_SCREW_BREECH), CAST_PART());
+        machine("incomplete_nethersteel_screw_breech", p -> new IncompleteBreechBlock.Staged(p,
+                () -> new Item[]{AllItems.SHAFT, part("nethersteel_screw_lock")}, () -> NETHERSTEEL_SCREW_BREECH), CAST_PART());
+        machine("very_small_cast_mould", p -> new CannonCastMouldBlock(p, Block.box(2, 0, 2, 14, 17, 14), "very_small"),
+                BlockBehaviour.Properties.of().strength(2.0f).sound(SoundType.WOOD).noOcclusion());
+        machine("medium_cast_mould", p -> new CannonCastMouldBlock(p, Block.box(0, 0, 0, 16, 17, 16), "medium"),
+                BlockBehaviour.Properties.of().strength(2.0f).sound(SoundType.WOOD).noOcclusion());
+        machine("cannon_end_cast_mould", p -> new CannonCastMouldBlock(p, Block.box(0, 0, 0, 16, 17, 16), "cannon_end"),
+                BlockBehaviour.Properties.of().strength(2.0f).sound(SoundType.WOOD).noOcclusion());
+        machine("sliding_breech_cast_mould", p -> new CannonCastMouldBlock(p, Block.box(0, 0, 0, 16, 17, 16), "sliding_breech"),
+                BlockBehaviour.Properties.of().strength(2.0f).sound(SoundType.WOOD).noOcclusion());
+        machine("screw_breech_cast_mould", p -> new CannonCastMouldBlock(p, Block.box(0, 0, 0, 16, 17, 16), "screw_breech"),
+                BlockBehaviour.Properties.of().strength(2.0f).sound(SoundType.WOOD).noOcclusion());
+        machine("autocannon_barrel_cast_mould", p -> new CannonCastMouldBlock(p, Block.box(6, 0, 6, 10, 17, 10), "autocannon_barrel"),
+                BlockBehaviour.Properties.of().strength(2.0f).sound(SoundType.WOOD).noOcclusion());
+        machine("autocannon_breech_cast_mould", p -> new CannonCastMouldBlock(p, Block.box(4, 0, 4, 12, 17, 12), "autocannon_breech"),
+                BlockBehaviour.Properties.of().strength(2.0f).sound(SoundType.WOOD).noOcclusion());
+        machine("autocannon_recoil_spring_cast_mould", p -> new CannonCastMouldBlock(p, Block.box(5, 0, 5, 11, 17, 11), "autocannon_recoil_spring"),
+                BlockBehaviour.Properties.of().strength(2.0f).sound(SoundType.WOOD).noOcclusion());
+    }
+
     public static final TagKey<Block> THICK_TUBING = tag("thick_tubing");
     public static final TagKey<Block> REDUCES_SPREAD = tag("reduces_spread");
 
@@ -264,6 +340,14 @@ public class CBCBlocks {
         return block;
     }
 
+    private static BlockBehaviour.Properties CAST_PART() {
+        return BlockBehaviour.Properties.of().strength(4.0f, 6.0f).sound(SoundType.NETHERITE_BLOCK).noOcclusion();
+    }
+
+    private static Item part(String name) {
+        return BuiltInRegistries.ITEM.getValue(CreateBigCannons.resource(name));
+    }
+
     private static void scrap(String name) {
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, CreateBigCannons.resource(name));
         ITEMS.add(Registry.register(BuiltInRegistries.ITEM, key, new Item(new Item.Properties().setId(key))));
@@ -282,6 +366,11 @@ public class CBCBlocks {
         item("guncotton", Item::new, new Item.Properties());
         item("packed_guncotton", Item::new, new Item.Properties());
         item("recoil_spring", Item::new, new Item.Properties());
+        for (String name : new String[]{"bronze_ingot", "steel_ingot", "nethersteel_ingot", "cast_iron_sliding_breechblock",
+                "bronze_sliding_breechblock", "steel_sliding_breechblock", "steel_screw_lock", "nethersteel_screw_lock"}) {
+            item(name, Item::new, new Item.Properties());
+        }
+        BlockStressValues.IMPACTS.register(CANNON_DRILL, () -> 8.0);
         item("impact_fuze", ImpactFuzeItem::new, new Item.Properties());
         item("timed_fuze", TimedFuzeItem::new, new Item.Properties().component(CBCDataComponents.FUZE_TIMER, 20));
         item("proximity_fuze", ProximityFuzeItem::new,

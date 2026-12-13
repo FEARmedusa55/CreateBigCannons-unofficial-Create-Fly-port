@@ -1,0 +1,14 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    "#c:nuggets/cast_iron"
+  ],
+  "processing_time": 20,
+  "fluid_results": [
+    {
+      "amount": 810,
+      "id": "createbigcannons:molten_cast_iron"
+    }
+  ]
+}

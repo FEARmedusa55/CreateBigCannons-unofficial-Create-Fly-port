@@ -1,0 +1,10 @@
+{
+  "type": "create:cutting",
+  "ingredient": "#minecraft:logs",
+  "processing_time": 100,
+  "results": [
+    {
+      "id": "createbigcannons:autocannon_barrel_cast_mould"
+    }
+  ]
+}

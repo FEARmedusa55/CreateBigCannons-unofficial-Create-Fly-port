@@ -1,5 +1,7 @@
 package rbasamoyai.createbigcannons.index;
 
+import rbasamoyai.createbigcannons.crafting.boring.CannonDrillBlockEntity;
+import rbasamoyai.createbigcannons.crafting.casting.CannonCastBlockEntity;
 import rbasamoyai.createbigcannons.cannons.autocannon.AutocannonBreechBlockEntity;
 import rbasamoyai.createbigcannons.cannons.autocannon.AutocannonBlockEntity;
 import rbasamoyai.createbigcannons.cannon_control.fixed_cannon_mount.FixedCannonMountBlockEntity;
@@ -71,6 +73,14 @@ public class CBCBlockEntities {
             BuiltInRegistries.BLOCK_ENTITY_TYPE, CreateBigCannons.resource("autocannon_breech"),
             FabricBlockEntityTypeBuilder.create(AutocannonBreechBlockEntity::new,
                     CBCBlocks.CAST_IRON_AUTOCANNON_BREECH, CBCBlocks.BRONZE_AUTOCANNON_BREECH, CBCBlocks.STEEL_AUTOCANNON_BREECH).build());
+
+    public static final BlockEntityType<CannonCastBlockEntity> CANNON_CAST = Registry.register(
+            BuiltInRegistries.BLOCK_ENTITY_TYPE, CreateBigCannons.resource("cannon_cast"),
+            FabricBlockEntityTypeBuilder.create(CannonCastBlockEntity::new, CBCBlocks.CANNON_CAST).build());
+
+    public static final BlockEntityType<CannonDrillBlockEntity> CANNON_DRILL = Registry.register(
+            BuiltInRegistries.BLOCK_ENTITY_TYPE, CreateBigCannons.resource("cannon_drill"),
+            FabricBlockEntityTypeBuilder.create(CannonDrillBlockEntity::new, CBCBlocks.CANNON_DRILL).build());
 
     public static void load() {
     }

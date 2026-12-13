@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "createbigcannons:block/cannon_cast"
+      "model": "createbigcannons:block/casting_sand"
     }
   }
 }

@@ -1,0 +1,10 @@
+{
+  "type": "create:cutting",
+  "ingredient": "#minecraft:logs",
+  "processing_time": 100,
+  "results": [
+    {
+      "id": "createbigcannons:autocannon_recoil_spring_cast_mould"
+    }
+  ]
+}

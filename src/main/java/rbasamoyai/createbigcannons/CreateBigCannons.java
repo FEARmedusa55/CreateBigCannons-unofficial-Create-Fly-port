@@ -1,5 +1,7 @@
 package rbasamoyai.createbigcannons;
 
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
+import rbasamoyai.createbigcannons.index.CBCFluids;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.Registry;
 import rbasamoyai.createbigcannons.crafting.CombineMunitionRecipe;
@@ -37,7 +39,9 @@ public class CreateBigCannons implements ModInitializer {
         CBCBlocks.load();
         CBCItems.all();
         Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, resource("combine_munition"), CombineMunitionRecipe.SERIALIZER);
+        CBCFluids.load();
         CBCBlockEntities.load();
+        FluidStorage.SIDED.registerForBlockEntity((cast, side) -> cast.storage(), CBCBlockEntities.CANNON_CAST);
         CBCEntityTypes.load();
         CBCContraptionTypes.load();
         CBCMenuTypes.load();
