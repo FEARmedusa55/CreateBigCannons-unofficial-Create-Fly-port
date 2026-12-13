@@ -1,0 +1,37 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": "#c:ingots/cast_iron",
+  "transitional_item": {
+    "id": "createbigcannons:partial_cast_iron_autocannon_breech_extractor"
+  },
+  "result": {
+    "id": "createbigcannons:cast_iron_autocannon_breech_extractor"
+  },
+  "loops": 1,
+  "sequence": [
+    {
+      "type": "create:cutting",
+      "ingredient": "$ingredient",
+      "processing_time": 100,
+      "results": [
+        "$result"
+      ]
+    },
+    {
+      "type": "create:cutting",
+      "ingredient": "$ingredient",
+      "processing_time": 100,
+      "results": [
+        "$result"
+      ]
+    },
+    {
+      "type": "create:cutting",
+      "ingredient": "$ingredient",
+      "processing_time": 100,
+      "results": [
+        "$result"
+      ]
+    }
+  ]
+}

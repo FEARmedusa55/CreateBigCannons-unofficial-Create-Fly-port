@@ -1,5 +1,6 @@
 package rbasamoyai.createbigcannons.index;
 
+import com.zurrtum.create.content.processing.sequenced.SequencedAssemblyItem;
 import java.util.function.Function;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -22,6 +23,21 @@ public class CBCItems {
     public static final Item AUTOCANNON_AMMO_CONTAINER = register("autocannon_ammo_container",
             p -> new AutocannonAmmoContainerItem(p.stacksTo(1)));
 
+    public static final Item GUNPOWDER_PINCH = register("gunpowder_pinch", Item::new);
+    public static final Item AUTOCANNON_CARTRIDGE_SHEET = register("autocannon_cartridge_sheet", Item::new);
+    public static final Item SPRING_WIRE = register("spring_wire", Item::new);
+    public static final Item CAST_IRON_EXTRACTOR = register("cast_iron_autocannon_breech_extractor", Item::new);
+    public static final Item BRONZE_EXTRACTOR = register("bronze_autocannon_breech_extractor", Item::new);
+    public static final Item STEEL_EXTRACTOR = register("steel_autocannon_breech_extractor", Item::new);
+
+    static {
+        for (String name : new String[]{"partially_formed_autocannon_cartridge", "partially_filled_autocannon_cartridge",
+                "partially_assembled_machine_gun_round", "partial_recoil_spring",
+                "partial_cast_iron_autocannon_breech_extractor"}) {
+            register(name, SequencedAssemblyItem::new);
+        }
+    }
+
     private static Item register(String name, Function<Item.Properties, Item> factory) {
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, CreateBigCannons.resource(name));
         return Registry.register(BuiltInRegistries.ITEM, key, factory.apply(new Item.Properties().setId(key)));
@@ -29,7 +45,8 @@ public class CBCItems {
 
     /** In creative tab order. */
     public static Item[] all() {
-        return new Item[]{EMPTY_AUTOCANNON_CARTRIDGE, FILLED_AUTOCANNON_CARTRIDGE, AP_AUTOCANNON_ROUND,
+        return new Item[]{GUNPOWDER_PINCH, AUTOCANNON_CARTRIDGE_SHEET, SPRING_WIRE, CAST_IRON_EXTRACTOR,
+                BRONZE_EXTRACTOR, STEEL_EXTRACTOR, EMPTY_AUTOCANNON_CARTRIDGE, FILLED_AUTOCANNON_CARTRIDGE, AP_AUTOCANNON_ROUND,
                 FLAK_AUTOCANNON_ROUND, AUTOCANNON_CARTRIDGE, EMPTY_MACHINE_GUN_ROUND, MACHINE_GUN_ROUND,
                 AUTOCANNON_AMMO_CONTAINER};
     }

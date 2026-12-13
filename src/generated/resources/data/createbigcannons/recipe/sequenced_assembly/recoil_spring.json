@@ -1,0 +1,34 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": "createbigcannons:spring_wire",
+  "transitional_item": {
+    "id": "createbigcannons:partial_recoil_spring"
+  },
+  "result": {
+    "id": "createbigcannons:recoil_spring"
+  },
+  "loops": 1,
+  "sequence": [
+    {
+      "type": "create:pressing",
+      "ingredient": "$ingredient",
+      "results": [
+        "$result"
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredient": "$ingredient",
+      "results": [
+        "$result"
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredient": "$ingredient",
+      "results": [
+        "$result"
+      ]
+    }
+  ]
+}

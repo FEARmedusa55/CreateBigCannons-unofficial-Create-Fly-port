@@ -1,0 +1,29 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": "createbigcannons:empty_machine_gun_round",
+  "transitional_item": {
+    "id": "createbigcannons:partially_assembled_machine_gun_round"
+  },
+  "result": {
+    "id": "createbigcannons:machine_gun_round"
+  },
+  "loops": 1,
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "target": "$ingredient",
+      "ingredient": "#createbigcannons:gunpowder_pinch",
+      "results": [
+        "$result"
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "target": "$ingredient",
+      "ingredient": "#c:nuggets/copper",
+      "results": [
+        "$result"
+      ]
+    }
+  ]
+}

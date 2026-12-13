@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "target": "createbigcannons:empty_autocannon_cartridge",
+  "ingredient": "#createbigcannons:gunpowder",
+  "results": [
+    {
+      "id": "createbigcannons:filled_autocannon_cartridge"
+    }
+  ]
+}

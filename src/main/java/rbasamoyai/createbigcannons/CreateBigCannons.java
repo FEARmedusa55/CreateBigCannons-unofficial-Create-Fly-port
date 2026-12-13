@@ -1,5 +1,8 @@
 package rbasamoyai.createbigcannons;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Registry;
+import rbasamoyai.createbigcannons.crafting.CombineMunitionRecipe;
 import rbasamoyai.createbigcannons.index.CBCItems;
 import rbasamoyai.createbigcannons.cannons.autocannon.AutocannonBlockEntity;
 import net.minecraft.world.item.ItemStack;
@@ -33,6 +36,7 @@ public class CreateBigCannons implements ModInitializer {
         CBCSounds.load();
         CBCBlocks.load();
         CBCItems.all();
+        Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, resource("combine_munition"), CombineMunitionRecipe.SERIALIZER);
         CBCBlockEntities.load();
         CBCEntityTypes.load();
         CBCContraptionTypes.load();

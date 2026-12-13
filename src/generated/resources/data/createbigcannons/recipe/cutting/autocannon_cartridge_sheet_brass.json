@@ -1,0 +1,11 @@
+{
+  "type": "create:cutting",
+  "ingredient": "#c:plates/brass",
+  "processing_time": 100,
+  "results": [
+    {
+      "count": 6,
+      "id": "createbigcannons:autocannon_cartridge_sheet"
+    }
+  ]
+}
