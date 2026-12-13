@@ -45,7 +45,10 @@ public class PowderChargeBlock extends RotatedPillarBlock implements BigCannonMu
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         boolean inWater = context.getLevel().getFluidState(context.getClickedPos()).getType() == Fluids.WATER;
-        boolean damp = inWater || context.getItemInHand().getOrDefault(CBCDataComponents.DAMP, false);
+        boolean damp = (inWater || context.getItemInHand().getOrDefault(CBCDataComponents.DAMP, false))
+                // like a wet sponge, it dries at once where water boils away
+                && !context.getLevel().environmentAttributes().getValue(
+                        net.minecraft.world.attribute.EnvironmentAttributes.WATER_EVAPORATES, context.getClickedPos());
         return super.getStateForPlacement(context).setValue(DAMP, damp);
     }
 

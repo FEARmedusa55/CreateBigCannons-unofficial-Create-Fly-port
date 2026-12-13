@@ -58,8 +58,20 @@ public class CannonCastBlockEntity extends SmartBlockEntity {
         @Override
         protected void onFinalCommit() {
             CannonCastBlockEntity.this.notifyUpdate();
+            CannonCastBlockEntity.this.updateComparators();
         }
     };
+
+    private void updateComparators() {
+        if (this.level == null) return;
+        for (CannonCastBlockEntity layer : this.column()) {
+            for (BlockPos around : BlockPos.betweenClosed(layer.worldPosition.offset(-1, 0, -1), layer.worldPosition.offset(1, 0, 1))) {
+                if (this.level.getBlockEntity(around) instanceof CannonCastBlockEntity) {
+                    this.level.updateNeighbourForOutputSignal(around, CBCBlocks.CANNON_CAST);
+                }
+            }
+        }
+    }
 
     public CannonCastBlockEntity(BlockPos pos, BlockState state) {
         super(CBCBlockEntities.CANNON_CAST, pos, state);

@@ -1,16 +1,18 @@
 package rbasamoyai.createbigcannons.client;
 
+import com.zurrtum.create.client.ponder.api.registration.MultiSceneBuilder;
 import com.zurrtum.create.client.ponder.api.registration.PonderPlugin;
 import com.zurrtum.create.client.ponder.api.registration.PonderSceneRegistrationHelper;
 import java.util.Arrays;
-import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import rbasamoyai.createbigcannons.CreateBigCannons;
+import rbasamoyai.createbigcannons.client.ponder.CannonCraftingScenes;
+import rbasamoyai.createbigcannons.client.ponder.CannonKineticsScenes;
+import rbasamoyai.createbigcannons.client.ponder.CannonLoadingScenes;
+import rbasamoyai.createbigcannons.client.ponder.CannonMountScenes;
+import rbasamoyai.createbigcannons.client.ponder.CannonPortScenes;
 
-/**
- * The original's Ponder structures and captions. Its animations are not ported: each scene builds the
- * setup layer by layer and then reads through the captions.
- */
+/** The original's scenes for everything that is ported. */
 public class CBCPonder implements PonderPlugin {
     @Override
     public String getModId() {
@@ -19,42 +21,46 @@ public class CBCPonder implements PonderPlugin {
 
     @Override
     public void registerScenes(PonderSceneRegistrationHelper<Identifier> helper) {
-        scene(helper, "cannon_mount/assembly_and_use", "cannon_mount/assembly_and_use", 5, 6, 5, 4, "cannon_mount");
-        scene(helper, "cannon_mount/firing_big_cannons", "cannon_mount/firing_big_cannons", 5, 5, 5, 4, "cannon_mount");
-        scene(helper, "cannon_mount/upside_down_cannon_mounts", "cannon_mount/upside_down_cannon_mounts", 5, 4, 5, 2, "cannon_mount");
-        scene(helper, "cannon_mount/using_extensions", "cannon_mount/using_cannon_mount_extensions", 6, 6, 6, 2, "cannon_mount_extension", "cannon_mount");
-        scene(helper, "cannon_mount/using_autocannons", "cannon_mount/using_autocannons", 5, 6, 5, 5, "cast_iron_autocannon_breech", "cast_iron_autocannon_barrel", "cast_iron_autocannon_recoil_spring", "bronze_autocannon_breech", "bronze_autocannon_barrel", "bronze_autocannon_recoil_spring", "steel_autocannon_breech", "steel_autocannon_barrel", "steel_autocannon_recoil_spring");
-        scene(helper, "cannon_mount/using_fixed_cannon_mounts", "cannon_mount/using_fixed_cannon_mounts", 5, 3, 5, 7, "fixed_cannon_mount");
-        scene(helper, "cannon_loader/loading_big_cannons", "cannon_loader/loading_big_cannons", 9, 4, 9, 6, "cannon_loader", "ram_head", "worm_head");
-        scene(helper, "cannon_loader/handloading_tools", "cannon_loader/handloading_tools", 5, 2, 5, 3, "ram_rod", "worm");
-        scene(helper, "munitions/cannon_loads", "munitions/cannon_loads", 5, 3, 5, 13, "powder_charge");
-        scene(helper, "munitions/fuzing_munitions", "munitions/fuzing_munitions", 6, 2, 5, 3, "impact_fuze", "timed_fuze", "proximity_fuze", "he_shell");
-        scene(helper, "cannon_mount/sliding_breech", "cannon_kinetics/sliding_breech", 5, 3, 5, 4, "cast_iron_sliding_breech", "bronze_sliding_breech", "steel_sliding_breech");
-        scene(helper, "cannon_mount/screw_breech", "cannon_kinetics/screw_breech", 5, 4, 5, 4, "steel_screw_breech", "nethersteel_screw_breech");
-        scene(helper, "cannon_crafting/cannon_casting", "cannon_crafting/cannon_casting", 6, 5, 6, 11, "casting_sand");
+        components(helper, "cannon_mount", "yaw_controller", "cannon_mount_extension")
+            .addStoryBoard("cannon_mount/assembly_and_use", CannonMountScenes::assemblyAndUse)
+            .addStoryBoard("cannon_mount/firing_big_cannons", CannonMountScenes::firingBigCannons)
+            .addStoryBoard("cannon_mount/upside_down_cannon_mounts", CannonMountScenes::upsideDownCannonMounts)
+            .addStoryBoard("cannon_mount/using_cannon_mount_extensions", CannonMountScenes::usingExtensions)
+            .addStoryBoard("cannon_mount/using_autocannons", CannonMountScenes::usingAutocannons)
+            .addStoryBoard("cannon_mount/customizing_autocannons", CannonMountScenes::customizingAutocannons);
+        components(helper, "cast_iron_autocannon_breech", "cast_iron_autocannon_barrel", "cast_iron_autocannon_recoil_spring", "bronze_autocannon_breech", "bronze_autocannon_barrel", "bronze_autocannon_recoil_spring", "steel_autocannon_breech", "steel_autocannon_barrel", "steel_autocannon_recoil_spring")
+            .addStoryBoard("cannon_mount/using_autocannons", CannonMountScenes::usingAutocannons)
+            .addStoryBoard("cannon_mount/customizing_autocannons", CannonMountScenes::customizingAutocannons);
+        components(helper, "fixed_cannon_mount")
+            .addStoryBoard("cannon_mount/using_fixed_cannon_mounts", CannonMountScenes::usingFixedCannonMounts);
+        components(helper, "cannon_loader", "ram_head", "worm_head")
+            .addStoryBoard("cannon_loader/loading_big_cannons", CannonLoadingScenes::loadingBigCannons);
+        components(helper, "cannon_loader", "powder_charge")
+            .addStoryBoard("munitions/cannon_loads", CannonLoadingScenes::cannonLoads);
+        components(helper, "powder_charge")
+            .addStoryBoard("munitions/wet_ammo_storage", CannonLoadingScenes::wetAmmoStorage);
+        components(helper, "impact_fuze", "timed_fuze", "proximity_fuze", "delayed_impact_fuze", "wired_fuze", "he_shell", "shrapnel_shell", "ap_shell", "fluid_shell", "smoke_shell", "drop_mortar_shell", "flak_autocannon_round")
+            .addStoryBoard("munitions/fuzing_munitions", CannonLoadingScenes::fuzingMunitions);
+        components(helper, "cast_iron_sliding_breech", "bronze_sliding_breech", "steel_sliding_breech")
+            .addStoryBoard("cannon_kinetics/sliding_breech", CannonKineticsScenes::slidingBreech);
+        components(helper, "steel_screw_breech", "nethersteel_screw_breech")
+            .addStoryBoard("cannon_kinetics/screw_breech", CannonKineticsScenes::screwBreech);
+        components(helper, "casting_sand")
+            .addStoryBoard("cannon_crafting/cannon_casting", CannonCraftingScenes::cannonCasting);
+        components(helper, "cannon_drill")
+            .addStoryBoard("cannon_crafting/cannon_boring", CannonPortScenes::cannonBoring);
+        components(helper, "very_small_steel_cannon_layer", "small_steel_cannon_layer", "medium_steel_cannon_layer", "large_steel_cannon_layer", "very_large_steel_cannon_layer", "very_small_nethersteel_cannon_layer", "small_nethersteel_cannon_layer", "medium_nethersteel_cannon_layer", "large_nethersteel_cannon_layer", "very_large_nethersteel_cannon_layer")
+            .addStoryBoard("cannon_crafting/finishing_built_up_cannons", CannonPortScenes::builtUpCannons);
+        components(helper, "incomplete_cast_iron_sliding_breech", "incomplete_cast_iron_autocannon_breech", "incomplete_cast_iron_autocannon_recoil_spring", "incomplete_bronze_sliding_breech", "incomplete_bronze_autocannon_breech", "incomplete_bronze_autocannon_recoil_spring", "incomplete_steel_sliding_breech", "incomplete_steel_autocannon_breech", "incomplete_steel_autocannon_recoil_spring", "incomplete_steel_screw_breech", "incomplete_nethersteel_screw_breech")
+            .addStoryBoard("cannon_crafting/incomplete_cannon_blocks", CannonCraftingScenes::incompleteCannonBlocks);
+        components(helper, "worm", "ram_rod")
+            .addStoryBoard("cannon_loader/handloading_tools", CannonLoadingScenes::handloadingTools);
+        components(helper, "autocannon_ammo_container")
+            .addStoryBoard("munitions/using_autocannon_ammo_container", CannonLoadingScenes::usingAutocannonAmmoContainer)
+            .addStoryBoard("munitions/filling_autocannon_ammo_container", CannonLoadingScenes::fillingAutocannonAmmoContainer);
     }
 
-    private static void scene(PonderSceneRegistrationHelper<Identifier> helper, String id, String structure,
-                              int width, int height, int depth, int captions, String... items) {
-        helper.forComponents(Arrays.stream(items).map(CreateBigCannons::resource).toArray(Identifier[]::new))
-                .addStoryBoard(structure, (scene, util) -> {
-                    scene.title(id, "");
-                    scene.configureBasePlate(0, 0, Math.max(width, depth));
-                    scene.showBasePlate();
-                    scene.idle(10);
-                    for (int y = 1; y < height; ++y) {
-                        scene.world().showSection(util.select().fromTo(0, y, 0, width - 1, y, depth - 1), Direction.DOWN);
-                        scene.idle(5);
-                    }
-                    scene.idle(20);
-                    for (int i = 0; i < captions; ++i) {
-                        scene.overlay().showText(80).text("")
-                                .pointAt(util.vector().centerOf(width / 2, Math.min(2, height - 1), depth / 2))
-                                .placeNearTarget()
-                                .attachKeyFrame();
-                        scene.idle(90);
-                    }
-                    scene.markAsFinished();
-                });
+    private static MultiSceneBuilder components(PonderSceneRegistrationHelper<Identifier> helper, String... items) {
+        return helper.forComponents(Arrays.stream(items).map(CreateBigCannons::resource).toArray(Identifier[]::new));
     }
 }

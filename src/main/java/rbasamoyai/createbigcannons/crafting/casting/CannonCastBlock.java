@@ -20,4 +20,17 @@ public class CannonCastBlock extends Block implements IBE<CannonCastBlockEntity>
     public BlockEntityType<? extends CannonCastBlockEntity> getBlockEntityType() {
         return CBCBlockEntities.CANNON_CAST;
     }
+
+    @Override
+    protected boolean hasAnalogOutputSignal(net.minecraft.world.level.block.state.BlockState state) {
+        return true;
+    }
+
+    /** 0 to 14 by how full the column is. A finished cast gives 15. */
+    @Override
+    protected int getAnalogOutputSignal(net.minecraft.world.level.block.state.BlockState state, net.minecraft.world.level.Level level,
+                                        net.minecraft.core.BlockPos pos, net.minecraft.core.Direction direction) {
+        return level.getBlockEntity(pos) instanceof CannonCastBlockEntity cast
+                ? (int) (Math.min(cast.fillFraction(), 1) * 14) : 0;
+    }
 }

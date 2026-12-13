@@ -29,4 +29,15 @@ public class FinishedCannonCastBlock extends Block {
             if (level.getBlockState(near).is(this)) level.destroyBlock(near.immutable(), false);
         }
     }
+
+    @Override
+    protected boolean hasAnalogOutputSignal(net.minecraft.world.level.block.state.BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(net.minecraft.world.level.block.state.BlockState state, net.minecraft.world.level.Level level,
+                                        net.minecraft.core.BlockPos pos, net.minecraft.core.Direction direction) {
+        return 15;
+    }
 }

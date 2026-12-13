@@ -141,6 +141,15 @@ public class CannonMountBlockEntity extends KineticBlockEntity
         return this.mountedContraption.maximumElevation();
     }
 
+    /** For Ponder, which turns the mount by hand. */
+    public void setPitch(float pitch) {
+        this.cannonPitch = pitch;
+    }
+
+    public void setYaw(float yaw) {
+        this.cannonYaw = yaw;
+    }
+
     public boolean isRunning() {
         return this.running;
     }
