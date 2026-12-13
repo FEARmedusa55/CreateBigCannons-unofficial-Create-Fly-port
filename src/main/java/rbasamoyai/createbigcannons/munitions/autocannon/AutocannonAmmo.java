@@ -36,6 +36,10 @@ public final class AutocannonAmmo {
         return flak;
     }
 
+    public static boolean isTracer(ItemStack stack) {
+        return (isMachineGun(stack) ? stack : roundIn(stack)).getOrDefault(CBCDataComponents.TRACER, false);
+    }
+
     /** The empty casing a shot leaves behind. */
     public static ItemStack spent(ItemStack round) {
         return new ItemStack(isMachineGun(round) ? CBCItems.EMPTY_MACHINE_GUN_ROUND : CBCItems.EMPTY_AUTOCANNON_CARTRIDGE);

@@ -1,0 +1,17 @@
+{
+  "type": "create:mechanical_crafting",
+  "key": {
+    "I": "#c:ingots/iron",
+    "P": "create:fluid_pipe",
+    "S": "#minecraft:wooden_slabs"
+  },
+  "pattern": [
+    " I ",
+    "IPI",
+    "IPI",
+    " S "
+  ],
+  "result": {
+    "id": "createbigcannons:fluid_shell"
+  }
+}

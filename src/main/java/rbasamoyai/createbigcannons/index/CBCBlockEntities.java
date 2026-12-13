@@ -1,5 +1,6 @@
 package rbasamoyai.createbigcannons.index;
 
+import rbasamoyai.createbigcannons.munitions.big_cannon.fluid_shell.FluidShellBlockEntity;
 import rbasamoyai.createbigcannons.crafting.boring.CannonDrillBlockEntity;
 import rbasamoyai.createbigcannons.crafting.casting.CannonCastBlockEntity;
 import rbasamoyai.createbigcannons.cannons.autocannon.AutocannonBreechBlockEntity;
@@ -81,6 +82,10 @@ public class CBCBlockEntities {
     public static final BlockEntityType<CannonDrillBlockEntity> CANNON_DRILL = Registry.register(
             BuiltInRegistries.BLOCK_ENTITY_TYPE, CreateBigCannons.resource("cannon_drill"),
             FabricBlockEntityTypeBuilder.create(CannonDrillBlockEntity::new, CBCBlocks.CANNON_DRILL).build());
+
+    public static final BlockEntityType<FluidShellBlockEntity> FLUID_SHELL = Registry.register(
+            BuiltInRegistries.BLOCK_ENTITY_TYPE, CreateBigCannons.resource("fluid_shell"),
+            FabricBlockEntityTypeBuilder.create(FluidShellBlockEntity::new, CBCBlocks.FLUID_SHELL).build());
 
     public static void load() {
     }

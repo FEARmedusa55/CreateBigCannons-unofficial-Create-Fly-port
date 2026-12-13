@@ -1,5 +1,6 @@
 package rbasamoyai.createbigcannons.index;
 
+import rbasamoyai.createbigcannons.munitions.big_cannon.fluid_shell.FluidShellBlock;
 import rbasamoyai.createbigcannons.crafting.builtup.BuiltUpCannonBlock;
 import rbasamoyai.createbigcannons.crafting.builtup.BigCannonLayerBlock;
 import com.zurrtum.create.AllItems;
@@ -198,6 +199,10 @@ public class CBCBlocks {
             BlockBehaviour.Properties.of().strength(1.0f).sound(SoundType.WOOL).noOcclusion());
     public static final Block SMOKE_SHELL = shell("smoke_shell", () -> CBCEntityTypes.SMOKE_SHELL, false);
     public static final Block DROP_MORTAR_SHELL = machine("drop_mortar_shell", DropMortarShellBlock::new, SHELL());
+    public static final Block FLUID_SHELL = machine("fluid_shell", FluidShellBlock::new, SHELL());
+    public static final Block TRAFFIC_CONE = machine("traffic_cone",
+            p -> new ProjectileBlock(p, () -> CBCEntityTypes.TRAFFIC_CONE),
+            BlockBehaviour.Properties.of().strength(1.0f).sound(SoundType.WOOL).noOcclusion());
     public static final Block HE_SHELL = shell("he_shell", () -> CBCEntityTypes.HE_SHELL, false);
     public static final Block SHRAPNEL_SHELL = shell("shrapnel_shell", () -> CBCEntityTypes.SHRAPNEL_SHELL, false);
     public static final Block AP_SHELL = shell("ap_shell", () -> CBCEntityTypes.AP_SHELL, true);
@@ -403,6 +408,7 @@ public class CBCBlocks {
             item(name, Item::new, new Item.Properties());
         }
         BlockStressValues.IMPACTS.register(CANNON_DRILL, () -> 8.0);
+        item("tracer_tip", Item::new, new Item.Properties());
         item("impact_fuze", ImpactFuzeItem::new, new Item.Properties());
         item("timed_fuze", TimedFuzeItem::new, new Item.Properties().component(CBCDataComponents.FUZE_TIMER, 20));
         item("proximity_fuze", ProximityFuzeItem::new,

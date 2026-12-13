@@ -1,5 +1,8 @@
 package rbasamoyai.createbigcannons.munitions.autocannon;
 
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -21,10 +24,22 @@ import rbasamoyai.createbigcannons.munitions.BlockArmor;
 
 /** A small round with a short life. Hits wear a block down until it breaks. */
 public abstract class AbstractAutocannonProjectile extends AbstractCannonProjectile {
+    private static final EntityDataAccessor<Boolean> TRACER =
+            SynchedEntityData.defineId(AbstractAutocannonProjectile.class, EntityDataSerializers.BOOLEAN);
     private int life = 20;
 
     protected AbstractAutocannonProjectile(EntityType<? extends AbstractAutocannonProjectile> type, Level level) {
         super(type, level);
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(TRACER, false);
+    }
+
+    public void setTracer(boolean tracer) {
+        this.entityData.set(TRACER, tracer);
     }
 
     public void setLifetime(int ticks) {
@@ -49,7 +64,7 @@ public abstract class AbstractAutocannonProjectile extends AbstractCannonProject
     private void trail() {
         for (int i = 0; i < 3; ++i) {
             double partial = i / 3.0;
-            this.level().addAlwaysVisibleParticle(ParticleTypes.SMOKE, true, Mth.lerp(partial, this.xOld, this.getX()),
+            this.level().addAlwaysVisibleParticle(this.entityData.get(TRACER) ? ParticleTypes.FLAME : ParticleTypes.SMOKE, true, Mth.lerp(partial, this.xOld, this.getX()),
                     Mth.lerp(partial, this.yOld, this.getY()), Mth.lerp(partial, this.zOld, this.getZ()), 0, 0, 0);
         }
     }

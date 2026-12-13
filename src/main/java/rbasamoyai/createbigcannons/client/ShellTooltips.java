@@ -13,6 +13,14 @@ import rbasamoyai.createbigcannons.munitions.fuzes.TimedFuzeItem;
 class ShellTooltips {
     static void register() {
         ItemTooltipCallback.EVENT.register((stack, context, type, lines) -> {
+            if (stack.getOrDefault(CBCDataComponents.TRACER, false)) {
+                lines.add(Component.literal("Tracer").withStyle(ChatFormatting.GOLD));
+            }
+            var fill = stack.get(CBCDataComponents.FLUID_FILL);
+            if (fill != null) {
+                lines.add(net.fabricmc.fabric.api.transfer.v1.client.fluid.FluidVariantRendering.getTooltip(fill.fluid()).get(0)
+                        .copy().append(" " + fill.amount() / 81 + " mB").withStyle(ChatFormatting.AQUA));
+            }
             Component setting = setting(stack);
             if (setting != null) lines.add(setting.copy().withStyle(ChatFormatting.GRAY));
             ItemStack fuze = stack.getOrDefault(CBCDataComponents.FUZE, ItemContainerContents.EMPTY).copyOne();

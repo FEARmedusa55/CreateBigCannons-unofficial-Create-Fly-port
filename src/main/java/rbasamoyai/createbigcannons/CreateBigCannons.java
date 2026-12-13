@@ -42,6 +42,8 @@ public class CreateBigCannons implements ModInitializer {
         CBCFluids.load();
         CBCBlockEntities.load();
         FluidStorage.SIDED.registerForBlockEntity((cast, side) -> cast.storage(), CBCBlockEntities.CANNON_CAST);
+        FluidStorage.SIDED.registerForBlockEntity((shell, side) -> shell.getFuze().isEmpty() ? shell.tank : null,
+                CBCBlockEntities.FLUID_SHELL);
         CBCEntityTypes.load();
         CBCContraptionTypes.load();
         CBCMenuTypes.load();

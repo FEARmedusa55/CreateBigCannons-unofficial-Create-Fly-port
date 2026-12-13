@@ -28,6 +28,10 @@ public class FuzedBlockEntity extends BlockEntity {
         super(CBCBlockEntities.FUZED_BLOCK, pos, state);
     }
 
+    protected FuzedBlockEntity(net.minecraft.world.level.block.entity.BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        super(type, pos, state);
+    }
+
     public ItemStack getFuze() {
         return this.fuze.copy();
     }

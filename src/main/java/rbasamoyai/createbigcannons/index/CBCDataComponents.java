@@ -1,5 +1,6 @@
 package rbasamoyai.createbigcannons.index;
 
+import rbasamoyai.createbigcannons.munitions.big_cannon.fluid_shell.FluidFill;
 import com.mojang.serialization.Codec;
 
 import net.minecraft.core.Registry;
@@ -23,6 +24,10 @@ public class CBCDataComponents {
     public static final DataComponentType<ItemContainerContents> PROJECTILE = register("projectile",
             DataComponentType.<ItemContainerContents>builder().persistent(ItemContainerContents.CODEC)
                     .networkSynchronized(ItemContainerContents.STREAM_CODEC));
+    public static final DataComponentType<FluidFill> FLUID_FILL = register("fluid_fill",
+            DataComponentType.<FluidFill>builder().persistent(FluidFill.CODEC).networkSynchronized(FluidFill.STREAM_CODEC));
+    public static final DataComponentType<Boolean> TRACER = register("tracer",
+            DataComponentType.<Boolean>builder().persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
     public static final DataComponentType<Integer> FUZE_TIMER = integer("fuze_timer");
     public static final DataComponentType<Integer> DETONATION_DISTANCE = integer("detonation_distance");
     public static final DataComponentType<Integer> FUZE_DAMAGE = integer("fuze_damage");

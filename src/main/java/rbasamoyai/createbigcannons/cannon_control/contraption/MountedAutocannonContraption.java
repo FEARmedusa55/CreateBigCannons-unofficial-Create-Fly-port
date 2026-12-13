@@ -190,6 +190,7 @@ public class MountedAutocannonContraption extends AbstractMountedCannonContrapti
         if (projectile != null) {
             projectile.setPos(spawn);
             projectile.setLifetime(this.material.projectileLifetime());
+            projectile.setTracer(AutocannonAmmo.isTracer(round));
             projectile.shoot(direction.x, direction.y, direction.z, speed, spread);
             projectile.setOrientation(projectile.getDeltaMovement());
             projectile.addUntouchableEntity(entity, 1);
