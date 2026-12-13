@@ -77,6 +77,11 @@ public class MountedAutocannonContraption extends AbstractMountedCannonContrapti
         }
         this.bounds = this.createBoundsFromExtensionLengths();
         this.startMoving(level);
+        AutocannonBreechBlockEntity assembled = this.breech(level);
+        if (assembled != null) {
+            assembled.setFireRate(0);
+            this.saveBreech(level);
+        }
         return true;
     }
 

@@ -75,6 +75,7 @@ public class IncompleteBreechBlock extends UnboredCannonBlock {
                     done = done.setValue(Sliding.AXIS, state.getValue(Sliding.AXIS));
                 }
                 level.setBlock(pos, done, Block.UPDATE_ALL);
+                JoinMadePart.join(level, pos);
             }
             level.playSound(null, pos, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.5f, 1.2f);
         }

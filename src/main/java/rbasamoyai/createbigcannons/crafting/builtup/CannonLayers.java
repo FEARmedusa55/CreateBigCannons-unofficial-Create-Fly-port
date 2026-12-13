@@ -46,6 +46,7 @@ final class CannonLayers {
         BlockState made = block(name).defaultBlockState()
                 .setValue(DirectionalBlock.FACING, state.getValue(DirectionalBlock.FACING));
         level.setBlock(pos, made, Block.UPDATE_ALL);
+        rbasamoyai.createbigcannons.crafting.JoinMadePart.join(level, pos);
         level.playSound(null, pos, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 1, 1);
     }
 

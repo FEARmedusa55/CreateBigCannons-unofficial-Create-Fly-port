@@ -76,6 +76,7 @@ public class CannonDrillBlockEntity extends KineticBlockEntity {
             bored = bored.setValue(DirectionalBlock.FACING, state.getValue(DirectionalBlock.FACING));
         }
         level.setBlock(pos, bored, Block.UPDATE_ALL);
+        rbasamoyai.createbigcannons.crafting.JoinMadePart.join(level, pos);
         level.playSound(null, pos, state.getSoundType().getBreakSound(), SoundSource.BLOCKS, 1, 1);
 
         String scrap = name.contains("cast_iron") ? "cast_iron_nugget" : name.contains("bronze") ? "bronze_scrap"

@@ -31,6 +31,11 @@ public class AutocannonAmmoContainerItem extends Item {
                 @Override
                 public void setChanged() {
                     super.setChanged();
+                    for (int slot = 0; slot < this.getContainerSize(); ++slot) {
+                        if (!(this.getItem(slot).getItem() instanceof AutocannonAmmoContainerItem)) continue;
+                        ItemStack nested = this.removeItemNoUpdate(slot);
+                        if (!player.getInventory().add(nested)) player.drop(nested, false, net.minecraft.util.Prediction.SERVER_ONLY);
+                    }
                     held.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(this.getItems()));
                 }
 
