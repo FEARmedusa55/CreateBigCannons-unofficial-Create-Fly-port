@@ -109,6 +109,10 @@ public class CreateBigCannonsClient implements ClientModInitializer {
         MenuScreens.register(CBCMenuTypes.SET_TIMED_FUZE, FuzeSettingScreen::new);
         MenuScreens.register(CBCMenuTypes.SET_PROXIMITY_FUZE, FuzeSettingScreen::new);
         ShellTooltips.register();
+        ObjModel.register();
+        CarriageRenderer.load();
+        CannonControls.register();
+        EntityRendererRegistry.register(CBCEntityTypes.CANNON_CARRIAGE, CarriageRenderer::new);
         CBCParticleClient.register();
         PonderIndex.addPlugin(new CBCPonder());
         CastingClient.register();

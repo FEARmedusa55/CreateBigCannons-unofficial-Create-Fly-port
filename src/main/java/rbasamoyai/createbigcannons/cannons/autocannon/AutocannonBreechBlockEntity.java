@@ -102,6 +102,18 @@ public class AutocannonBreechBlockEntity extends AutocannonBlockEntity {
         this.fireRate = Mth.clamp(strength, 0, FIRE_RATES.length);
     }
 
+    public int fireRate() {
+        return this.fireRate;
+    }
+
+    public boolean hasRounds() {
+        return !this.queue.isEmpty() || !this.magazine.isEmpty();
+    }
+
+    public void queue(ItemStack round) {
+        this.queue.add(round);
+    }
+
     public int roundsPerMinute() {
         return this.fireRate < 1 ? 0 : 1200 / FIRE_RATES[this.fireRate - 1];
     }

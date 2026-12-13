@@ -343,6 +343,16 @@ public class MountedBigCannonContraption extends AbstractMountedCannonContraptio
     private int mortarDelay;
     private ItemStack mortarRound = ItemStack.EMPTY;
 
+    private long lastTrigger;
+
+    @Override
+    public void pullTrigger(ServerLevel level, PitchOrientedContraptionEntity entity) {
+        // one shot per press: the key is reported every tick it is held
+        long now = level.getGameTime();
+        if (now - this.lastTrigger > 2) this.fireShot(level, entity);
+        this.lastTrigger = now;
+    }
+
     public boolean isDropMortar() {
         StructureBlockInfo breech = this.blocks.get(this.startPos.relative(this.initialOrientation.getOpposite()));
         return breech != null && breech.state().getBlock() instanceof BigCannonBlock cannon

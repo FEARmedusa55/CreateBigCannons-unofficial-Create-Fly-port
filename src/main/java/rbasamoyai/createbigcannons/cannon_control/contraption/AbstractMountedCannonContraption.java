@@ -39,6 +39,13 @@ public abstract class AbstractMountedCannonContraption extends Contraption {
         return state.getBlock() instanceof BigCannonBlock ? new MountedBigCannonContraption() : null;
     }
 
+    /** The rider's attack key, on a carriage or a hand-aimed cannon. */
+    public void pullTrigger(ServerLevel level, PitchOrientedContraptionEntity entity) {
+    }
+
+    public void scrollFireRate(Level level, net.minecraft.world.entity.player.@org.jspecify.annotations.Nullable Player rider, int delta) {
+    }
+
     /** The redstone into the mount's firing side changed. */
     public void onFirePowered(ServerLevel level, PitchOrientedContraptionEntity entity, boolean powered, int strength) {
     }

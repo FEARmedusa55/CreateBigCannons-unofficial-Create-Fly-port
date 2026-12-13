@@ -1,5 +1,6 @@
 package rbasamoyai.createbigcannons.index;
 
+import rbasamoyai.createbigcannons.cannon_control.carriage.CannonCarriageBlock;
 import rbasamoyai.createbigcannons.munitions.big_cannon.fluid_shell.FluidShellBlock;
 import rbasamoyai.createbigcannons.crafting.builtup.BuiltUpCannonBlock;
 import rbasamoyai.createbigcannons.crafting.builtup.BigCannonLayerBlock;
@@ -175,6 +176,9 @@ public class CBCBlocks {
     public static final Block FIXED_CANNON_MOUNT = machine("fixed_cannon_mount", FixedCannonMountBlock::new,
             BlockBehaviour.Properties.of().strength(2.0f, 6.0f).sound(SoundType.WOOD).noOcclusion()
                     .isRedstoneConductor((state, level, pos) -> false));
+
+    public static final Block CANNON_CARRIAGE = machine("cannon_carriage", CannonCarriageBlock::new,
+            BlockBehaviour.Properties.of().strength(2.0f, 6.0f).sound(SoundType.WOOD).noOcclusion());
 
     public static final Block CANNON_LOADER = machine("cannon_loader", CannonLoaderBlock::new,
             BlockBehaviour.Properties.of().strength(2.0f, 6.0f).sound(SoundType.WOOD).noOcclusion()
@@ -409,6 +413,7 @@ public class CBCBlocks {
         }
         BlockStressValues.IMPACTS.register(CANNON_DRILL, () -> 8.0);
         item("tracer_tip", Item::new, new Item.Properties());
+        item("pair_of_cannon_wheels", Item::new, new Item.Properties());
         item("impact_fuze", ImpactFuzeItem::new, new Item.Properties());
         item("timed_fuze", TimedFuzeItem::new, new Item.Properties().component(CBCDataComponents.FUZE_TIMER, 20));
         item("proximity_fuze", ProximityFuzeItem::new,

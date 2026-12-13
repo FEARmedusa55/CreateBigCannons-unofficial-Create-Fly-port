@@ -1,5 +1,9 @@
 package rbasamoyai.createbigcannons.cannon_control.contraption;
 
+import rbasamoyai.createbigcannons.cannons.autocannon.AutocannonBreechBlock;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.Entity;
 import rbasamoyai.createbigcannons.effects.CBCParticles;
 import rbasamoyai.createbigcannons.effects.CBCEffects;
 import com.zurrtum.create.api.contraption.ContraptionType;
@@ -42,6 +46,8 @@ public class MountedAutocannonContraption extends AbstractMountedCannonContrapti
     private static final int MAX_LENGTH = 64;
 
     private AutocannonMaterial material = AutocannonMaterial.CAST_IRON;
+    private boolean handAimed;
+    private int trigger;
     /** Block entities for the parts, built from the stored data when first needed. */
     private final Map<BlockPos, BlockEntity> parts = new HashMap<>();
 
@@ -79,6 +85,10 @@ public class MountedAutocannonContraption extends AbstractMountedCannonContrapti
         }
         this.bounds = this.createBoundsFromExtensionLengths();
         this.startMoving(level);
+        BlockState breechState = level.getBlockState(breech);
+        this.handAimed = this.initialOrientation.getAxis().isHorizontal()
+                && breechState.getValue(AutocannonBreechBlock.HANDLE);
+        if (this.handAimed) this.getSeats().add(this.startPos.relative(this.initialOrientation.getOpposite()));
         AutocannonBreechBlockEntity assembled = this.breech(level);
         if (assembled != null) {
             assembled.setFireRate(0);
@@ -135,10 +145,68 @@ public class MountedAutocannonContraption extends AbstractMountedCannonContrapti
         this.save(level, this.startPos);
     }
 
+    public boolean isHandAimed() {
+        return this.handAimed;
+    }
+
+    @Override
+    public boolean canBeTurnedByController(ControlPitchContraption control) {
+        return !this.handAimed;
+    }
+
+    @Override
+    public void pullTrigger(ServerLevel level, PitchOrientedContraptionEntity entity) {
+        this.trigger = 4;
+    }
+
+    @Override
+    public void scrollFireRate(Level level, @Nullable Player rider, int delta) {
+        AutocannonBreechBlockEntity breech = this.breech(level);
+        if (breech == null) return;
+        breech.setFireRate(Math.max(1, (breech.fireRate() == 0 ? 7 : breech.fireRate()) + delta));
+        this.saveBreech(level);
+        if (rider != null) {
+            rider.sendOverlayMessage(Component.translatable("block.createbigcannons.cannon_carriage.hotbar.fireRate",
+                    breech.roundsPerMinute()));
+        }
+    }
+
+    private static @Nullable Player riderOf(PitchOrientedContraptionEntity entity) {
+        Entity carrier = entity.getVehicle() != null ? entity.getVehicle() : entity;
+        for (Entity passenger : carrier.getPassengers()) {
+            if (passenger instanceof Player player) return player;
+        }
+        return null;
+    }
+
+    /** A rider on the hand-aimed breech points the cannon where they look. */
+    private void followRider(PitchOrientedContraptionEntity entity) {
+        Player rider = riderOf(entity);
+        if (rider == null) return;
+        boolean flip = (this.initialOrientation.getAxisDirection() == Direction.AxisDirection.POSITIVE)
+                == (this.initialOrientation.getAxis() == Direction.Axis.X);
+        float pitch = Mth.clamp(-rider.getXRot(), -entity.maximumDepression(), entity.maximumElevation());
+        entity.pitch = flip ? pitch : -pitch;
+        entity.yaw = Mth.wrapDegrees(rider.getYRot());
+    }
+
+    /** Out of the rider's inventory and into an empty breech. */
+    private static void feed(AutocannonBreechBlockEntity breech, Player rider) {
+        if (breech.hasRounds()) return;
+        for (int i = 0; i < rider.getInventory().getContainerSize(); ++i) {
+            ItemStack stack = rider.getInventory().getItem(i);
+            if (!AutocannonAmmo.canFire(stack)) continue;
+            breech.queue(stack.copyWithCount(1));
+            if (!rider.isCreative()) stack.shrink(1);
+            return;
+        }
+    }
+
     @Override
     public void onFirePowered(ServerLevel level, PitchOrientedContraptionEntity entity, boolean powered, int strength) {
         AutocannonBreechBlockEntity breech = this.breech(level);
         if (breech == null) return;
+        if (this.handAimed) return;
         breech.setFireRate(powered ? strength : 0);
         this.saveBreech(level);
     }
@@ -146,12 +214,23 @@ public class MountedAutocannonContraption extends AbstractMountedCannonContrapti
     @Override
     public void tick(Level level, PitchOrientedContraptionEntity entity) {
         super.tick(level, entity);
+        if (this.handAimed) this.followRider(entity);
         if (!(level instanceof ServerLevel server)) return;
         AutocannonBreechBlockEntity breech = this.breech(level);
-        if (breech != null && breech.readyToFire()) {
+        if (breech == null) return;
+        // on a carriage or in the gunner's seat it fires only while the trigger is held
+        boolean manual = this.handAimed || entity.getVehicle() != null;
+        boolean held = this.trigger > 0;
+        if (held) --this.trigger;
+        if (manual && held) {
+            if (breech.fireRate() == 0) breech.setFireRate(7);
+            Player rider = riderOf(entity);
+            if (rider != null) feed(breech, rider);
+        }
+        if (breech.readyToFire() && (!manual || held)) {
             this.fire(server, entity, breech);
             this.saveBreech(level);
-        } else if (breech != null && level.getGameTime() % 20 == 0) {
+        } else if (level.getGameTime() % 20 == 0) {
             this.saveBreech(level);
         }
     }
@@ -245,6 +324,7 @@ public class MountedAutocannonContraption extends AbstractMountedCannonContrapti
     public void write(ValueOutput view, boolean spawnPacket) {
         super.write(view, spawnPacket);
         view.store("AutocannonMaterial", Identifier.CODEC, this.material.name());
+        view.putBoolean("HandAimed", this.handAimed);
     }
 
     @Override
@@ -252,6 +332,7 @@ public class MountedAutocannonContraption extends AbstractMountedCannonContrapti
         super.read(level, view, spawnData);
         this.material = view.read("AutocannonMaterial", Identifier.CODEC).map(AutocannonMaterial::byName)
                 .orElse(AutocannonMaterial.CAST_IRON);
+        this.handAimed = view.getBooleanOr("HandAimed", false);
     }
 
     @Override

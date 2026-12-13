@@ -1,5 +1,6 @@
 package rbasamoyai.createbigcannons.index;
 
+import rbasamoyai.createbigcannons.cannon_control.carriage.CannonCarriageEntity;
 import rbasamoyai.createbigcannons.munitions.big_cannon.traffic_cone.TrafficConeProjectile;
 import rbasamoyai.createbigcannons.munitions.big_cannon.fluid_shell.FluidShellProjectile;
 import rbasamoyai.createbigcannons.munitions.autocannon.FlakBurst;
@@ -110,6 +111,13 @@ public class CBCEntityTypes {
 
     public static final EntityType<FluidShellProjectile> FLUID_SHELL = projectile("fluid_shell", FluidShellProjectile::new);
     public static final EntityType<TrafficConeProjectile> TRAFFIC_CONE = projectile("traffic_cone", TrafficConeProjectile::new);
+
+    public static final EntityType<CannonCarriageEntity> CANNON_CARRIAGE = register("cannon_carriage",
+            EntityType.Builder.<CannonCarriageEntity>of(CannonCarriageEntity::new, MobCategory.MISC)
+                    .clientTrackingRange(16)
+                    .updateInterval(1)
+                    .fireImmune()
+                    .sized(1.5f, 0.875f));
 
     private static <T extends AbstractBigCannonProjectile> EntityType<T> projectile(String name,
                                                                                   EntityType.EntityFactory<T> factory) {

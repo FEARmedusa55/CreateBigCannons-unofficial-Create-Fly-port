@@ -52,6 +52,16 @@ public class PitchOrientedContraptionEntity extends OrientedContraptionEntity {
         return entity;
     }
 
+    /** For a cannon carried by an entity: it finds what carries it by what it is riding. */
+    public static PitchOrientedContraptionEntity create(Level level, Contraption contraption, Direction initialOrientation) {
+        PitchOrientedContraptionEntity entity = new PitchOrientedContraptionEntity(CBCEntityTypes.PITCH_ORIENTED_CONTRAPTION, level);
+        entity.setContraption(contraption);
+        entity.setInitialOrientation(initialOrientation);
+        entity.startAtInitialYaw();
+        entity.updatesOwnRotation = true;
+        return entity;
+    }
+
     @Override
     protected void readAdditional(ValueInput view, boolean spawnPacket) {
         super.readAdditional(view, spawnPacket);
@@ -175,6 +185,11 @@ public class PitchOrientedContraptionEntity extends OrientedContraptionEntity {
     public boolean handlePlayerInteraction(Player player, BlockPos localPos, Direction side, InteractionHand hand) {
         StructureBlockInfo info = this.contraption.getBlocks().get(localPos);
         ItemStack stack = player.getItemInHand(hand);
+        if (hand == InteractionHand.MAIN_HAND && stack.isEmpty() && !player.isShiftKeyDown() && !player.isPassenger()
+                && this.contraption instanceof MountedAutocannonContraption seated && seated.isHandAimed() && info != null) {
+            if (!this.level().isClientSide()) this.addSittingPassenger(player, 0);
+            return true;
+        }
         if (hand == InteractionHand.MAIN_HAND && info != null
                 && this.contraption instanceof MountedAutocannonContraption autocannon
                 && info.state().getBlock() instanceof AutocannonBaseBlock) {

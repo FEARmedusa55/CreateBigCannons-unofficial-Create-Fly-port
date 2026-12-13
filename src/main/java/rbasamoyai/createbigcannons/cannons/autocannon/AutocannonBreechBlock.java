@@ -1,5 +1,7 @@
 package rbasamoyai.createbigcannons.cannons.autocannon;
 
+import net.minecraft.world.item.context.UseOnContext;
+import com.zurrtum.create.content.equipment.wrench.IWrenchable;
 import com.zurrtum.create.AllShapes;
 import com.zurrtum.create.foundation.block.IBE;
 import net.minecraft.core.BlockPos;
@@ -20,8 +22,8 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import rbasamoyai.createbigcannons.index.CBCBlockEntities;
 
-public class AutocannonBreechBlock extends AutocannonBaseBlock implements IBE<AutocannonBreechBlockEntity> {
-    /** The seated, hand-aimed breech is not ported; the property stays for the block models. */
+public class AutocannonBreechBlock extends AutocannonBaseBlock implements IBE<AutocannonBreechBlockEntity>, IWrenchable {
+    /** A seat and handles: mounted like this it is aimed and fired by hand. A wrench toggles it. */
     public static final BooleanProperty HANDLE = BooleanProperty.create("handle");
 
     public AutocannonBreechBlock(Properties properties, AutocannonMaterial material) {
@@ -33,6 +35,26 @@ public class AutocannonBreechBlock extends AutocannonBaseBlock implements IBE<Au
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
         builder.add(HANDLE);
+    }
+
+    @Override
+    public InteractionResult onWrenched(BlockState state, UseOnContext context) {
+        Level level = context.getLevel();
+        BlockPos pos = context.getClickedPos();
+        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof AutocannonBreechBlockEntity before) {
+            boolean joined = before.cannonBehavior().isConnectedTo(state.getValue(FACING));
+            level.setBlock(pos, state.cycle(HANDLE), Block.UPDATE_ALL);
+            if (level.getBlockEntity(pos) instanceof AutocannonBreechBlockEntity after) {
+                after.cannonBehavior().setConnectedFace(state.getValue(FACING), joined);
+                after.notifyUpdate();
+            }
+        }
+        return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    public InteractionResult onSneakWrenched(BlockState state, UseOnContext context) {
+        return InteractionResult.PASS;
     }
 
     @Override
