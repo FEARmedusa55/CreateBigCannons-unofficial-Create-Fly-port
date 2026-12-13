@@ -40,6 +40,8 @@ public class CannonCarriageEntity extends Entity implements ControlPitchContrapt
     public static final double CANNON_HEIGHT = 27 / 32.0;
     private static final float SPEED = 0.04f;
     private static final float TURN = 1;
+    private static final double SEAT_BACK = 13 / 16.0;
+    private static final double SEAT_HEIGHT = 10 / 16.0;
     private static final EntityDataAccessor<Boolean> SADDLED =
             SynchedEntityData.defineId(CannonCarriageEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Float> WHEELS =
@@ -111,10 +113,13 @@ public class CannonCarriageEntity extends Entity implements ControlPitchContrapt
     public void tick() {
         this.previousWheels = this.wheelAngle();
         super.tick();
-        if (this.level().isClientSide()) return;
+        PitchOrientedContraptionEntity cannon = this.cannon();
+        if (this.level().isClientSide()) {
+            if (cannon != null) this.aim(cannon);
+            return;
+        }
         if (this.inputTicks > 0 && --this.inputTicks == 0) this.setInput(false, false, false, false, false);
         this.drive();
-        PitchOrientedContraptionEntity cannon = this.cannon();
         if (cannon != null) this.aim(cannon);
     }
 
@@ -262,8 +267,10 @@ public class CannonCarriageEntity extends Entity implements ControlPitchContrapt
         } else if (this.isSaddled()) {
             move.accept(entity, this.getX(), this.getY() + 1.375, this.getZ());
         } else {
+            // on the seat block at the back of the trail
             double yaw = Math.toRadians(this.getYRot());
-            move.accept(entity, this.getX() + Math.cos(yaw) * 1.5, this.getY(), this.getZ() + Math.sin(yaw) * 1.5);
+            move.accept(entity, this.getX() + Math.sin(yaw) * SEAT_BACK, this.getY() + SEAT_HEIGHT,
+                    this.getZ() - Math.cos(yaw) * SEAT_BACK);
         }
     }
 

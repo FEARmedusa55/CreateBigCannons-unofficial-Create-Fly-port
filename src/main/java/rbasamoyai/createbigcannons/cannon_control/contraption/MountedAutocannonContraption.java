@@ -149,6 +149,12 @@ public class MountedAutocannonContraption extends AbstractMountedCannonContrapti
         return this.handAimed;
     }
 
+    /** Where the gunner sits: the block behind the breech, a quarter block further back. */
+    public Vec3 gunnerSeat() {
+        return Vec3.atCenterOf(this.startPos.relative(this.initialOrientation.getOpposite()))
+                .add(Vec3.atLowerCornerOf(this.initialOrientation.getUnitVec3i()).scale(-0.25));
+    }
+
     @Override
     public boolean canBeTurnedByController(ControlPitchContraption control) {
         return !this.handAimed;

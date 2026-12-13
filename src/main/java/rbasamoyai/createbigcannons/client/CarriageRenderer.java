@@ -57,14 +57,13 @@ public class CarriageRenderer extends EntityRenderer<CannonCarriageEntity, Carri
         BlockState block = CBCBlocks.CANNON_CARRIAGE.defaultBlockState();
         add(state, CachedBuffers.partial(carriage.isSaddled() ? SADDLE : BODY, block).translate(-0.5, 0, -0.5));
         add(state, CachedBuffers.partial(AXLE, block).translate(-0.5, (float) CannonCarriageEntity.CANNON_HEIGHT, -0.5)
-                .rotateCentered(carriage.axlePitch() * Mth.DEG_TO_RAD, Direction.EAST));
+                .rotateCentered(-carriage.axlePitch() * Mth.DEG_TO_RAD, Direction.EAST));
         float wheels = Mth.lerp(partialTicks, carriage.previousWheels, carriage.wheelAngle());
         for (int i = 0; i < 4; ++i) {
             boolean left = i < 2;
             SuperByteBuffer wheel = CachedBuffers.partial(WHEEL, block);
             wheel.translate(left ? -11 / 16f : 11 / 16f, 0.25f, i % 2 == 0 ? -5 / 32f : 37 / 32f)
                     .rotateXDegrees(90).rotateZDegrees(left ? 90 : -90).rotateYDegrees(left ? wheels : -wheels);
-            wheel.translate(-0.5, 0, -0.5);
             add(state, wheel);
         }
     }

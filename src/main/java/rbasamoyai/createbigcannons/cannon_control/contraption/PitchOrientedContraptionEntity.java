@@ -174,6 +174,17 @@ public class PitchOrientedContraptionEntity extends OrientedContraptionEntity {
     }
 
     @Override
+    public void positionRider(Entity passenger, Entity.MoveFunction move) {
+        if (passenger instanceof Player && this.contraption instanceof MountedAutocannonContraption seated
+                && seated.isHandAimed() && this.hasPassenger(passenger)) {
+            Vec3 at = this.toGlobalVector(seated.gunnerSeat(), 1);
+            move.accept(passenger, at.x, at.y, at.z);
+            return;
+        }
+        super.positionRider(passenger, move);
+    }
+
+    @Override
     public Vec3 getDismountLocationForPassenger(LivingEntity passenger) {
         Vec3 fallback = super.getDismountLocationForPassenger(passenger);
         ControlPitchContraption controller = this.getController();
