@@ -1,5 +1,7 @@
 package rbasamoyai.createbigcannons.munitions.big_cannon.shrapnel;
 
+import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -38,8 +40,25 @@ public class ShrapnelBurst extends ProjectileBurst {
         super(type, level);
     }
 
+    protected float damage() {
+        return DAMAGE;
+    }
+
+    protected double mass() {
+        return MASS;
+    }
+
+    protected ResourceKey<DamageType> damageType() {
+        return CannonDamageSource.SHRAPNEL;
+    }
+
     public static void spawnCone(ServerLevel level, Vec3 position, Vec3 velocity, int count, double spread) {
-        ShrapnelBurst burst = CBCEntityTypes.SHRAPNEL_BURST.create(level, EntitySpawnReason.TRIGGERED);
+        spawnCone(CBCEntityTypes.SHRAPNEL_BURST, level, position, velocity, count, spread);
+    }
+
+    public static void spawnCone(EntityType<? extends ShrapnelBurst> type, ServerLevel level, Vec3 position, Vec3 velocity,
+                                 int count, double spread) {
+        ShrapnelBurst burst = type.create(level, EntitySpawnReason.TRIGGERED);
         if (burst == null) return;
         burst.setPos(position);
 
@@ -112,7 +131,7 @@ public class ShrapnelBurst extends ProjectileBurst {
         if (!(this.level() instanceof ServerLevel server)) return;
         Entity target = result.getEntity();
         target.setInvulnerableTime(0);
-        target.hurtServer(server, CannonDamageSource.of(server, CannonDamageSource.SHRAPNEL, false), DAMAGE);
+        target.hurtServer(server, CannonDamageSource.of(server, this.damageType(), false), this.damage());
         target.setInvulnerableTime(0);
     }
 
@@ -125,7 +144,7 @@ public class ShrapnelBurst extends ProjectileBurst {
         if (state.isAir()) return;
         double[] velocity = sub.velocity();
         BlockArmor armor = BlockArmor.of(state);
-        double momentum = MASS * new Vec3(velocity[0], velocity[1], velocity[2]).length()
+        double momentum = this.mass() * new Vec3(velocity[0], velocity[1], velocity[2]).length()
                 * (armor.hardness() > 0.5 ? 0.25 : 1);
         server.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, state),
                 pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 8, 0.4, 0.4, 0.4, 0.5);

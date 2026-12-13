@@ -27,6 +27,11 @@ public class FuzeItem extends Item {
         return false;
     }
 
+    /** Whether a redstone signal sets off a placed shell holding this. */
+    public boolean detonatesOnRedstone() {
+        return false;
+    }
+
     public boolean canLingerInGround(ItemStack stack) {
         return false;
     }

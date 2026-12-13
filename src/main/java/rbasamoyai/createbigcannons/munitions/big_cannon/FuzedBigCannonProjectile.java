@@ -37,6 +37,12 @@ public abstract class FuzedBigCannonProjectile extends AbstractBigCannonProjecti
         this.detonate(server, at);
     }
 
+    /** For a placed shell that goes off where it is. */
+    public void detonateInPlace() {
+        this.goOff(this.position());
+        this.discard();
+    }
+
     private @Nullable FuzeItem activeFuze() {
         return !this.level().isClientSide() && !this.detonated && !this.isRemoved()
                 && this.fuze.getItem() instanceof FuzeItem item ? item : null;

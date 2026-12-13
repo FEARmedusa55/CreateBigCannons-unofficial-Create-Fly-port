@@ -1,5 +1,9 @@
 package rbasamoyai.createbigcannons.index;
 
+import rbasamoyai.createbigcannons.munitions.fuzes.WiredFuzeItem;
+import rbasamoyai.createbigcannons.munitions.fuzes.DelayedInertiaFuzeItem;
+import rbasamoyai.createbigcannons.munitions.fuzes.InertiaFuzeItem;
+import rbasamoyai.createbigcannons.munitions.fuzes.DelayedImpactFuzeItem;
 import rbasamoyai.createbigcannons.cannon_control.fixed_cannon_mount.FixedCannonMountBlock;
 import rbasamoyai.createbigcannons.cannon_control.cannon_mount.YawControllerBlock;
 import rbasamoyai.createbigcannons.cannon_control.cannon_mount.CannonMountExtensionBlock;
@@ -145,6 +149,12 @@ public class CBCBlocks {
             SHELL());
     public static final Block AP_SHOT = machine("ap_shot",
             p -> new ProjectileBlock(p, () -> CBCEntityTypes.AP_SHOT), SHELL());
+    public static final Block MORTAR_STONE = machine("mortar_stone",
+            p -> new ProjectileBlock(p, () -> CBCEntityTypes.MORTAR_STONE),
+            BlockBehaviour.Properties.of().strength(2.0f, 3.0f).sound(SoundType.STONE).noOcclusion());
+    public static final Block BAG_OF_GRAPESHOT = machine("bag_of_grapeshot",
+            p -> new ProjectileBlock(p, () -> CBCEntityTypes.BAG_OF_GRAPESHOT),
+            BlockBehaviour.Properties.of().strength(1.0f).sound(SoundType.WOOL).noOcclusion());
     public static final Block HE_SHELL = shell("he_shell", () -> CBCEntityTypes.HE_SHELL, false);
     public static final Block SHRAPNEL_SHELL = shell("shrapnel_shell", () -> CBCEntityTypes.SHRAPNEL_SHELL, false);
     public static final Block AP_SHELL = shell("ap_shell", () -> CBCEntityTypes.AP_SHELL, true);
@@ -228,10 +238,16 @@ public class CBCBlocks {
         item("shot_balls", Item::new, new Item.Properties());
         item("guncotton", Item::new, new Item.Properties());
         item("packed_guncotton", Item::new, new Item.Properties());
+        item("recoil_spring", Item::new, new Item.Properties());
         item("impact_fuze", ImpactFuzeItem::new, new Item.Properties());
         item("timed_fuze", TimedFuzeItem::new, new Item.Properties().component(CBCDataComponents.FUZE_TIMER, 20));
         item("proximity_fuze", ProximityFuzeItem::new,
                 new Item.Properties().component(CBCDataComponents.DETONATION_DISTANCE, 1));
+        item("delayed_impact_fuze", DelayedImpactFuzeItem::new, new Item.Properties().component(CBCDataComponents.FUZE_TIMER, 20));
+        item("inertia_fuze", InertiaFuzeItem::new, new Item.Properties());
+        item("delayed_inertia_fuze", DelayedInertiaFuzeItem::new,
+                new Item.Properties().component(CBCDataComponents.FUZE_TIMER, 20));
+        item("wired_fuze", WiredFuzeItem::new, new Item.Properties());
         BlockStressValues.IMPACTS.register(CANNON_LOADER, () -> 4.0);
         BlockStressValues.IMPACTS.register(CAST_IRON_SLIDING_BREECH, () -> 16.0);
         BlockStressValues.IMPACTS.register(BRONZE_SLIDING_BREECH, () -> 12.0);

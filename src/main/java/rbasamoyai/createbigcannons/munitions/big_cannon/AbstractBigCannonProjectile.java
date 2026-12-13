@@ -123,6 +123,11 @@ public abstract class AbstractBigCannonProjectile extends AbstractCannonProjecti
                 this.properties().ignoresEntityArmor());
     }
 
+    /** Whether this much powder destroys the projectile instead of firing it. */
+    public boolean shattersOnFiring(float charges) {
+        return false;
+    }
+
     public float addedChargePower() {
         return this.properties().addedChargePower();
     }

@@ -88,6 +88,10 @@ public class CreateBigCannonsClient implements ClientModInitializer {
         EntityRendererRegistry.register(CBCEntityTypes.SHRAPNEL_SHELL, BigCannonProjectileRenderer::new);
         EntityRendererRegistry.register(CBCEntityTypes.AP_SHELL, BigCannonProjectileRenderer::new);
         EntityRendererRegistry.register(CBCEntityTypes.SHRAPNEL_BURST, ShrapnelBurstRenderer::new);
+        EntityRendererRegistry.register(CBCEntityTypes.GRAPESHOT_BURST,
+                context -> new ShrapnelBurstRenderer<>(context, 2));
+        EntityRendererRegistry.register(CBCEntityTypes.MORTAR_STONE, BigCannonProjectileRenderer::new);
+        EntityRendererRegistry.register(CBCEntityTypes.BAG_OF_GRAPESHOT, BigCannonProjectileRenderer::new);
         FuzedBlockRenderer.load();
         BlockEntityRendererRegistry.register(CBCBlockEntities.FUZED_BLOCK, context -> new FuzedBlockRenderer());
         MenuScreens.register(CBCMenuTypes.SET_TIMED_FUZE, FuzeSettingScreen::new);

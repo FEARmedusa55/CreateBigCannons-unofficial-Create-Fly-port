@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "minecraft:stone_button",
+      "required": false
+    },
+    {
+      "id": "minecraft:polished_blackstone_button",
+      "required": false
+    }
+  ]
+}

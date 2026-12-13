@@ -1,5 +1,9 @@
 {
   "values": [
-    "#c:dusts/redstone"
+    "#c:dusts/redstone",
+    {
+      "id": "#createbigcannons:dusts_redstone",
+      "required": false
+    }
   ]
 }

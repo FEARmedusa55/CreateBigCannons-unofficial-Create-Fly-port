@@ -273,7 +273,7 @@ public class MountedBigCannonContraption extends AbstractMountedCannonContraptio
             projectile.shoot(direction.x, direction.y, direction.z, charges, spread);
             projectile.setOrientation(projectile.getDeltaMovement());
             projectile.addUntouchableEntity(entity, 1);
-            level.addFreshEntity(projectile);
+            if (!projectile.shattersOnFiring(charges)) level.addFreshEntity(projectile);
             recoil += projectile.addedRecoil();
         }
 

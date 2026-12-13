@@ -1,5 +1,8 @@
 package rbasamoyai.createbigcannons.index;
 
+import rbasamoyai.createbigcannons.munitions.big_cannon.grapeshot.GrapeshotBurst;
+import rbasamoyai.createbigcannons.munitions.big_cannon.grapeshot.GrapeshotBagProjectile;
+import rbasamoyai.createbigcannons.munitions.big_cannon.mortar_stone.MortarStoneProjectile;
 import rbasamoyai.createbigcannons.munitions.big_cannon.solid_shot.SolidShotProjectile;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -51,6 +54,16 @@ public class CBCEntityTypes {
 
     public static final EntityType<ShrapnelBurst> SHRAPNEL_BURST = register("shrapnel_burst",
             EntityType.Builder.<ShrapnelBurst>of(ShrapnelBurst::new, MobCategory.MISC)
+                    .clientTrackingRange(16)
+                    .updateInterval(1)
+                    .fireImmune()
+                    .sized(0.8f, 0.8f));
+
+    public static final EntityType<MortarStoneProjectile> MORTAR_STONE = projectile("mortar_stone", MortarStoneProjectile::new);
+    public static final EntityType<GrapeshotBagProjectile> BAG_OF_GRAPESHOT =
+            projectile("bag_of_grapeshot", GrapeshotBagProjectile::new);
+    public static final EntityType<GrapeshotBurst> GRAPESHOT_BURST = register("grapeshot_burst",
+            EntityType.Builder.<GrapeshotBurst>of(GrapeshotBurst::new, MobCategory.MISC)
                     .clientTrackingRange(16)
                     .updateInterval(1)
                     .fireImmune()

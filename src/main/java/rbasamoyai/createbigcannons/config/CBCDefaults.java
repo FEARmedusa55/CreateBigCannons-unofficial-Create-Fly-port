@@ -36,6 +36,8 @@ public final class CBCDefaults {
     // fuzes
     public static final float IMPACT_FUZE_DETONATION_CHANCE = 0.67f;
     public static final int IMPACT_FUZE_DURABILITY = 3;
+    public static final float INERTIA_FUZE_DETONATION_CHANCE = 0.9f;
+    public static final int INERTIA_FUZE_DURABILITY = 3;
     public static final int PROXIMITY_FUZE_ARMING_TIME = 5;
     public static final int PROXIMITY_FUZE_SCALE = 5;
     public static final double PROXIMITY_FUZE_SPACING = 1.5;

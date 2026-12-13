@@ -1,5 +1,9 @@
 package rbasamoyai.createbigcannons.munitions.big_cannon;
 
+import net.minecraft.world.level.block.Block;
+import org.jspecify.annotations.Nullable;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.redstone.Orientation;
 import java.util.List;
 import java.util.function.Supplier;
 
@@ -73,6 +77,23 @@ public class FuzedProjectileBlock extends ProjectileBlock implements EntityBlock
             level.playSound(null, pos, SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.NEUTRAL, 1, 1);
         }
         return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighborBlock,
+                                   @Nullable Orientation orientation, boolean movedByPiston) {
+        if (level.isClientSide() || !level.hasNeighborSignal(pos) || !(level.getBlockEntity(pos) instanceof FuzedBlockEntity be)
+                || !(be.getFuze().getItem() instanceof FuzeItem fuze) || !fuze.detonatesOnRedstone()) return;
+        StructureBlockInfo info = new StructureBlockInfo(pos, state, BigCannonMunitionBlock.blockData(level, pos));
+        AbstractBigCannonProjectile projectile = this.createProjectile(level, info);
+        if (!(projectile instanceof FuzedBigCannonProjectile shell)) return;
+        level.removeBlock(pos, false);
+        Vec3 ahead = this.fuzeFace(state).getUnitVec3();
+        shell.setPos(Vec3.atCenterOf(pos));
+        shell.setDeltaMovement(ahead);
+        shell.setOrientation(ahead);
+        level.addFreshEntity(shell);
+        shell.detonateInPlace();
     }
 
     @Override
