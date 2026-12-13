@@ -23,6 +23,10 @@ dependencies {
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
     implementation "maven.modrinth:create-fly:26.3-6.0.9-3"
     implementation files("../RPL-Fly/build/libs/ritchiesprojectilelib-fabric-26.3-2.1.2.jar")
+    compileOnly "maven.modrinth:jei:E9rh5OqA"
+    // only for the test client
+    runtimeOnly "maven.modrinth:jei:E9rh5OqA"
+    runtimeOnly "maven.modrinth:mezzconfig:OHxIqd3B"
 }
 
 processResources {
