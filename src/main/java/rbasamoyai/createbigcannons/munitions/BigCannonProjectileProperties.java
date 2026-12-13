@@ -20,4 +20,8 @@ public record BigCannonProjectileProperties(float entityDamage, float durability
             50, 4, true, -0.025, 0.01, 2, 0, 1, true, 1, 0, 0, 0.86);
     public static final BigCannonProjectileProperties BAG_OF_GRAPESHOT = new BigCannonProjectileProperties(
             0, 0, true, -0.05, 0.01, 0, 0, 1, true, 1, 0, 0, 0);
+    public static final BigCannonProjectileProperties SMOKE_SHELL = new BigCannonProjectileProperties(
+            30, 2, true, -0.05, 0.01, 2, 0, 1, true, 1, 1, 1, 0.70);
+    public static final BigCannonProjectileProperties DROP_MORTAR_SHELL = new BigCannonProjectileProperties(
+            20, 2, true, -0.05, 0.01, 2, 2, 1, true, 1, 1, 1, 0.70);
 }

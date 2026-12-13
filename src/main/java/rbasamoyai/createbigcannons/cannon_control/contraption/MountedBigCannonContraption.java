@@ -1,5 +1,10 @@
 package rbasamoyai.createbigcannons.cannon_control.contraption;
 
+import net.minecraft.world.entity.Entity;
+import com.zurrtum.create.content.contraptions.StructureTransform;
+import net.minecraft.world.item.ItemStack;
+import rbasamoyai.createbigcannons.crafting.casting.CannonCastShape;
+import rbasamoyai.createbigcannons.munitions.big_cannon.drop_mortar_shell.DropMortarShellBlock;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.Vec3;
 import java.util.HashMap;
@@ -169,6 +174,7 @@ public class MountedBigCannonContraption extends AbstractMountedCannonContraptio
 
     /** Runs down the barrel from the breech, burning charges and picking up the projectile. */
     public void fireShot(ServerLevel level, PitchOrientedContraptionEntity entity) {
+        if (this.isDropMortar()) return;
         RandomSource random = level.getRandom();
         BlockPos currentPos = this.startPos;
         int count = 0;
@@ -345,6 +351,73 @@ public class MountedBigCannonContraption extends AbstractMountedCannonContraptio
         }
     }
 
+    private static final int MORTAR_DELAY = 5;
+    private int mortarDelay;
+    private ItemStack mortarRound = ItemStack.EMPTY;
+
+    public boolean isDropMortar() {
+        StructureBlockInfo breech = this.blocks.get(this.startPos.relative(this.initialOrientation.getOpposite()));
+        return breech != null && breech.state().getBlock() instanceof BigCannonBlock cannon
+                && cannon.getCannonShape() == CannonCastShape.DROP_MORTAR_END;
+    }
+
+    private boolean barrelEmpty(Level level) {
+        IBigCannonBlockEntity cannon;
+        for (BlockPos pos = this.startPos; (cannon = this.cannonAt(level, pos)) != null; pos = pos.relative(this.initialOrientation)) {
+            if (!cannon.cannonBehavior().block().state().isAir()) return false;
+        }
+        return true;
+    }
+
+    /** Lets go of a shell at the mouth of a drop mortar. It fires a moment later. */
+    public boolean dropMortarRound(Level level, ItemStack stack) {
+        if (!this.isDropMortar() || !this.mortarRound.isEmpty() || !this.barrelEmpty(level)) return false;
+        this.mortarRound = stack.copyWithCount(1);
+        this.mortarDelay = MORTAR_DELAY;
+        return true;
+    }
+
+    @Override
+    public void tick(Level level, PitchOrientedContraptionEntity entity) {
+        super.tick(level, entity);
+        if (level instanceof ServerLevel server && this.mortarDelay > 0 && --this.mortarDelay == 0) {
+            this.fireMortarRound(server, entity);
+        }
+    }
+
+    private void fireMortarRound(ServerLevel level, PitchOrientedContraptionEntity entity) {
+        ItemStack stack = this.mortarRound;
+        this.mortarRound = ItemStack.EMPTY;
+        if (!(Block.byItem(stack.getItem()) instanceof DropMortarShellBlock shell) || !this.barrelEmpty(level)) return;
+        BlockPos end = this.startPos;
+        while (this.cannonAt(level, end) != null) end = end.relative(this.initialOrientation);
+
+        Vec3 spawnPos = entity.toGlobalVector(Vec3.atCenterOf(end.relative(this.initialOrientation)), 0);
+        Vec3 centre = entity.toGlobalVector(Vec3.atCenterOf(BlockPos.ZERO), 0);
+        Vec3 direction = spawnPos.subtract(centre).normalize();
+        spawnPos = spawnPos.subtract(direction.scale(2));
+
+        AbstractBigCannonProjectile projectile = shell.dropped(level, stack);
+        projectile.setPos(spawnPos);
+        projectile.shoot(direction.x, direction.y, direction.z, 6, 1);
+        projectile.setOrientation(projectile.getDeltaMovement());
+        projectile.addUntouchableEntity(entity, 1);
+        level.addFreshEntity(projectile);
+        ControlPitchContraption controller = entity.getController();
+        if (controller != null) controller.onRecoil(direction.scale(-0.1), centre, entity);
+        this.playBlast(level, spawnPos, direction, 2);
+    }
+
+    /** A shell still waiting to fire comes back out when the mortar is taken apart. */
+    @Override
+    public void addPassengersToWorld(Level level, StructureTransform transform, List<Entity> seatedEntities) {
+        super.addPassengersToWorld(level, transform, seatedEntities);
+        if (!level.isClientSide() && !this.mortarRound.isEmpty()) {
+            Block.popResource(level, this.anchor.above(), this.mortarRound);
+            this.mortarRound = ItemStack.EMPTY;
+        }
+    }
+
     @Override
     public float getWeightForStress() {
         if (this.cannonMaterial == null) return this.blocks.size();
@@ -355,6 +428,8 @@ public class MountedBigCannonContraption extends AbstractMountedCannonContraptio
     public void write(ValueOutput view, boolean spawnPacket) {
         super.write(view, spawnPacket);
         if (this.cannonMaterial != null) view.store("CannonMaterial", Identifier.CODEC, this.cannonMaterial.name());
+        if (!this.mortarRound.isEmpty()) view.store("MortarRound", ItemStack.CODEC, this.mortarRound);
+        view.putInt("MortarDelay", this.mortarDelay);
     }
 
     @Override
@@ -363,6 +438,8 @@ public class MountedBigCannonContraption extends AbstractMountedCannonContraptio
         this.cannonMaterial = view.read("CannonMaterial", Identifier.CODEC)
                 .map(BigCannonMaterial::fromNameOrNull)
                 .orElse(CBCBigCannonMaterials.CAST_IRON);
+        this.mortarRound = view.read("MortarRound", ItemStack.CODEC).orElse(ItemStack.EMPTY);
+        this.mortarDelay = view.getIntOr("MortarDelay", 0);
     }
 
     @Override

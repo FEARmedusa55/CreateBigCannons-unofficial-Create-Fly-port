@@ -1,5 +1,6 @@
 package rbasamoyai.createbigcannons.cannon_control.contraption;
 
+import rbasamoyai.createbigcannons.munitions.big_cannon.drop_mortar_shell.DropMortarShellBlock;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -179,6 +180,16 @@ public class PitchOrientedContraptionEntity extends OrientedContraptionEntity {
             return super.handlePlayerInteraction(player, localPos, side, hand);
         }
         Level level = this.level();
+        if (Block.byItem(stack.getItem()) instanceof DropMortarShellBlock && cannon.isDropMortar()) {
+            if (player.getCooldowns().isOnCooldown(stack)) return false;
+            if (level.isClientSide()) return true;
+            player.getCooldowns().addCooldown(stack, 40);
+            if (cannon.dropMortarRound(level, stack)) {
+                level.playSound(null, player.blockPosition(), SoundType.NETHERITE_BLOCK.getPlaceSound(), SoundSource.BLOCKS, 1, 1);
+                if (!player.isCreative()) stack.shrink(1);
+            }
+            return true;
+        }
         if (Block.byItem(stack.getItem()) instanceof BigCannonMunitionBlock munition) {
             if (level.isClientSide()) return true;
             IBigCannonBlockEntity section = cannon.cannonAt(level, localPos);

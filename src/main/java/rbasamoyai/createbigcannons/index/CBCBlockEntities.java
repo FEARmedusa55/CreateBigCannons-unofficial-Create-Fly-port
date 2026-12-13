@@ -23,7 +23,8 @@ public class CBCBlockEntities {
 
     public static final BlockEntityType<BigCannonEndBlockEntity> CANNON_END = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
             CreateBigCannons.resource("cannon_end"), FabricBlockEntityTypeBuilder.create(BigCannonEndBlockEntity::new,
-                    CBCBlocks.LOG_CANNON_END, CBCBlocks.WROUGHT_IRON_CANNON_END, CBCBlocks.CAST_IRON_CANNON_END, CBCBlocks.BRONZE_CANNON_END).build());
+                    CBCBlocks.LOG_CANNON_END, CBCBlocks.WROUGHT_IRON_CANNON_END, CBCBlocks.CAST_IRON_CANNON_END, CBCBlocks.BRONZE_CANNON_END,
+                    CBCBlocks.WROUGHT_IRON_DROP_MORTAR_END).build());
 
     public static final BlockEntityType<SlidingBreechBlockEntity> SLIDING_BREECH = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
             CreateBigCannons.resource("sliding_breech"), FabricBlockEntityTypeBuilder.create(SlidingBreechBlockEntity::new,
@@ -40,7 +41,8 @@ public class CBCBlockEntities {
     public static final BlockEntityType<FuzedBlockEntity> FUZED_BLOCK = Registry.register(
             BuiltInRegistries.BLOCK_ENTITY_TYPE, CreateBigCannons.resource("fuzed_block"),
             FabricBlockEntityTypeBuilder.create(FuzedBlockEntity::new,
-                    CBCBlocks.HE_SHELL, CBCBlocks.SHRAPNEL_SHELL, CBCBlocks.AP_SHELL).build());
+                    CBCBlocks.HE_SHELL, CBCBlocks.SHRAPNEL_SHELL, CBCBlocks.AP_SHELL,
+                    CBCBlocks.SMOKE_SHELL, CBCBlocks.DROP_MORTAR_SHELL).build());
 
     public static final BlockEntityType<CannonLoaderBlockEntity> CANNON_LOADER = Registry.register(
             BuiltInRegistries.BLOCK_ENTITY_TYPE, CreateBigCannons.resource("cannon_loader"),

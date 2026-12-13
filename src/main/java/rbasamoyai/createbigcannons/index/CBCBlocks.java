@@ -1,5 +1,7 @@
 package rbasamoyai.createbigcannons.index;
 
+import rbasamoyai.createbigcannons.munitions.big_cannon.drop_mortar_shell.DropMortarShellBlock;
+import rbasamoyai.createbigcannons.cannons.big_cannons.drop_mortar.DropMortarEndBlock;
 import rbasamoyai.createbigcannons.munitions.fuzes.WiredFuzeItem;
 import rbasamoyai.createbigcannons.munitions.fuzes.DelayedInertiaFuzeItem;
 import rbasamoyai.createbigcannons.munitions.fuzes.InertiaFuzeItem;
@@ -48,6 +50,9 @@ public class CBCBlocks {
     /** In registration order, for the creative tab. */
     private static final List<Item> ITEMS = new ArrayList<>();
 
+    public static final Block WROUGHT_IRON_DROP_MORTAR_END = cannon("wrought_iron_drop_mortar_end",
+            p -> new DropMortarEndBlock(p, CBCBigCannonMaterials.WROUGHT_IRON),
+            METAL().noOcclusion());
     public static final Block LOG_CANNON_CHAMBER = cannon("log_cannon_chamber",
             p -> BigCannonTubeBlock.medium(p, CBCBigCannonMaterials.LOG),
             LOG());
@@ -155,6 +160,8 @@ public class CBCBlocks {
     public static final Block BAG_OF_GRAPESHOT = machine("bag_of_grapeshot",
             p -> new ProjectileBlock(p, () -> CBCEntityTypes.BAG_OF_GRAPESHOT),
             BlockBehaviour.Properties.of().strength(1.0f).sound(SoundType.WOOL).noOcclusion());
+    public static final Block SMOKE_SHELL = shell("smoke_shell", () -> CBCEntityTypes.SMOKE_SHELL, false);
+    public static final Block DROP_MORTAR_SHELL = machine("drop_mortar_shell", DropMortarShellBlock::new, SHELL());
     public static final Block HE_SHELL = shell("he_shell", () -> CBCEntityTypes.HE_SHELL, false);
     public static final Block SHRAPNEL_SHELL = shell("shrapnel_shell", () -> CBCEntityTypes.SHRAPNEL_SHELL, false);
     public static final Block AP_SHELL = shell("ap_shell", () -> CBCEntityTypes.AP_SHELL, true);

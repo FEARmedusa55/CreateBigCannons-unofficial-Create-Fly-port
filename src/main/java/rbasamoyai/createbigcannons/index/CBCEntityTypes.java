@@ -1,5 +1,8 @@
 package rbasamoyai.createbigcannons.index;
 
+import rbasamoyai.createbigcannons.munitions.big_cannon.drop_mortar_shell.DropMortarShellProjectile;
+import rbasamoyai.createbigcannons.munitions.big_cannon.smoke_shell.SmokeEmitterEntity;
+import rbasamoyai.createbigcannons.munitions.big_cannon.smoke_shell.SmokeShellProjectile;
 import rbasamoyai.createbigcannons.munitions.big_cannon.grapeshot.GrapeshotBurst;
 import rbasamoyai.createbigcannons.munitions.big_cannon.grapeshot.GrapeshotBagProjectile;
 import rbasamoyai.createbigcannons.munitions.big_cannon.mortar_stone.MortarStoneProjectile;
@@ -68,6 +71,16 @@ public class CBCEntityTypes {
                     .updateInterval(1)
                     .fireImmune()
                     .sized(0.8f, 0.8f));
+
+    public static final EntityType<SmokeShellProjectile> SMOKE_SHELL = projectile("smoke_shell", SmokeShellProjectile::new);
+    public static final EntityType<DropMortarShellProjectile> DROP_MORTAR_SHELL =
+            projectile("drop_mortar_shell", DropMortarShellProjectile::new);
+    public static final EntityType<SmokeEmitterEntity> SMOKE_EMITTER = register("smoke_emitter",
+            EntityType.Builder.<SmokeEmitterEntity>of(SmokeEmitterEntity::new, MobCategory.MISC)
+                    .clientTrackingRange(16)
+                    .updateInterval(20)
+                    .fireImmune()
+                    .sized(1, 1));
 
     private static <T extends AbstractBigCannonProjectile> EntityType<T> projectile(String name,
                                                                                   EntityType.EntityFactory<T> factory) {

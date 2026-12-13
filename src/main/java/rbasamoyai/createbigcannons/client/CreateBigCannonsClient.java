@@ -90,6 +90,10 @@ public class CreateBigCannonsClient implements ClientModInitializer {
         EntityRendererRegistry.register(CBCEntityTypes.SHRAPNEL_BURST, ShrapnelBurstRenderer::new);
         EntityRendererRegistry.register(CBCEntityTypes.GRAPESHOT_BURST,
                 context -> new ShrapnelBurstRenderer<>(context, 2));
+        EntityRendererRegistry.register(CBCEntityTypes.SMOKE_SHELL, BigCannonProjectileRenderer::new);
+        EntityRendererRegistry.register(CBCEntityTypes.DROP_MORTAR_SHELL, BigCannonProjectileRenderer::new);
+        EntityRendererRegistry.register(CBCEntityTypes.SMOKE_EMITTER,
+                net.minecraft.client.renderer.entity.NoopRenderer::new);
         EntityRendererRegistry.register(CBCEntityTypes.MORTAR_STONE, BigCannonProjectileRenderer::new);
         EntityRendererRegistry.register(CBCEntityTypes.BAG_OF_GRAPESHOT, BigCannonProjectileRenderer::new);
         FuzedBlockRenderer.load();
