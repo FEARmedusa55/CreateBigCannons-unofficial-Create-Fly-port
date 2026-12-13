@@ -1,5 +1,8 @@
 package rbasamoyai.createbigcannons.index;
 
+import rbasamoyai.createbigcannons.cannon_control.fixed_cannon_mount.FixedCannonMountBlockEntity;
+import rbasamoyai.createbigcannons.cannon_control.cannon_mount.YawControllerBlockEntity;
+import rbasamoyai.createbigcannons.cannon_control.cannon_mount.CannonMountExtensionBlockEntity;
 import rbasamoyai.createbigcannons.cannon_loading.CannonLoaderBlockEntity;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.core.Registry;
@@ -42,6 +45,18 @@ public class CBCBlockEntities {
     public static final BlockEntityType<CannonLoaderBlockEntity> CANNON_LOADER = Registry.register(
             BuiltInRegistries.BLOCK_ENTITY_TYPE, CreateBigCannons.resource("cannon_loader"),
             FabricBlockEntityTypeBuilder.create(CannonLoaderBlockEntity::new, CBCBlocks.CANNON_LOADER).build());
+
+    public static final BlockEntityType<CannonMountExtensionBlockEntity> CANNON_MOUNT_EXTENSION = Registry.register(
+            BuiltInRegistries.BLOCK_ENTITY_TYPE, CreateBigCannons.resource("cannon_mount_extension"),
+            FabricBlockEntityTypeBuilder.create(CannonMountExtensionBlockEntity::new, CBCBlocks.CANNON_MOUNT_EXTENSION).build());
+
+    public static final BlockEntityType<YawControllerBlockEntity> YAW_CONTROLLER = Registry.register(
+            BuiltInRegistries.BLOCK_ENTITY_TYPE, CreateBigCannons.resource("yaw_controller"),
+            FabricBlockEntityTypeBuilder.create(YawControllerBlockEntity::new, CBCBlocks.YAW_CONTROLLER).build());
+
+    public static final BlockEntityType<FixedCannonMountBlockEntity> FIXED_CANNON_MOUNT = Registry.register(
+            BuiltInRegistries.BLOCK_ENTITY_TYPE, CreateBigCannons.resource("fixed_cannon_mount"),
+            FabricBlockEntityTypeBuilder.create(FixedCannonMountBlockEntity::new, CBCBlocks.FIXED_CANNON_MOUNT).build());
 
     public static void load() {
     }

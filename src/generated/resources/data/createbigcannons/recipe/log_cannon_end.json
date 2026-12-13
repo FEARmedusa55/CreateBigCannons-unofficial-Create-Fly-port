@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": "#createbigcannons:gunpowder",
+    "K": "#minecraft:wooden_buttons",
+    "L": "#minecraft:logs"
+  },
+  "pattern": [
+    " K ",
+    "LLL",
+    " G "
+  ],
+  "result": {
+    "id": "createbigcannons:log_cannon_end"
+  }
+}

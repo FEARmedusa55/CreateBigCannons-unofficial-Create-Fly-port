@@ -1,5 +1,7 @@
 package rbasamoyai.createbigcannons.client;
 
+import rbasamoyai.createbigcannons.cannon_control.fixed_cannon_mount.FixedCannonMountBlockEntity;
+import rbasamoyai.createbigcannons.cannon_control.cannon_mount.ExtendsCannonMount;
 import com.zurrtum.create.client.api.goggles.IHaveGoggleInformation;
 import com.zurrtum.create.client.content.contraptions.IDisplayAssemblyExceptions;
 import com.zurrtum.create.client.foundation.blockEntity.behaviour.tooltip.TooltipBehaviour;
@@ -31,10 +33,17 @@ class CannonMountTooltip extends TooltipBehaviour<SmartBlockEntity>
 
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
-        if (!(this.blockEntity instanceof CannonMountBlockEntity mount)) return false;
-        this.addStress(mount, tooltip);
-
-        PitchOrientedContraptionEntity cannon = mount.getContraption();
+        PitchOrientedContraptionEntity cannon;
+        if (this.blockEntity instanceof CannonMountBlockEntity mount) {
+            this.addStress(mount, tooltip);
+            cannon = mount.getContraption();
+        } else if (this.blockEntity instanceof ExtendsCannonMount extension && extension.getCannonMount() != null) {
+            cannon = extension.getCannonMount().getContraption();
+        } else if (this.blockEntity instanceof FixedCannonMountBlockEntity fixed) {
+            cannon = fixed.getContraption();
+        } else {
+            return false;
+        }
         if (cannon == null) {
             CreateLang.builder().add(Component.translatable(PREFIX + "no_cannon_present")).forGoggles(tooltip);
             return true;
@@ -70,6 +79,7 @@ class CannonMountTooltip extends TooltipBehaviour<SmartBlockEntity>
 
     @Override
     public @Nullable AssemblyException getLastAssemblyException() {
+        if (this.blockEntity instanceof FixedCannonMountBlockEntity fixed) return fixed.getLastAssemblyException();
         return this.blockEntity instanceof CannonMountBlockEntity mount ? mount.getLastAssemblyException() : null;
     }
 }

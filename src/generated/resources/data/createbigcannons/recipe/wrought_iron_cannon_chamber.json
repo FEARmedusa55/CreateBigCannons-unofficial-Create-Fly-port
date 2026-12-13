@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": "#createbigcannons:gunpowder",
+    "I": "#c:plates/iron"
+  },
+  "pattern": [
+    " I ",
+    "IGI",
+    " I "
+  ],
+  "result": {
+    "id": "createbigcannons:wrought_iron_cannon_chamber"
+  }
+}

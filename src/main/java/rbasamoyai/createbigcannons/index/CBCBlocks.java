@@ -1,5 +1,8 @@
 package rbasamoyai.createbigcannons.index;
 
+import rbasamoyai.createbigcannons.cannon_control.fixed_cannon_mount.FixedCannonMountBlock;
+import rbasamoyai.createbigcannons.cannon_control.cannon_mount.YawControllerBlock;
+import rbasamoyai.createbigcannons.cannon_control.cannon_mount.CannonMountExtensionBlock;
 import rbasamoyai.createbigcannons.cannon_loading.LoaderHeadBlock;
 import rbasamoyai.createbigcannons.cannon_loading.CannonLoaderBlock;
 import net.minecraft.tags.TagKey;
@@ -114,6 +117,16 @@ public class CBCBlocks {
             p -> new ScrewBreechBlock(p, CBCBigCannonMaterials.NETHERSTEEL), STRONG().noOcclusion());
 
     public static final Block CANNON_MOUNT = machine("cannon_mount", CannonMountBlock::new,
+            BlockBehaviour.Properties.of().strength(2.0f, 6.0f).sound(SoundType.WOOD).noOcclusion()
+                    .isRedstoneConductor((state, level, pos) -> false));
+
+    public static final Block CANNON_MOUNT_EXTENSION = machine("cannon_mount_extension", CannonMountExtensionBlock::new,
+            BlockBehaviour.Properties.of().strength(2.0f, 6.0f).sound(SoundType.WOOD).noOcclusion()
+                    .isRedstoneConductor((state, level, pos) -> false));
+    public static final Block YAW_CONTROLLER = machine("yaw_controller", YawControllerBlock::new,
+            BlockBehaviour.Properties.of().strength(2.0f, 6.0f).sound(SoundType.WOOD).noOcclusion()
+                    .isRedstoneConductor((state, level, pos) -> false));
+    public static final Block FIXED_CANNON_MOUNT = machine("fixed_cannon_mount", FixedCannonMountBlock::new,
             BlockBehaviour.Properties.of().strength(2.0f, 6.0f).sound(SoundType.WOOD).noOcclusion()
                     .isRedstoneConductor((state, level, pos) -> false));
 

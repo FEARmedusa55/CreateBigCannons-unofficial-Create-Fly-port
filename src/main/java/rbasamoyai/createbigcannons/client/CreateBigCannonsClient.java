@@ -1,5 +1,6 @@
 package rbasamoyai.createbigcannons.client;
 
+import com.zurrtum.create.content.kinetics.base.KineticBlockEntity;
 import com.zurrtum.create.client.foundation.blockEntity.behaviour.tooltip.LinearActuatorTooltipBehaviour;
 import com.zurrtum.create.client.content.kinetics.base.ShaftRenderer;
 import com.zurrtum.create.client.content.kinetics.base.SingleAxisRotatingVisual;
@@ -68,6 +69,14 @@ public class CreateBigCannonsClient implements ClientModInitializer {
         BlockEntityBehaviour.addClient(type, be -> new CannonMountTooltip(be));
     }
 
+    private static <T extends KineticBlockEntity> void shaft(BlockEntityType<T> type) {
+        net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(type, ShaftRenderer::new);
+        SimpleBlockEntityVisualizer.builder(type)
+                .factory(SingleAxisRotatingVisual::shaft)
+                .skipVanillaRender(be -> true)
+                .apply();
+    }
+
     @Override
     public void onInitializeClient() {
         BreechRenderers.load();
@@ -87,11 +96,13 @@ public class CreateBigCannonsClient implements ClientModInitializer {
         BlockEntityRendererRegistry.register(CBCBlockEntities.CANNON_MOUNT,
                 context -> new PartsRenderer<>(CannonMountRenderers::mount));
         mountTooltip(CBCBlockEntities.CANNON_MOUNT);
-        net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(CBCBlockEntities.CANNON_LOADER, ShaftRenderer::new);
-        SimpleBlockEntityVisualizer.builder(CBCBlockEntities.CANNON_LOADER)
-                .factory(SingleAxisRotatingVisual::shaft)
-                .skipVanillaRender(be -> true)
-                .apply();
+        mountTooltip(CBCBlockEntities.CANNON_MOUNT_EXTENSION);
+        mountTooltip(CBCBlockEntities.YAW_CONTROLLER);
+        mountTooltip(CBCBlockEntities.FIXED_CANNON_MOUNT);
+        BlockEntityBehaviour.addClient(CBCBlockEntities.FIXED_CANNON_MOUNT, FixedMountValueBehaviour::new);
+        shaft(CBCBlockEntities.CANNON_MOUNT_EXTENSION);
+        shaft(CBCBlockEntities.YAW_CONTROLLER);
+        shaft(CBCBlockEntities.CANNON_LOADER);
         BlockEntityBehaviour.addClient(CBCBlockEntities.CANNON_LOADER, LinearActuatorTooltipBehaviour::new);
         AllModels.register(CBCBlocks.STEEL_SLIDING_BREECH, CTModel.of(new SlidingBreechCTBehaviour(
                 breechShift("steel_sliding_breech_side"), breechShift("steel_sliding_breech_side_hole"))));

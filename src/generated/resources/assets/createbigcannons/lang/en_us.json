@@ -250,6 +250,7 @@
   "createbigcannons.display_source.cannon_mount.pitch": "Cannon Pitch",
   "createbigcannons.display_source.cannon_mount.yaw": "Cannon Yaw",
   "createbigcannons.display_source.cannon_mount_source": "From Cannon Mount",
+  "createbigcannons.fixed_cannon_mount.angle": "Angle Adjustment",
   "createbigcannons.fixed_cannon_mount.angle_pitch": "Pitch Adjustment",
   "createbigcannons.fixed_cannon_mount.angle_yaw": "Yaw Adjustment",
   "createbigcannons.goggles.cannon_mount.autocannon_rate_of_fire": "Autocannon Rate of Fire: ",

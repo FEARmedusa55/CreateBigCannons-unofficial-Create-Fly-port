@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "createbigcannons:block/cannon_mount/yaw_controller"
+  }
+}

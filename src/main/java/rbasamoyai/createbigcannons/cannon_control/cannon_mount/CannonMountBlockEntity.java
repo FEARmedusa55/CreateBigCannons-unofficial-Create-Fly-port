@@ -23,9 +23,7 @@ import rbasamoyai.createbigcannons.CreateBigCannons;
 import rbasamoyai.createbigcannons.base.multiple_kinetic_interface.HasMultipleKineticInterfaces;
 import rbasamoyai.createbigcannons.cannon_control.ControlPitchContraption;
 import rbasamoyai.createbigcannons.cannon_control.contraption.AbstractMountedCannonContraption;
-import rbasamoyai.createbigcannons.cannon_control.contraption.MountedBigCannonContraption;
 import rbasamoyai.createbigcannons.cannon_control.contraption.PitchOrientedContraptionEntity;
-import rbasamoyai.createbigcannons.cannons.big_cannons.BigCannonBlock;
 import rbasamoyai.createbigcannons.index.CBCBlockEntities;
 import rbasamoyai.createbigcannons.index.CBCBlocks;
 
@@ -178,10 +176,11 @@ public class CannonMountBlockEntity extends KineticBlockEntity
         if (firePowered != prevFirePowered) {
             this.level.setBlock(this.worldPosition,
                     this.getBlockState().setValue(CannonMountBlock.FIRE_POWERED, firePowered), 3);
-            if (firePowered && this.running && this.mountedContraption != null && this.mountedContraption.isAlive()
+            if (this.running && this.mountedContraption != null && this.mountedContraption.isAlive()
                     && this.level instanceof ServerLevel server
-                    && this.mountedContraption.getContraption() instanceof MountedBigCannonContraption cannon) {
-                cannon.fireShot(server, this.mountedContraption);
+                    && this.mountedContraption.getContraption() instanceof AbstractMountedCannonContraption cannon) {
+                cannon.onFirePowered(server, this.mountedContraption, firePowered,
+                        this.level.getBestNeighborSignal(this.worldPosition));
             }
         }
     }
@@ -265,10 +264,8 @@ public class CannonMountBlockEntity extends KineticBlockEntity
             throw new AssemblyException(Component.translatable("exception." + CreateBigCannons.MOD_ID
                     + ".cannon_mount.cannonBlockOutsideOfWorld", assemblyPos.getX(), assemblyPos.getY(), assemblyPos.getZ()));
         }
-        if (!(this.level.getBlockState(assemblyPos).getBlock() instanceof BigCannonBlock)) return;
-
-        MountedBigCannonContraption cannon = new MountedBigCannonContraption();
-        if (!cannon.assemble(this.level, assemblyPos)) return;
+        AbstractMountedCannonContraption cannon = AbstractMountedCannonContraption.forBlock(this.level.getBlockState(assemblyPos));
+        if (cannon == null || !cannon.assemble(this.level, assemblyPos)) return;
         Direction facing = this.getBlockState().getValue(CannonMountBlock.HORIZONTAL_FACING);
         Direction cannonFacing = cannon.initialOrientation();
         if (facing.getAxis() != cannonFacing.getAxis() && cannonFacing.getAxis().isHorizontal()) return;

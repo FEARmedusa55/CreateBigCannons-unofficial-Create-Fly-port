@@ -1,5 +1,8 @@
 package rbasamoyai.createbigcannons.cannon_control.contraption;
 
+import rbasamoyai.createbigcannons.cannons.big_cannons.BigCannonBlock;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.state.BlockState;
 import com.zurrtum.create.content.contraptions.AssemblyException;
 import com.zurrtum.create.content.contraptions.Contraption;
 import net.minecraft.core.BlockPos;
@@ -28,6 +31,15 @@ public abstract class AbstractMountedCannonContraption extends Contraption {
     }
 
     public abstract float getWeightForStress();
+
+    /** The kind of cannon that starts at this block, or null. */
+    public static AbstractMountedCannonContraption forBlock(BlockState state) {
+        return state.getBlock() instanceof BigCannonBlock ? new MountedBigCannonContraption() : null;
+    }
+
+    /** The redstone into the mount's firing side changed. */
+    public void onFirePowered(ServerLevel level, PitchOrientedContraptionEntity entity, boolean powered, int strength) {
+    }
 
     public void tick(Level level, PitchOrientedContraptionEntity entity) {
         this.bounds = this.createBoundsFromExtensionLengths();

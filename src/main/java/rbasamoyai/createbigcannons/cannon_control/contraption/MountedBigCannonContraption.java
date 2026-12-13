@@ -162,6 +162,11 @@ public class MountedBigCannonContraption extends AbstractMountedCannonContraptio
         return Math.max(Math.min(materialStrength, CBCBlocks.breechStrength(breech.state().getBlock(), materialStrength)), 0);
     }
 
+    @Override
+    public void onFirePowered(ServerLevel level, PitchOrientedContraptionEntity entity, boolean powered, int strength) {
+        if (powered) this.fireShot(level, entity);
+    }
+
     /** Runs down the barrel from the breech, burning charges and picking up the projectile. */
     public void fireShot(ServerLevel level, PitchOrientedContraptionEntity entity) {
         RandomSource random = level.getRandom();
