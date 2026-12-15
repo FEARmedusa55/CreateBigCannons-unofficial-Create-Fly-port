@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "createbigcannons:block/cannon_drill/retracted"
+    "model": "createbigcannons:item/cannon_drill"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "createbigcannons:block/cannon_mount/cannon_mount_extension"
+    "model": "createbigcannons:item/cannon_mount_extension"
   }
 }
