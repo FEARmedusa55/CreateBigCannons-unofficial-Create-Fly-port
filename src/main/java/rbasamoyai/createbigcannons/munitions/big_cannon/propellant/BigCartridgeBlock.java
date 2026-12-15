@@ -119,7 +119,8 @@ public class BigCartridgeBlock extends DirectionalBlock implements BigCannonMuni
 
     /** A damp bag does not catch, and an empty one has nothing to burn. */
     public boolean canBeIgnited(StructureBlockInfo data, Direction dir) {
-        return !data.state().getValue(DAMP) && data.state().getValue(FACING) == dir && powerOf(data) > 0;
+        // the original also wants the base toward the breech; here it fires whichever way a loader or hand left it
+        return !data.state().getValue(DAMP) && data.state().getValue(FACING).getAxis() == dir.getAxis() && powerOf(data) > 0;
     }
 
     /** What is left in the cannon once the bag has gone off. */
