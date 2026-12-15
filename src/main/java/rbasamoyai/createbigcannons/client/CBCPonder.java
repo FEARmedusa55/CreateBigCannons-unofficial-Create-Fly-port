@@ -48,7 +48,7 @@ public class CBCPonder implements PonderPlugin {
         components(helper, "casting_sand")
             .addStoryBoard("cannon_crafting/cannon_casting", CannonCraftingScenes::cannonCasting);
         components(helper, "cannon_drill")
-            .addStoryBoard("cannon_crafting/cannon_boring", CannonPortScenes::cannonBoring);
+            .addStoryBoard("cannon_crafting/cannon_boring", rbasamoyai.createbigcannons.client.ponder.CannonCraftingScenes::cannonBoring);
         components(helper, "very_small_steel_cannon_layer", "small_steel_cannon_layer", "medium_steel_cannon_layer", "large_steel_cannon_layer", "very_large_steel_cannon_layer", "very_small_nethersteel_cannon_layer", "small_nethersteel_cannon_layer", "medium_nethersteel_cannon_layer", "large_nethersteel_cannon_layer", "very_large_nethersteel_cannon_layer")
             .addStoryBoard("cannon_crafting/finishing_built_up_cannons", CannonPortScenes::builtUpCannons);
         components(helper, "incomplete_cast_iron_sliding_breech", "incomplete_cast_iron_autocannon_breech", "incomplete_cast_iron_autocannon_recoil_spring", "incomplete_bronze_sliding_breech", "incomplete_bronze_autocannon_breech", "incomplete_bronze_autocannon_recoil_spring", "incomplete_steel_sliding_breech", "incomplete_steel_autocannon_breech", "incomplete_steel_autocannon_recoil_spring", "incomplete_steel_screw_breech", "incomplete_nethersteel_screw_breech")

@@ -20,72 +20,6 @@ import net.minecraft.world.phys.Vec3;
 
 /** Scenes for the steps that work differently from the original. */
 public class CannonPortScenes {
-    public static void cannonBoring(SceneBuilder builder, SceneBuildingUtil util) {
-        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
-        scene.title("cannon_crafting/boring_with_drill", "Boring Holes in Cast Cannons");
-        scene.configureBasePlate(2, 0, 5);
-        scene.world().showSection(util.select().fromTo(0, 0, 0, 9, 0, 3), Direction.UP);
-        scene.idle(10);
-
-        BlockPos drill = util.grid().at(3, 1, 1);
-        BlockPos first = util.grid().at(4, 1, 1);
-        BlockPos second = util.grid().at(5, 1, 1);
-        BlockPos end = util.grid().at(6, 1, 1);
-        scene.world().setBlock(first, facing("unbored_cast_iron_cannon_barrel", Direction.EAST), false);
-        scene.world().setBlock(second, facing("unbored_cast_iron_cannon_chamber", Direction.EAST), false);
-        scene.world().setBlock(end, facing("cast_iron_cannon_end", Direction.EAST), false);
-        scene.world().showSection(util.select().fromTo(4, 1, 1, 6, 1, 1), Direction.DOWN);
-        scene.idle(15);
-        scene.world().showSection(util.select().position(drill), Direction.EAST);
-        scene.idle(15);
-        scene.overlay().showText(60)
-            .text("Cannon Drills bore out unbored cannon parts.")
-            .pointAt(util.vector().centerOf(drill));
-        scene.idle(75);
-
-        Selection gears = util.select().fromTo(3, 1, 2, 3, 1, 3);
-        Selection lowGear = util.select().position(4, 0, 3);
-        scene.world().showSection(gears, Direction.NORTH);
-        scene.idle(10);
-        scene.world().setKineticSpeed(lowGear, 16);
-        scene.world().setKineticSpeed(gears, -32);
-        scene.world().setKineticSpeed(util.select().position(drill), -32);
-        scene.overlay().showText(60)
-            .attachKeyFrame()
-            .text("Point the drill at the parts and power it with a shaft.")
-            .pointAt(util.vector().topOf(3, 1, 2));
-        scene.idle(75);
-
-        scene.overlay().showText(80)
-            .attachKeyFrame()
-            .text("It works through the parts in front of it, nearest first, reaching up to 16 blocks. A gap stops it.")
-            .pointAt(util.vector().blockSurface(first, Direction.WEST))
-            .colored(PonderPalette.BLUE);
-        chips(scene, util, first, "unbored_cast_iron_cannon_barrel");
-        scene.idle(80);
-        scene.world().setBlock(first, facing("cast_iron_cannon_barrel", Direction.EAST), true);
-        scene.idle(10);
-        scene.overlay().showText(60)
-            .attachKeyFrame()
-            .text("Each bored part drops a little scrap.")
-            .pointAt(util.vector().centerOf(first))
-            .colored(PonderPalette.GREEN);
-        scene.overlay().showControls(util.vector().topOf(first), Pointing.DOWN, 40)
-            .withItem(new ItemStack(PonderStuff.item("cast_iron_nugget")));
-        scene.idle(70);
-        chips(scene, util, second, "unbored_cast_iron_cannon_chamber");
-        scene.idle(60);
-        scene.world().setBlock(second, facing("cast_iron_cannon_chamber", Direction.EAST), true);
-        scene.idle(20);
-        scene.world().setKineticSpeed(util.select().everywhere(), 0);
-        scene.overlay().showText(80)
-            .attachKeyFrame()
-            .text("Breeches and recoil springs come out incomplete, and still need their parts added.")
-            .colored(PonderPalette.RED);
-        scene.idle(90);
-        scene.markAsFinished();
-    }
-
     public static void builtUpCannons(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
         scene.title("cannon_crafting/building_by_hand", "Building Built-Up Cannons");
@@ -160,8 +94,4 @@ public class CannonPortScenes {
         return new ItemStack(PonderStuff.block(size + "_steel_cannon_layer"));
     }
 
-    private static void chips(CreateSceneBuilder scene, SceneBuildingUtil util, BlockPos pos, String block) {
-        scene.effects().emitParticles(util.vector().centerOf(pos).add(0, 0.6, 0), scene.effects().simpleParticleEmitter(
-            new BlockParticleOption(ParticleTypes.BLOCK, PonderStuff.block(block).defaultBlockState()), Vec3.ZERO), 3, 70);
-    }
 }

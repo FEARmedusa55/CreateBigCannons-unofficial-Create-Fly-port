@@ -7,6 +7,7 @@ import rbasamoyai.createbigcannons.crafting.builtup.BuiltUpCannonBlock;
 import rbasamoyai.createbigcannons.crafting.builtup.BigCannonLayerBlock;
 import com.zurrtum.create.AllItems;
 import rbasamoyai.createbigcannons.crafting.boring.CannonDrillBlock;
+import rbasamoyai.createbigcannons.crafting.boring.DrillBitBlock;
 import rbasamoyai.createbigcannons.crafting.casting.FinishedCannonCastBlock;
 import rbasamoyai.createbigcannons.crafting.casting.CannonCastMouldBlock;
 import rbasamoyai.createbigcannons.crafting.casting.CannonCastBlock;
@@ -237,6 +238,9 @@ public class CBCBlocks {
     public static final Block CANNON_DRILL = machine("cannon_drill", CannonDrillBlock::new,
             BlockBehaviour.Properties.of().strength(2.0f, 6.0f).sound(SoundType.WOOD).noOcclusion());
 
+    public static final Block CANNON_DRILL_BIT = bare("cannon_drill_bit", DrillBitBlock::new,
+            BlockBehaviour.Properties.of().strength(2.0f, 6.0f).sound(SoundType.WOOD).noOcclusion());
+
     static {
         machine("unbored_cast_iron_cannon_barrel", UnboredCannonBlock::new, CAST_PART());
         machine("unbored_cast_iron_cannon_chamber", UnboredCannonBlock::new, CAST_PART());
@@ -389,6 +393,12 @@ public class CBCBlocks {
         item.registerBlocks(Item.BY_BLOCK, item);
         ITEMS.add(Registry.register(BuiltInRegistries.ITEM, itemKey, item));
         return block;
+    }
+
+    /** A block with no item of its own. */
+    private static Block bare(String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties) {
+        ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, CreateBigCannons.resource(name));
+        return Registry.register(BuiltInRegistries.BLOCK, key, factory.apply(properties.setId(key)));
     }
 
     private static Block machine(String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties) {
