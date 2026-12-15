@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "createbigcannons:item/molten_steel_bucket"
+    "layer0": "create:item/honey_bucket",
+    "layer1": "createbigcannons:item/molten_steel_bucket_overlay"
   }
 }

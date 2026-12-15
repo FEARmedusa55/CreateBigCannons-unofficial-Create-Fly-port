@@ -4,6 +4,30 @@
       "type": "directory",
       "source": "fluid",
       "prefix": "fluid/"
+    },
+    {
+      "type": "createbigcannons:overlay",
+      "base": "create:block/gearbox_top",
+      "overlay": "createbigcannons:overlay/block/cannon_mount/cannon_loader_nook",
+      "id": "createbigcannons:block/cannon_mount/cannon_loader_nook"
+    },
+    {
+      "type": "createbigcannons:overlay",
+      "base": "create:block/industrial_iron_block",
+      "overlay": "createbigcannons:overlay/block/cannon_mount/rotating_mount_plate",
+      "id": "createbigcannons:block/cannon_mount/rotating_mount_plate"
+    },
+    {
+      "type": "createbigcannons:overlay",
+      "base": "create:block/industrial_iron_block",
+      "overlay": "createbigcannons:overlay/block/pole_contraption_bottom",
+      "id": "createbigcannons:block/pole_contraption_bottom"
+    },
+    {
+      "type": "createbigcannons:overlay",
+      "base": "create:block/gearbox_top",
+      "overlay": "createbigcannons:overlay/block/pole_contraption_nook",
+      "id": "createbigcannons:block/pole_contraption_nook"
     }
   ]
 }

@@ -1,0 +1,34 @@
+{
+ "molten_bronze_bucket": {
+  "create": "item/honey_bucket",
+  "sha1": "a9d5d6682383f24afe5d185c5c06e66809125ef7"
+ },
+ "molten_steel_bucket": {
+  "create": "item/honey_bucket",
+  "sha1": "a9d5d6682383f24afe5d185c5c06e66809125ef7"
+ },
+ "molten_nethersteel_bucket": {
+  "create": "item/honey_bucket",
+  "sha1": "a9d5d6682383f24afe5d185c5c06e66809125ef7"
+ },
+ "molten_cast_iron_bucket": {
+  "create": "item/chocolate_bucket",
+  "sha1": "0e56a2e47d4e9f29bf20163d300c692474d28458"
+ },
+ "cannon_loader_nook": {
+  "create": "block/gearbox_top",
+  "sha1": "fe2875e12222dde588893480f1fd48cb09bd0f41"
+ },
+ "rotating_mount_plate": {
+  "create": "block/industrial_iron_block",
+  "sha1": "f599ba81d2eef069c578b09563870cb7661b8f6a"
+ },
+ "pole_contraption_bottom": {
+  "create": "block/industrial_iron_block",
+  "sha1": "f599ba81d2eef069c578b09563870cb7661b8f6a"
+ },
+ "pole_contraption_nook": {
+  "create": "block/gearbox_top",
+  "sha1": "fe2875e12222dde588893480f1fd48cb09bd0f41"
+ }
+}

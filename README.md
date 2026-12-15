@@ -9,8 +9,8 @@
 > - **Started from:** [Cannoneers-of-Create/CreateBigCannons](https://github.com/Cannoneers-of-Create/CreateBigCannons), branch `create-v6-1.21.1`
 > - **Status: unfinished but playable.** Ported: big cannons (all materials, sliding and screw breeches, drop mortar), autocannons, the cannon, fixed, extension and yaw mounts, the cannon carriage and seated autocannon, hand loading and the Cannon Loader, shot, shells and fuzes, and cannon crafting (molten metals, casting, the cannon drill, built-up layers), with block armour data, the original's particle textures, animated Ponder scenes and JEI information pages. Not yet: loading with pistons, gantries or pulleys, the cannon builder, quick-firing breeches and tracers on big shells. Several machines are simpler than the original.
 > - **Layout:** `src/` is the ported code; `reference/` holds the original code and data still to be ported
-> - **Art:** the original mod's. Some textures are copied or recoloured from Create's art, all from files older than Create's
->   21 September 2025 license change. Create now reserves all rights to its assets.
+> - **Art:** the original mod's. The four molten metal buckets and four mount and pole blocks are built when the game starts from
+> Create Fly's textures plus small overlays, so those files from Create are not in the jar. No other texture is a copy of Create's.
 > - **License:** MIT for code, CC BY-NC-SA 4.0 for art, as before (see `LICENSE.md`)
 > - **Modified:** December 2026
 

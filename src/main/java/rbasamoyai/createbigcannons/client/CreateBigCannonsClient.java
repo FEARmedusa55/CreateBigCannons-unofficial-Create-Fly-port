@@ -81,6 +81,7 @@ public class CreateBigCannonsClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+		rbasamoyai.createbigcannons.client.OverlaySpriteSource.register(net.minecraft.resources.Identifier.fromNamespaceAndPath("createbigcannons", "overlay"));
         BreechRenderers.load();
         CannonMountRenderers.load();
         PitchContraptionRendering.register();
