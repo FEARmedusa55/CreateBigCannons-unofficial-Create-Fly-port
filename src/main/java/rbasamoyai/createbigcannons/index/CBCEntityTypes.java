@@ -1,6 +1,7 @@
 package rbasamoyai.createbigcannons.index;
 
 import rbasamoyai.createbigcannons.cannon_control.carriage.CannonCarriageEntity;
+import rbasamoyai.createbigcannons.munitions.big_cannon.propellant.PrimedPropellant;
 import rbasamoyai.createbigcannons.munitions.big_cannon.traffic_cone.TrafficConeProjectile;
 import rbasamoyai.createbigcannons.munitions.big_cannon.fluid_shell.FluidShellProjectile;
 import rbasamoyai.createbigcannons.munitions.autocannon.FlakBurst;
@@ -133,6 +134,14 @@ public class CBCEntityTypes {
         ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, CreateBigCannons.resource(name));
         return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.build(key));
     }
+
+    public static final EntityType<PrimedPropellant> PRIMED_PROPELLANT = register("primed_propellant",
+            EntityType.Builder.<PrimedPropellant>of(PrimedPropellant::new, MobCategory.MISC)
+                    .clientTrackingRange(10)
+                    .updateInterval(10)
+                    .fireImmune()
+                    .sized(0.98f, 0.98f)
+                    .eyeHeight(0.15f));
 
     public static void load() {
     }

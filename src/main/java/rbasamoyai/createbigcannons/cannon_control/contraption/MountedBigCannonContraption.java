@@ -204,6 +204,7 @@ public class MountedBigCannonContraption extends AbstractMountedCannonContraptio
         float spreadReduction = this.cannonMaterial.properties().spreadReductionPerBarrel();
         float minimumSpread = this.cannonMaterial.properties().minimumSpread();
         boolean airGap = false;
+        int propellants = 0;
 
         float charges = 0;
         float recoil = 0;
@@ -238,6 +239,7 @@ public class MountedBigCannonContraption extends AbstractMountedCannonContraptio
                 }
             } else if (block instanceof PowderChargeBlock charge) {
                 if (count == 0 && !charge.canBeIgnited(contained.state())) return;
+                ++propellants;
                 float multiplier = charge.powerMultiplier(contained.state());
                 charges += multiplier * CBCDefaults.CHARGE_STRENGTH;
                 recoil = Math.max(0, multiplier * CBCDefaults.CHARGE_RECOIL);
@@ -258,6 +260,12 @@ public class MountedBigCannonContraption extends AbstractMountedCannonContraptio
                 airGap = false;
             } else if (block instanceof BigCartridgeBlock cartridge) {
                 if (count == 0 && !cartridge.canBeIgnited(contained, this.initialOrientation)) return;
+                // the original's propellant compatibility limits: no big cartridge may sit ahead of other propellant,
+                // and one that cannot catch (empty, damp or crosswise) bursts the cannon too
+                if (propellants++ > 0 || !cartridge.canBeIgnited(contained, this.initialOrientation)) {
+                    this.fail(currentPos, level, entity, (int) charges);
+                    return;
+                }
                 int power = BigCartridgeBlock.powerOf(contained);
                 float multiplier = cartridge.powerMultiplier(contained.state()) * power;
                 charges += multiplier * CBCDefaults.BIG_CARTRIDGE_STRENGTH;
@@ -267,19 +275,17 @@ public class MountedBigCannonContraption extends AbstractMountedCannonContraptio
                 // the bag stays in the cannon, empty
                 behavior.loadBlock(BigCartridgeBlock.spent(contained));
                 this.saveCannonAt(level, entity, currentPos);
-                if (power > 0) {
-                    boolean thin = !section.state().is(CBCBlocks.THICK_TUBING);
-                    if (thin && random.nextFloat() <= CBCDefaults.BARREL_CHARGE_BURST_CHANCE
-                            || stress > maxSafeCharges && random.nextFloat() <= CBCDefaults.OVERLOAD_BURST_CHANCE) {
-                        this.fail(currentPos, level, entity, (int) charges);
-                        return;
-                    }
-                    if (airGap && random.nextFloat() <= CBCDefaults.INTERRUPTED_IGNITION_CHANCE) {
-                        this.playMisfire(level, entity, currentPos, section, 5);
-                        return;
-                    }
-                    airGap = false;
+                boolean thin = !section.state().is(CBCBlocks.THICK_TUBING);
+                if (thin && random.nextFloat() <= CBCDefaults.BARREL_CHARGE_BURST_CHANCE
+                        || stress > maxSafeCharges && random.nextFloat() <= CBCDefaults.OVERLOAD_BURST_CHANCE) {
+                    this.fail(currentPos, level, entity, (int) charges);
+                    return;
                 }
+                if (airGap && random.nextFloat() <= CBCDefaults.INTERRUPTED_IGNITION_CHANCE) {
+                    this.playMisfire(level, entity, currentPos, section, 5);
+                    return;
+                }
+                airGap = false;
             } else if (block instanceof ProjectileBlock shell && projectile == null) {
                 if (airGap && random.nextFloat() <= CBCDefaults.INTERRUPTED_IGNITION_CHANCE) {
                     this.playMisfire(level, entity, currentPos, section, 5);

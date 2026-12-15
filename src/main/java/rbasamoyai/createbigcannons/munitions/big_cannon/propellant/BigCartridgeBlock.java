@@ -1,5 +1,7 @@
 package rbasamoyai.createbigcannons.munitions.big_cannon.propellant;
 
+import java.util.function.BiConsumer;
+
 import com.zurrtum.create.AllShapes;
 import com.zurrtum.create.catnip.math.VoxelShaper;
 
@@ -9,6 +11,11 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.level.Explosion;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -36,10 +43,10 @@ import rbasamoyai.createbigcannons.munitions.big_cannon.ProjectileBlock;
 
 /**
  * A big cannon propellant bag that holds up to four levels of nitropowder. One bag counts for as many powder charges as it
- * holds levels, takes up one section, and stays in the cannon, empty, when it is fired. Setting it off outside a
- * cannon is not ported yet.
+ * holds levels, takes up one section, and stays in the cannon, empty, when it is fired. Outside a cannon it can be
+ * set off like TNT, with a bigger blast the fuller it is.
  */
-public class BigCartridgeBlock extends DirectionalBlock implements BigCannonMunitionBlock, EntityBlock {
+public class BigCartridgeBlock extends DirectionalBlock implements BigCannonMunitionBlock, EntityBlock, IgnitablePropellant {
     public static final BooleanProperty FILLED = BooleanProperty.create("filled");
     public static final BooleanProperty DAMP = PowderChargeBlock.DAMP;
 
@@ -106,6 +113,35 @@ public class BigCartridgeBlock extends DirectionalBlock implements BigCannonMuni
     @Override
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (state.getValue(DAMP)) level.setBlock(pos, state.setValue(DAMP, false), 3);
+    }
+
+    @Override
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+                                          InteractionHand hand, BlockHitResult hit) {
+        if (!IgnitablePropellant.isIgniter(stack) || this.doesntIgnite(state)
+                || !state.getValue(FILLED)) {
+            return super.useItemOn(stack, state, level, pos, player, hand, hit);
+        }
+        this.light(stack, state, level, pos, player, hand);
+        return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    protected void onProjectileHit(Level level, BlockState state, BlockHitResult hit, Projectile projectile) {
+        this.hitByProjectile(level, state, hit.getBlockPos(), projectile);
+    }
+
+    @Override
+    protected void onExplosionHit(BlockState state, ServerLevel level, BlockPos pos, Explosion explosion,
+                                  BiConsumer<ItemStack, BlockPos> drops) {
+        this.caughtInExplosion(state, level, pos, explosion);
+        super.onExplosionHit(state, level, pos, explosion, drops);
+    }
+
+    @Override
+    public float explosionPower(Level level, BlockPos pos, BlockState state) {
+        BigCartridgeBlockEntity cartridge = at(level, pos);
+        return cartridge == null ? 0 : CBCDefaults.BIG_CARTRIDGE_EXPLOSION_POWER * cartridge.getPower();
     }
 
     /** How full the bag is, as data from a block in a cannon. */
