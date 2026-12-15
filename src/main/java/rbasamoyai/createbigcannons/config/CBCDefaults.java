@@ -39,6 +39,11 @@ public final class CBCDefaults {
     public static final float BIG_CARTRIDGE_RECOIL = 2;
     public static final float BIG_CARTRIDGE_SPREAD = 2;
 
+    // quick-firing breech
+    public static final int QUICKFIRING_BREECH_OPENING_TIME = 5;
+    public static final int QUICKFIRING_BREECH_ITEM_PICKUP_DELAY = 20;
+    public static final boolean QUICKFIRING_BREECH_ITEM_TO_INVENTORY = false;
+
     // fuzes
     public static final float IMPACT_FUZE_DETONATION_CHANCE = 0.67f;
     public static final int IMPACT_FUZE_DURABILITY = 3;

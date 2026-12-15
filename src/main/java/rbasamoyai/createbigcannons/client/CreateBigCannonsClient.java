@@ -83,6 +83,7 @@ public class CreateBigCannonsClient implements ClientModInitializer {
     public void onInitializeClient() {
 		rbasamoyai.createbigcannons.client.OverlaySpriteSource.register(net.minecraft.resources.Identifier.fromNamespaceAndPath("createbigcannons", "overlay"));
         BreechRenderers.load();
+        QuickfiringBreechRenderer.load();
         CannonMountRenderers.load();
         PitchContraptionRendering.register();
         EntityRendererRegistry.register(CBCEntityTypes.SHOT, BigCannonProjectileRenderer::new);
@@ -117,6 +118,7 @@ public class CreateBigCannonsClient implements ClientModInitializer {
         ObjModel.register();
         CarriageRenderer.load();
         CannonControls.register();
+        CannonSectionClient.register();
         EntityRendererRegistry.register(CBCEntityTypes.CANNON_CARRIAGE, CarriageRenderer::new);
         CBCParticleClient.register();
         PonderIndex.addPlugin(new CBCPonder());
@@ -137,6 +139,7 @@ public class CreateBigCannonsClient implements ClientModInitializer {
                 breechShift("steel_sliding_breech_side"), breechShift("steel_sliding_breech_side_hole"))));
         BlockEntityRendererRegistry.register(CBCBlockEntities.SLIDING_BREECH,
                 context -> new PartsRenderer<>(BreechRenderers::sliding));
+        BlockEntityRendererRegistry.register(CBCBlockEntities.QUICKFIRING_BREECH, context -> new QuickfiringBreechRenderer());
         BlockEntityRendererRegistry.register(CBCBlockEntities.SCREW_BREECH,
                 context -> new PartsRenderer<>(BreechRenderers::screw));
         connected(CBCBlocks.STEEL_CANNON_BARREL, "cannon_barrel/steel_cannon_barrel");

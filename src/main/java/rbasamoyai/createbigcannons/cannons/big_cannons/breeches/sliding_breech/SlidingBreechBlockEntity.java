@@ -106,4 +106,12 @@ public class SlidingBreechBlockEntity extends KineticBlockEntity implements IBig
         }
         super.preRemoveSideEffects(pos, state);
     }
+
+    /** A cannon's section in an assembled cannon reaches clients as this tag, which has to name its type to be rebuilt there. */
+    @Override
+    public net.minecraft.nbt.CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        net.minecraft.nbt.CompoundTag tag = super.getUpdateTag(registries);
+        tag.putString("id", net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(this.getType()).toString());
+        return tag;
+    }
 }

@@ -55,6 +55,9 @@ import rbasamoyai.createbigcannons.index.CBCContraptionTypes;
 
 /** A big cannon: the joined sections of one material, closed at one end and open at the other. */
 public class MountedBigCannonContraption extends AbstractMountedCannonContraption {
+    /** Set on the client: the copy of a section that Create draws. */
+    public static java.util.function.BiFunction<MountedBigCannonContraption, BlockPos, BlockEntity> clientBlockEntity = (cannon, pos) -> null;
+
     private BigCannonMaterial cannonMaterial;
     /** Block entities for the cannon's sections, built from the stored data when first needed. */
     private final Map<BlockPos, BlockEntity> cannonBlockEntities = new HashMap<>();
@@ -152,6 +155,22 @@ public class MountedBigCannonContraption extends AbstractMountedCannonContraptio
         tag.remove("y");
         tag.remove("z");
         this.getBlocks().put(info.pos(), new StructureBlockInfo(info.pos(), info.state(), tag));
+        if (level instanceof ServerLevel) {
+            rbasamoyai.createbigcannons.network.CannonSectionPayload payload =
+                    new rbasamoyai.createbigcannons.network.CannonSectionPayload(entity.getId(), localPos.immutable(), tag.copy());
+            for (net.minecraft.server.level.ServerPlayer player
+                    : net.fabricmc.fabric.api.networking.v1.PlayerLookup.tracking(entity)) {
+                net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player, payload);
+            }
+        }
+    }
+
+    /** A section's new data from the server: the next look at it rebuilds it. */
+    public void applySectionData(BlockPos localPos, CompoundTag data) {
+        StructureBlockInfo info = this.getBlocks().get(localPos);
+        if (info == null) return;
+        this.getBlocks().put(info.pos(), new StructureBlockInfo(info.pos(), info.state(), data));
+        this.cannonBlockEntities.remove(localPos);
     }
 
     /** Whether munitions can pass this block in the given direction. */
@@ -403,6 +422,17 @@ public class MountedBigCannonContraption extends AbstractMountedCannonContraptio
     @Override
     public void tick(Level level, PitchOrientedContraptionEntity entity) {
         super.tick(level, entity);
+        BlockPos breechPos = this.startPos.relative(this.initialOrientation.getOpposite());
+        if (this.cannonAt(level, breechPos) instanceof rbasamoyai.createbigcannons.cannons.big_cannons.breeches.quickfiring_breech.QuickfiringBreechBlockEntity breech
+                && breech.isMoving()) {
+            breech.tickAnimation();
+            if (!breech.isMoving() && !level.isClientSide()) this.saveCannonAt(level, entity, breechPos);
+        }
+        if (level.isClientSide() && clientBlockEntity.apply(this, breechPos)
+                instanceof rbasamoyai.createbigcannons.cannons.big_cannons.breeches.quickfiring_breech.QuickfiringBreechBlockEntity shown
+                && shown.isMoving()) {
+            shown.tickAnimation();
+        }
         if (level instanceof ServerLevel server && this.mortarDelay > 0 && --this.mortarDelay == 0) {
             this.fireMortarRound(server, entity);
         }

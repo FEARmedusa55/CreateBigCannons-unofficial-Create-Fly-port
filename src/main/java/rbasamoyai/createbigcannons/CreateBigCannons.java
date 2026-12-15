@@ -42,6 +42,7 @@ public class CreateBigCannons implements ModInitializer {
         CBCSounds.load();
         BlockArmor.register();
         CannonControlPayload.register();
+        rbasamoyai.createbigcannons.network.CannonSectionPayload.register();
         CBCParticles.load();
         CBCBlocks.load();
         CBCItems.all();

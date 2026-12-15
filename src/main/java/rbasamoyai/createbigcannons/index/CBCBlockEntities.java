@@ -93,6 +93,13 @@ public class CBCBlockEntities {
                             rbasamoyai.createbigcannons.munitions.big_cannon.propellant.BigCartridgeBlockEntity::new,
                             CBCBlocks.BIG_CARTRIDGE).build());
 
+    public static final BlockEntityType<rbasamoyai.createbigcannons.cannons.big_cannons.breeches.quickfiring_breech.QuickfiringBreechBlockEntity> QUICKFIRING_BREECH =
+            Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, CreateBigCannons.resource("quickfiring_breech"),
+                    FabricBlockEntityTypeBuilder.create(
+                            rbasamoyai.createbigcannons.cannons.big_cannons.breeches.quickfiring_breech.QuickfiringBreechBlockEntity::new,
+                            CBCBlocks.CAST_IRON_QUICKFIRING_BREECH, CBCBlocks.BRONZE_QUICKFIRING_BREECH,
+                            CBCBlocks.STEEL_QUICKFIRING_BREECH).build());
+
     public static void load() {
     }
 }

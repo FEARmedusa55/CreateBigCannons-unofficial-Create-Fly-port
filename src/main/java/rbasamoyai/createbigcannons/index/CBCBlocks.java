@@ -53,6 +53,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.item.Item;
 import rbasamoyai.createbigcannons.cannon_control.cannon_mount.CannonMountBlock;
 import net.minecraft.world.level.block.Block;
@@ -144,6 +145,16 @@ public class CBCBlocks {
             p -> new ScrewBreechBlock(p, CBCBigCannonMaterials.STEEL), STRONG().noOcclusion());
     public static final Block NETHERSTEEL_SCREW_BREECH = cannon("nethersteel_screw_breech",
             p -> new ScrewBreechBlock(p, CBCBigCannonMaterials.NETHERSTEEL), STRONG().noOcclusion());
+
+    public static final Block CAST_IRON_QUICKFIRING_BREECH = cannon("cast_iron_quickfiring_breech",
+            p -> new rbasamoyai.createbigcannons.cannons.big_cannons.breeches.quickfiring_breech.QuickfiringBreechBlock(
+                    p, CBCBigCannonMaterials.CAST_IRON), METAL().noOcclusion());
+    public static final Block BRONZE_QUICKFIRING_BREECH = cannon("bronze_quickfiring_breech",
+            p -> new rbasamoyai.createbigcannons.cannons.big_cannons.breeches.quickfiring_breech.QuickfiringBreechBlock(
+                    p, CBCBigCannonMaterials.BRONZE), METAL().noOcclusion());
+    public static final Block STEEL_QUICKFIRING_BREECH = cannon("steel_quickfiring_breech",
+            p -> new rbasamoyai.createbigcannons.cannons.big_cannons.breeches.quickfiring_breech.QuickfiringBreechBlock(
+                    p, CBCBigCannonMaterials.STEEL), STRONG().noOcclusion());
 
     public static final Block CAST_IRON_AUTOCANNON_BARREL = autocannon("cast_iron_autocannon_barrel",
             p -> new AutocannonBarrelBlock(p, AutocannonMaterial.CAST_IRON), METAL().noOcclusion());
@@ -324,11 +335,42 @@ public class CBCBlocks {
 
     /** The original's big_cannon_breech_strength data; other ends are as strong as their material. */
     public static int breechStrength(Block block, int materialStrength) {
+        if (block == CAST_IRON_QUICKFIRING_BREECH || block == BRONZE_QUICKFIRING_BREECH || block == STEEL_QUICKFIRING_BREECH) return 2;
         if (block == CAST_IRON_SLIDING_BREECH) return 2;
         if (block == BRONZE_SLIDING_BREECH || block == STEEL_SLIDING_BREECH) return 4;
         if (block == STEEL_SCREW_BREECH) return 8;
         if (block == NETHERSTEEL_SCREW_BREECH) return 10;
         return materialStrength;
+    }
+
+    /** The quick-firing breech a sliding breech becomes, with its facing kept, or null. */
+    public static BlockState quickfiringFor(Block sliding, BlockState state) {
+        Block target = sliding == CAST_IRON_SLIDING_BREECH ? CAST_IRON_QUICKFIRING_BREECH
+                : sliding == BRONZE_SLIDING_BREECH ? BRONZE_QUICKFIRING_BREECH
+                : sliding == STEEL_SLIDING_BREECH ? STEEL_QUICKFIRING_BREECH : null;
+        if (target == null) return null;
+        return target.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.DirectionalBlock.FACING,
+                        state.getValue(net.minecraft.world.level.block.DirectionalBlock.FACING))
+                .setValue(com.zurrtum.create.content.kinetics.base.DirectionalAxisKineticBlock.AXIS_ALONG_FIRST_COORDINATE,
+                        state.getValue(com.zurrtum.create.content.kinetics.base.DirectionalAxisKineticBlock.AXIS_ALONG_FIRST_COORDINATE));
+    }
+
+    /** The sliding breech a quick-firing one turns back into, or null. */
+    public static BlockState slidingFor(Block quickfiring, BlockState state) {
+        Block target = quickfiring == CAST_IRON_QUICKFIRING_BREECH ? CAST_IRON_SLIDING_BREECH
+                : quickfiring == BRONZE_QUICKFIRING_BREECH ? BRONZE_SLIDING_BREECH
+                : quickfiring == STEEL_QUICKFIRING_BREECH ? STEEL_SLIDING_BREECH : null;
+        if (target == null) return null;
+        return target.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.DirectionalBlock.FACING,
+                        state.getValue(net.minecraft.world.level.block.DirectionalBlock.FACING))
+                .setValue(com.zurrtum.create.content.kinetics.base.DirectionalAxisKineticBlock.AXIS_ALONG_FIRST_COORDINATE,
+                        state.getValue(com.zurrtum.create.content.kinetics.base.DirectionalAxisKineticBlock.AXIS_ALONG_FIRST_COORDINATE));
+    }
+
+    public static net.minecraft.world.item.Item quickfiringMechanism() {
+        return BuiltInRegistries.ITEM.getValue(CreateBigCannons.resource("quickfiring_mechanism"));
     }
 
     private static void item(String name, Function<Item.Properties, Item> factory, Item.Properties properties) {
@@ -424,6 +466,9 @@ public class CBCBlocks {
         item("cast_iron_ingot", Item::new, new Item.Properties());
         item("shot_balls", Item::new, new Item.Properties());
         item("guncotton", Item::new, new Item.Properties());
+        item("quickfiring_mechanism",
+                rbasamoyai.createbigcannons.cannons.big_cannons.breeches.quickfiring_breech.QuickfiringMechanismItem::new,
+                new Item.Properties());
         for (String name : new String[]{"congealed_nitro", "hardened_nitro", "nitropowder", "big_cartridge_sheet"}) {
             item(name, Item::new, new Item.Properties());
         }

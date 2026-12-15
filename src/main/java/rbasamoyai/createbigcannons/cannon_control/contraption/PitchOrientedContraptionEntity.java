@@ -203,6 +203,11 @@ public class PitchOrientedContraptionEntity extends OrientedContraptionEntity {
             if (!this.level().isClientSide()) this.addSittingPassenger(player, 0);
             return true;
         }
+        if (hand == InteractionHand.MAIN_HAND && info != null && this.contraption instanceof MountedBigCannonContraption bigCannon
+                && info.state().getBlock() instanceof rbasamoyai.createbigcannons.cannons.big_cannons.breeches.quickfiring_breech.QuickfiringBreechBlock quickfiring
+                && quickfiring.interactWhileAssembled(player, localPos, side, hand, this.level(), bigCannon, this)) {
+            return true;
+        }
         if (hand == InteractionHand.MAIN_HAND && info != null
                 && this.contraption instanceof MountedAutocannonContraption autocannon
                 && info.state().getBlock() instanceof AutocannonBaseBlock) {
