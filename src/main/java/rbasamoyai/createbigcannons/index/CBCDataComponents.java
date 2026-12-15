@@ -28,6 +28,8 @@ public class CBCDataComponents {
             DataComponentType.<FluidFill>builder().persistent(FluidFill.CODEC).networkSynchronized(FluidFill.STREAM_CODEC));
     public static final DataComponentType<Boolean> TRACER = register("tracer",
             DataComponentType.<Boolean>builder().persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
+    /** How many levels of nitropowder a big cartridge holds. */
+    public static final DataComponentType<Integer> POWER = integer("power");
     public static final DataComponentType<Integer> FUZE_TIMER = integer("fuze_timer");
     public static final DataComponentType<Integer> DETONATION_DISTANCE = integer("detonation_distance");
     public static final DataComponentType<Integer> FUZE_DAMAGE = integer("fuze_damage");

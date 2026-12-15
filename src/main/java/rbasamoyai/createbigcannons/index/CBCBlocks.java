@@ -191,6 +191,11 @@ public class CBCBlocks {
 
     public static final Block POWDER_CHARGE = machine("powder_charge", PowderChargeBlock::new,
             BlockBehaviour.Properties.of().instabreak().sound(SoundType.WOOL));
+    public static final Block BIG_CARTRIDGE = register("big_cartridge",
+            rbasamoyai.createbigcannons.munitions.big_cannon.propellant.BigCartridgeBlock::new,
+            BlockBehaviour.Properties.of().instabreak().sound(SoundType.WOOL).noOcclusion(),
+            (block, properties) -> new rbasamoyai.createbigcannons.munitions.big_cannon.propellant.BigCartridgeBlockItem(
+                    (rbasamoyai.createbigcannons.munitions.big_cannon.propellant.BigCartridgeBlock) block, properties));
     public static final Block SOLID_SHOT = machine("solid_shot",
             p -> new ProjectileBlock(p, () -> CBCEntityTypes.SHOT),
             SHELL());
@@ -331,6 +336,19 @@ public class CBCBlocks {
         ITEMS.add(Registry.register(BuiltInRegistries.ITEM, key, factory.apply(properties.setId(key))));
     }
 
+    /** Like {@link #machine}, with an item of its own kind. */
+    private static Block register(String name, Function<BlockBehaviour.Properties, Block> factory,
+                                  BlockBehaviour.Properties properties,
+                                  java.util.function.BiFunction<Block, Item.Properties, BlockItem> itemFactory) {
+        ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, CreateBigCannons.resource(name));
+        Block block = Registry.register(BuiltInRegistries.BLOCK, key, factory.apply(properties.setId(key)));
+        ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, CreateBigCannons.resource(name));
+        BlockItem item = itemFactory.apply(block, new Item.Properties().setId(itemKey).useBlockDescriptionPrefix());
+        item.registerBlocks(Item.BY_BLOCK, item);
+        ITEMS.add(Registry.register(BuiltInRegistries.ITEM, itemKey, item));
+        return block;
+    }
+
     private static Block machine(String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties) {
         ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, CreateBigCannons.resource(name));
         Block block = Registry.register(BuiltInRegistries.BLOCK, key, factory.apply(properties.setId(key)));
@@ -406,6 +424,11 @@ public class CBCBlocks {
         item("cast_iron_ingot", Item::new, new Item.Properties());
         item("shot_balls", Item::new, new Item.Properties());
         item("guncotton", Item::new, new Item.Properties());
+        for (String name : new String[]{"congealed_nitro", "hardened_nitro", "nitropowder", "big_cartridge_sheet"}) {
+            item(name, Item::new, new Item.Properties());
+        }
+        item("partially_formed_big_cartridge", com.zurrtum.create.content.processing.sequenced.SequencedAssemblyItem::new,
+                new Item.Properties());
         item("packed_guncotton", Item::new, new Item.Properties());
         item("recoil_spring", Item::new, new Item.Properties());
         for (String name : new String[]{"bronze_ingot", "steel_ingot", "nethersteel_ingot", "cast_iron_sliding_breechblock",
@@ -436,6 +459,9 @@ public class CBCBlocks {
                 .icon(() -> CAST_IRON_CANNON_BARREL.asItem().getDefaultInstance())
                 .displayItems((parameters, output) -> {
                     ITEMS.forEach(output::accept);
+                    output.accept(rbasamoyai.createbigcannons.munitions.big_cannon.propellant.BigCartridgeBlockItem.withPower(
+                            BIG_CARTRIDGE.asItem(),
+                            rbasamoyai.createbigcannons.munitions.big_cannon.propellant.BigCartridgeBlockItem.MAX_POWER));
                     for (Item item : CBCItems.all()) {
                         // cartridges come ready to fire, one for each round
                         if (item == CBCItems.AUTOCANNON_CARTRIDGE) {

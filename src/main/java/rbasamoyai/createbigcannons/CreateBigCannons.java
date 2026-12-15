@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
 import rbasamoyai.createbigcannons.index.CBCFluids;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.Registry;
+import rbasamoyai.createbigcannons.crafting.BigCartridgeFillingRecipe;
 import rbasamoyai.createbigcannons.crafting.CombineMunitionRecipe;
 import rbasamoyai.createbigcannons.index.CBCItems;
 import rbasamoyai.createbigcannons.cannons.autocannon.AutocannonBlockEntity;
@@ -45,6 +46,7 @@ public class CreateBigCannons implements ModInitializer {
         CBCBlocks.load();
         CBCItems.all();
         Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, resource("combine_munition"), CombineMunitionRecipe.SERIALIZER);
+        Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, resource("big_cartridge_filling"), BigCartridgeFillingRecipe.SERIALIZER);
         CBCFluids.load();
         CBCBlockEntities.load();
         FluidStorage.SIDED.registerForBlockEntity((cast, side) -> cast.storage(), CBCBlockEntities.CANNON_CAST);

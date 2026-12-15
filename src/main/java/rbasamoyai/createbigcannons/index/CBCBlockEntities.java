@@ -87,6 +87,12 @@ public class CBCBlockEntities {
             BuiltInRegistries.BLOCK_ENTITY_TYPE, CreateBigCannons.resource("fluid_shell"),
             FabricBlockEntityTypeBuilder.create(FluidShellBlockEntity::new, CBCBlocks.FLUID_SHELL).build());
 
+    public static final BlockEntityType<rbasamoyai.createbigcannons.munitions.big_cannon.propellant.BigCartridgeBlockEntity> BIG_CARTRIDGE =
+            Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, CreateBigCannons.resource("big_cartridge"),
+                    FabricBlockEntityTypeBuilder.create(
+                            rbasamoyai.createbigcannons.munitions.big_cannon.propellant.BigCartridgeBlockEntity::new,
+                            CBCBlocks.BIG_CARTRIDGE).build());
+
     public static void load() {
     }
 }

@@ -30,6 +30,7 @@ import rbasamoyai.createbigcannons.index.CBCBlocks;
 import rbasamoyai.createbigcannons.index.CBCSounds;
 import rbasamoyai.createbigcannons.munitions.big_cannon.AbstractBigCannonProjectile;
 import rbasamoyai.createbigcannons.munitions.big_cannon.ProjectileBlock;
+import rbasamoyai.createbigcannons.munitions.big_cannon.propellant.BigCartridgeBlock;
 import rbasamoyai.createbigcannons.munitions.big_cannon.propellant.PowderChargeBlock;
 import rbasamoyai.ritchiesprojectilelib.RitchiesProjectileLib;
 import rbasamoyai.ritchiesprojectilelib.effects.screen_shake.ScreenShakeEffect;
@@ -236,6 +237,30 @@ public class MountedBigCannonContraption extends AbstractMountedCannonContraptio
                     return;
                 }
                 airGap = false;
+            } else if (block instanceof BigCartridgeBlock cartridge) {
+                if (count == 0 && !cartridge.canBeIgnited(contained, this.initialOrientation)) return;
+                int power = BigCartridgeBlock.powerOf(contained);
+                float multiplier = cartridge.powerMultiplier(contained.state()) * power;
+                charges += multiplier * CBCDefaults.BIG_CARTRIDGE_STRENGTH;
+                recoil += multiplier * CBCDefaults.BIG_CARTRIDGE_RECOIL;
+                stress += multiplier * CBCDefaults.BIG_CARTRIDGE_STRESS;
+                spread += multiplier * CBCDefaults.BIG_CARTRIDGE_SPREAD;
+                // the bag stays in the cannon, empty
+                behavior.loadBlock(BigCartridgeBlock.spent(contained));
+                this.saveCannonAt(level, entity, currentPos);
+                if (power > 0) {
+                    boolean thin = !section.state().is(CBCBlocks.THICK_TUBING);
+                    if (thin && random.nextFloat() <= CBCDefaults.BARREL_CHARGE_BURST_CHANCE
+                            || stress > maxSafeCharges && random.nextFloat() <= CBCDefaults.OVERLOAD_BURST_CHANCE) {
+                        this.fail(currentPos, level, entity, (int) charges);
+                        return;
+                    }
+                    if (airGap && random.nextFloat() <= CBCDefaults.INTERRUPTED_IGNITION_CHANCE) {
+                        this.playMisfire(level, entity, currentPos, section, 5);
+                        return;
+                    }
+                    airGap = false;
+                }
             } else if (block instanceof ProjectileBlock shell && projectile == null) {
                 if (airGap && random.nextFloat() <= CBCDefaults.INTERRUPTED_IGNITION_CHANCE) {
                     this.playMisfire(level, entity, currentPos, section, 5);
