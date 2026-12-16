@@ -136,12 +136,13 @@ public class QuickfiringBreechBlock extends BigCannonBaseBlock implements IBE<Qu
                         if (!extract.isEmpty()) this.eject(player, entity, localPos, pushDirection, extract, server);
                         next.cannonBehavior().removeBlock();
                         cannon.saveCannonAt(level, entity, nextPos);
-                        if (cannon.takeSmoke()) {
-                            Vec3 back = Vec3.atLowerCornerOf(pushDirection.getOpposite().getUnitVec3i());
-                            Vec3 at = entity.toGlobalVector(Vec3.atCenterOf(localPos).add(back.scale(0.6)), 0);
-                            server.sendParticles(ParticleTypes.LARGE_SMOKE, at.x, at.y, at.z, 12, 0.15, 0.15, 0.15, 0.02);
-                        }
                     }
+                }
+                // smoke after a shot, whether or not there was anything left to push out
+                if (breech.getOpenDirection() > 0 && cannon.takeSmoke()) {
+                    Vec3 back = Vec3.atLowerCornerOf(pushDirection.getOpposite().getUnitVec3i());
+                    Vec3 at = entity.toGlobalVector(Vec3.atCenterOf(localPos).add(back.scale(0.6)), 0);
+                    server.sendParticles(ParticleTypes.LARGE_SMOKE, at.x, at.y, at.z, 12, 0.15, 0.15, 0.15, 0.02);
                 }
                 cannon.saveCannonAt(level, entity, localPos);
             }
