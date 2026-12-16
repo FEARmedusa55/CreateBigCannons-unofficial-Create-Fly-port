@@ -87,6 +87,7 @@ public class CreateBigCannonsClient implements ClientModInitializer {
         CannonMountRenderers.load();
         PitchContraptionRendering.register();
         EntityRendererRegistry.register(CBCEntityTypes.SHOT, BigCannonProjectileRenderer::new);
+        EntityRendererRegistry.register(CBCEntityTypes.PRIMED_PROPELLANT, PrimedPropellantRenderer::new);
         EntityRendererRegistry.register(CBCEntityTypes.AP_SHOT, BigCannonProjectileRenderer::new);
         EntityRendererRegistry.register(CBCEntityTypes.HE_SHELL, BigCannonProjectileRenderer::new);
         EntityRendererRegistry.register(CBCEntityTypes.SHRAPNEL_SHELL, BigCannonProjectileRenderer::new);

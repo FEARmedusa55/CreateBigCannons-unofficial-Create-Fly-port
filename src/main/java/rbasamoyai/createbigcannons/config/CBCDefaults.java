@@ -32,12 +32,14 @@ public final class CBCDefaults {
     public static final float CHARGE_RECOIL = 2;
     public static final float CHARGE_SPREAD = 2;
     public static final float DAMP_STRENGTH_DEBUFF = 0.5f;
+    public static final float CHARGE_EXPLOSION_POWER = 6;
 
     // big cartridge, per level of power (munition_properties/block_propellant/big_cartridge.json)
     public static final float BIG_CARTRIDGE_STRENGTH = 2;
     public static final float BIG_CARTRIDGE_STRESS = 0.5f;
     public static final float BIG_CARTRIDGE_RECOIL = 2;
     public static final float BIG_CARTRIDGE_SPREAD = 2;
+    public static final float BIG_CARTRIDGE_EXPLOSION_POWER = 1.5f;
 
     // quick-firing breech
     public static final int QUICKFIRING_BREECH_OPENING_TIME = 5;
