@@ -8,6 +8,7 @@ import com.zurrtum.create.content.contraptions.AssemblyException;
 import com.zurrtum.create.infrastructure.config.AllConfigs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.DirectionalBlock;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
@@ -31,6 +32,10 @@ import rbasamoyai.createbigcannons.index.CBCContraptionTypes;
 public class CannonBuildingContraption extends PoleContraption {
 
     private boolean activated;
+    /** What is left where the outermost layer of a stack was taken off, to be put back once the rest is lifted out. */
+    private @Nullable BlockPos remainderPos;
+    private @Nullable BlockState remainder;
+    private @Nullable BlockState taken;
 
     public CannonBuildingContraption() {
     }
@@ -90,6 +95,9 @@ public class CannonBuildingContraption extends PoleContraption {
     protected boolean addToInitialFrontier(Level level, BlockPos pos, @Nullable Direction forcedDirection,
                                            Queue<BlockPos> frontier) throws AssemblyException {
         frontier.clear();
+        this.remainderPos = null;
+        this.remainder = null;
+        this.taken = null;
         if (!this.activated) return true;
         BlockPos first = pos.relative(this.orientation, this.initialExtensionProgress);
         if (!level.isLoaded(first)) throw AssemblyException.unloadedChunk(first);
@@ -108,6 +116,21 @@ public class CannonBuildingContraption extends PoleContraption {
         if (!level.isLoaded(pos)) throw AssemblyException.unloadedChunk(pos);
         if (this.isAnchoringBlockAt(pos)) return true;
 
+        BlockState state = level.getBlockState(pos);
+        int mask = CannonLayers.mask(state);
+        // pulled backwards, the head takes only the outermost layer of the stack it holds
+        if (this.retract && pos.equals(this.anchor.relative(this.orientation, this.initialExtensionProgress))
+                && Integer.bitCount(mask) > 1) {
+            int outer = Integer.highestOneBit(mask);
+            String metal = CannonLayers.metalOf(state);
+            Direction facing = state.getValue(DirectionalBlock.FACING);
+            this.remainderPos = pos.immutable();
+            this.remainder = CannonLayers.stateFor(mask ^ outer, metal, facing);
+            this.taken = CannonLayers.stateFor(outer, metal, facing);
+            this.addBlock(level, pos, Pair.of(new StructureBlockInfo(pos, this.taken, null), null));
+            return true;
+        }
+
         BlockPos ahead = pos.relative(this.orientation);
         // a row moves together only while it is the same part repeated, so a layer never drags off what it should meet
         if (!visited.contains(ahead) && this.takes(level, ahead)
@@ -116,6 +139,19 @@ public class CannonBuildingContraption extends PoleContraption {
         this.addBlock(level, pos, this.capture(level, pos));
         if (this.blocks.size() <= AllConfigs.server().kinetics.maxBlocksMoved.get()) return true;
         throw AssemblyException.structureTooLarge();
+    }
+
+    @Override
+    public void removeBlocksFromWorld(Level level, BlockPos offset) {
+        // only blocks that match the world are lifted out, so the layer being taken stands in for its stack first
+        if (this.remainderPos != null && this.taken != null) {
+            level.setBlock(this.remainderPos, this.taken, Block.UPDATE_KNOWN_SHAPE);
+        }
+        super.removeBlocksFromWorld(level, offset);
+        if (this.remainder != null && this.remainderPos != null) {
+            level.setBlock(this.remainderPos, this.remainder, Block.UPDATE_ALL);
+            this.remainder = null;
+        }
     }
 
     @Override

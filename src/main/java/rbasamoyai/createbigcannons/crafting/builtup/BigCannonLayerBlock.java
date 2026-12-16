@@ -17,7 +17,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
 import rbasamoyai.createbigcannons.crafting.UnboredCannonBlock;
 
-/** One bored layer. The narrowest takes the next layer by using it on the block. */
+/** One bored layer. Using a layer of another size on it makes a stack of the two. */
 public class BigCannonLayerBlock extends UnboredCannonBlock {
     private final String metal;
     private final int size;
@@ -39,14 +39,12 @@ public class BigCannonLayerBlock extends UnboredCannonBlock {
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
-        if (this.size != 0 || !stack.is(CannonLayers.block(CannonLayers.SIZES[1] + "_" + this.metal + "_cannon_layer").asItem())) {
-            return InteractionResult.TRY_WITH_EMPTY_HAND;
-        }
+        if (!(Block.byItem(stack.getItem()) instanceof BigCannonLayerBlock layer)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        BlockState made = CannonLayers.merge(state, layer.defaultBlockState().setValue(FACING, state.getValue(FACING)),
+                state.getValue(FACING).getAxis());
+        if (made == null) return InteractionResult.TRY_WITH_EMPTY_HAND;
         if (!level.isClientSide()) {
-            level.setBlock(pos, CannonLayers.block("built_up_cannon").defaultBlockState()
-                    .setValue(FACING, state.getValue(FACING))
-                    .setValue(BuiltUpCannonBlock.LAYERS, 2)
-                    .setValue(BuiltUpCannonBlock.NETHER, this.metal.equals("nethersteel")), Block.UPDATE_ALL);
+            level.setBlock(pos, made, Block.UPDATE_ALL);
             if (!player.isCreative()) stack.shrink(1);
             level.playSound(null, pos, SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, 0.5f, 1.2f);
         }

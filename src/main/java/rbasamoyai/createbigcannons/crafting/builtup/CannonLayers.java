@@ -59,41 +59,56 @@ public final class CannonLayers {
     }
 
     static boolean sameLayers(BlockState first, BlockState second) {
-        if (first.getBlock() != second.getBlock()) return false;
-        return !(first.getBlock() instanceof BuiltUpCannonBlock)
-                || first.getValue(BuiltUpCannonBlock.LAYERS).equals(second.getValue(BuiltUpCannonBlock.LAYERS))
-                && first.getValue(BuiltUpCannonBlock.NETHER).equals(second.getValue(BuiltUpCannonBlock.NETHER));
+        return first.getBlock() == second.getBlock() && mask(first) == mask(second) && metalOf(first).equals(metalOf(second));
+    }
+
+    /** Which sizes a layer or a stack holds, one bit each from the narrowest; 0 for anything else. */
+    static int mask(BlockState state) {
+        if (state.getBlock() instanceof BigCannonLayerBlock layer) return 1 << layer.size();
+        if (!(state.getBlock() instanceof BuiltUpCannonBlock)) return 0;
+        int mask = 0;
+        for (int size = 0; size < SIZES.length; ++size) {
+            if (state.getValue(BuiltUpCannonBlock.SIZE.get(size))) mask |= 1 << size;
+        }
+        return mask;
+    }
+
+    static String metalOf(BlockState state) {
+        if (state.getBlock() instanceof BigCannonLayerBlock layer) return layer.metal();
+        return state.getBlock() instanceof BuiltUpCannonBlock && state.getValue(BuiltUpCannonBlock.NETHER)
+                ? "nethersteel" : "steel";
+    }
+
+    /** The block that holds exactly these sizes: the layer itself if there is one, a stack if there are more. */
+    static BlockState stateFor(int mask, String metal, Direction facing) {
+        if (Integer.bitCount(mask) == 1) {
+            return block(SIZES[Integer.numberOfTrailingZeros(mask)] + "_" + metal + "_cannon_layer").defaultBlockState()
+                    .setValue(DirectionalBlock.FACING, facing);
+        }
+        BlockState state = block("built_up_cannon").defaultBlockState()
+                .setValue(DirectionalBlock.FACING, facing)
+                .setValue(BuiltUpCannonBlock.NETHER, metal.equals("nethersteel"));
+        for (int size = 0; size < SIZES.length; ++size) {
+            state = state.setValue(BuiltUpCannonBlock.SIZE.get(size), (mask & 1 << size) != 0);
+        }
+        return state;
     }
 
     /**
-     * The stack made by bringing two together, or null if they do not fit. One has to be the inside (the very
-     * small layer, or a stack) and the other the next layer around it, of the same metal.
+     * The stack made by bringing two together, or null if they do not fit: the same metal, lying the same way,
+     * and no size in both.
      */
     public static @Nullable BlockState merge(BlockState there, BlockState moving, Direction.Axis axis) {
-        if (!isLayers(there, axis) || !isLayers(moving, axis)) return null;
-        BlockState made = stack(there, moving);
-        if (made == null) made = stack(moving, there);
-        return made == null ? null
-                : made.setValue(DirectionalBlock.FACING, there.getValue(DirectionalBlock.FACING));
+        if (!isLayers(there, axis) || !isLayers(moving, axis) || !metalOf(there).equals(metalOf(moving))) return null;
+        int here = mask(there);
+        int coming = mask(moving);
+        if ((here & coming) != 0) return null;
+        return stateFor(here | coming, metalOf(there), there.getValue(DirectionalBlock.FACING));
     }
 
-    private static @Nullable BlockState stack(BlockState inside, BlockState around) {
-        if (!(around.getBlock() instanceof BigCannonLayerBlock layer)) return null;
-        String metal;
-        int count;
-        if (inside.getBlock() instanceof BuiltUpCannonBlock) {
-            metal = inside.getValue(BuiltUpCannonBlock.NETHER) ? "nethersteel" : "steel";
-            count = inside.getValue(BuiltUpCannonBlock.LAYERS);
-        } else if (inside.getBlock() instanceof BigCannonLayerBlock core && core.size() == 0) {
-            metal = core.metal();
-            count = 1;
-        } else {
-            return null;
-        }
-        if (count >= SIZES.length || layer.size() != count || !layer.metal().equals(metal)) return null;
-        return block("built_up_cannon").defaultBlockState()
-                .setValue(BuiltUpCannonBlock.LAYERS, count + 1)
-                .setValue(BuiltUpCannonBlock.NETHER, metal.equals("nethersteel"));
+    /** How many layers a stack fuses as: only one with every size from the narrowest up does. Otherwise 0. */
+    static int finished(int mask) {
+        return (mask & mask + 1) == 0 ? Integer.bitCount(mask) : 0;
     }
 
     private CannonLayers() {

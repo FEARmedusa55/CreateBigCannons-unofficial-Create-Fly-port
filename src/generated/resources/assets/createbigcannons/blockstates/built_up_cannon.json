@@ -1,212 +1,684 @@
 {
-  "variants": {
-    "facing=down,layers=2,nether=false": {
-      "model": "createbigcannons:block/small_steel_cannon_layer",
-      "x": 180
+  "multipart": [
+    {
+      "when": {
+        "facing": "down",
+        "nether": "false",
+        "very_small": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/very_small_steel_cannon_layer",
+        "x": 180
+      }
     },
-    "facing=east,layers=2,nether=false": {
-      "model": "createbigcannons:block/small_steel_cannon_layer",
-      "x": 90,
-      "y": 90
+    {
+      "when": {
+        "facing": "down",
+        "nether": "false",
+        "small": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/small_steel_cannon_layer",
+        "x": 180
+      }
     },
-    "facing=north,layers=2,nether=false": {
-      "model": "createbigcannons:block/small_steel_cannon_layer",
-      "x": 90
+    {
+      "when": {
+        "facing": "down",
+        "nether": "false",
+        "medium": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/medium_steel_cannon_layer",
+        "x": 180
+      }
     },
-    "facing=south,layers=2,nether=false": {
-      "model": "createbigcannons:block/small_steel_cannon_layer",
-      "x": 90,
-      "y": 180
+    {
+      "when": {
+        "facing": "down",
+        "nether": "false",
+        "large": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/large_steel_cannon_layer",
+        "x": 180
+      }
     },
-    "facing=up,layers=2,nether=false": {
-      "model": "createbigcannons:block/small_steel_cannon_layer"
+    {
+      "when": {
+        "facing": "down",
+        "nether": "false",
+        "very_large": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/very_large_steel_cannon_layer",
+        "x": 180
+      }
     },
-    "facing=west,layers=2,nether=false": {
-      "model": "createbigcannons:block/small_steel_cannon_layer",
-      "x": 90,
-      "y": 270
+    {
+      "when": {
+        "facing": "down",
+        "nether": "true",
+        "very_small": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/very_small_nethersteel_cannon_layer",
+        "x": 180
+      }
     },
-    "facing=down,layers=3,nether=false": {
-      "model": "createbigcannons:block/medium_steel_cannon_layer",
-      "x": 180
+    {
+      "when": {
+        "facing": "down",
+        "nether": "true",
+        "small": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/small_nethersteel_cannon_layer",
+        "x": 180
+      }
     },
-    "facing=east,layers=3,nether=false": {
-      "model": "createbigcannons:block/medium_steel_cannon_layer",
-      "x": 90,
-      "y": 90
+    {
+      "when": {
+        "facing": "down",
+        "nether": "true",
+        "medium": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/medium_nethersteel_cannon_layer",
+        "x": 180
+      }
     },
-    "facing=north,layers=3,nether=false": {
-      "model": "createbigcannons:block/medium_steel_cannon_layer",
-      "x": 90
+    {
+      "when": {
+        "facing": "down",
+        "nether": "true",
+        "large": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/large_nethersteel_cannon_layer",
+        "x": 180
+      }
     },
-    "facing=south,layers=3,nether=false": {
-      "model": "createbigcannons:block/medium_steel_cannon_layer",
-      "x": 90,
-      "y": 180
+    {
+      "when": {
+        "facing": "down",
+        "nether": "true",
+        "very_large": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/very_large_nethersteel_cannon_layer",
+        "x": 180
+      }
     },
-    "facing=up,layers=3,nether=false": {
-      "model": "createbigcannons:block/medium_steel_cannon_layer"
+    {
+      "when": {
+        "facing": "east",
+        "nether": "false",
+        "very_small": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/very_small_steel_cannon_layer",
+        "x": 90,
+        "y": 90
+      }
     },
-    "facing=west,layers=3,nether=false": {
-      "model": "createbigcannons:block/medium_steel_cannon_layer",
-      "x": 90,
-      "y": 270
+    {
+      "when": {
+        "facing": "east",
+        "nether": "false",
+        "small": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/small_steel_cannon_layer",
+        "x": 90,
+        "y": 90
+      }
     },
-    "facing=down,layers=4,nether=false": {
-      "model": "createbigcannons:block/large_steel_cannon_layer",
-      "x": 180
+    {
+      "when": {
+        "facing": "east",
+        "nether": "false",
+        "medium": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/medium_steel_cannon_layer",
+        "x": 90,
+        "y": 90
+      }
     },
-    "facing=east,layers=4,nether=false": {
-      "model": "createbigcannons:block/large_steel_cannon_layer",
-      "x": 90,
-      "y": 90
+    {
+      "when": {
+        "facing": "east",
+        "nether": "false",
+        "large": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/large_steel_cannon_layer",
+        "x": 90,
+        "y": 90
+      }
     },
-    "facing=north,layers=4,nether=false": {
-      "model": "createbigcannons:block/large_steel_cannon_layer",
-      "x": 90
+    {
+      "when": {
+        "facing": "east",
+        "nether": "false",
+        "very_large": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/very_large_steel_cannon_layer",
+        "x": 90,
+        "y": 90
+      }
     },
-    "facing=south,layers=4,nether=false": {
-      "model": "createbigcannons:block/large_steel_cannon_layer",
-      "x": 90,
-      "y": 180
+    {
+      "when": {
+        "facing": "east",
+        "nether": "true",
+        "very_small": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/very_small_nethersteel_cannon_layer",
+        "x": 90,
+        "y": 90
+      }
     },
-    "facing=up,layers=4,nether=false": {
-      "model": "createbigcannons:block/large_steel_cannon_layer"
+    {
+      "when": {
+        "facing": "east",
+        "nether": "true",
+        "small": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/small_nethersteel_cannon_layer",
+        "x": 90,
+        "y": 90
+      }
     },
-    "facing=west,layers=4,nether=false": {
-      "model": "createbigcannons:block/large_steel_cannon_layer",
-      "x": 90,
-      "y": 270
+    {
+      "when": {
+        "facing": "east",
+        "nether": "true",
+        "medium": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/medium_nethersteel_cannon_layer",
+        "x": 90,
+        "y": 90
+      }
     },
-    "facing=down,layers=5,nether=false": {
-      "model": "createbigcannons:block/very_large_steel_cannon_layer",
-      "x": 180
+    {
+      "when": {
+        "facing": "east",
+        "nether": "true",
+        "large": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/large_nethersteel_cannon_layer",
+        "x": 90,
+        "y": 90
+      }
     },
-    "facing=east,layers=5,nether=false": {
-      "model": "createbigcannons:block/very_large_steel_cannon_layer",
-      "x": 90,
-      "y": 90
+    {
+      "when": {
+        "facing": "east",
+        "nether": "true",
+        "very_large": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/very_large_nethersteel_cannon_layer",
+        "x": 90,
+        "y": 90
+      }
     },
-    "facing=north,layers=5,nether=false": {
-      "model": "createbigcannons:block/very_large_steel_cannon_layer",
-      "x": 90
+    {
+      "when": {
+        "facing": "north",
+        "nether": "false",
+        "very_small": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/very_small_steel_cannon_layer",
+        "x": 90
+      }
     },
-    "facing=south,layers=5,nether=false": {
-      "model": "createbigcannons:block/very_large_steel_cannon_layer",
-      "x": 90,
-      "y": 180
+    {
+      "when": {
+        "facing": "north",
+        "nether": "false",
+        "small": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/small_steel_cannon_layer",
+        "x": 90
+      }
     },
-    "facing=up,layers=5,nether=false": {
-      "model": "createbigcannons:block/very_large_steel_cannon_layer"
+    {
+      "when": {
+        "facing": "north",
+        "nether": "false",
+        "medium": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/medium_steel_cannon_layer",
+        "x": 90
+      }
     },
-    "facing=west,layers=5,nether=false": {
-      "model": "createbigcannons:block/very_large_steel_cannon_layer",
-      "x": 90,
-      "y": 270
+    {
+      "when": {
+        "facing": "north",
+        "nether": "false",
+        "large": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/large_steel_cannon_layer",
+        "x": 90
+      }
     },
-    "facing=down,layers=2,nether=true": {
-      "model": "createbigcannons:block/small_nethersteel_cannon_layer",
-      "x": 180
+    {
+      "when": {
+        "facing": "north",
+        "nether": "false",
+        "very_large": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/very_large_steel_cannon_layer",
+        "x": 90
+      }
     },
-    "facing=east,layers=2,nether=true": {
-      "model": "createbigcannons:block/small_nethersteel_cannon_layer",
-      "x": 90,
-      "y": 90
+    {
+      "when": {
+        "facing": "north",
+        "nether": "true",
+        "very_small": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/very_small_nethersteel_cannon_layer",
+        "x": 90
+      }
     },
-    "facing=north,layers=2,nether=true": {
-      "model": "createbigcannons:block/small_nethersteel_cannon_layer",
-      "x": 90
+    {
+      "when": {
+        "facing": "north",
+        "nether": "true",
+        "small": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/small_nethersteel_cannon_layer",
+        "x": 90
+      }
     },
-    "facing=south,layers=2,nether=true": {
-      "model": "createbigcannons:block/small_nethersteel_cannon_layer",
-      "x": 90,
-      "y": 180
+    {
+      "when": {
+        "facing": "north",
+        "nether": "true",
+        "medium": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/medium_nethersteel_cannon_layer",
+        "x": 90
+      }
     },
-    "facing=up,layers=2,nether=true": {
-      "model": "createbigcannons:block/small_nethersteel_cannon_layer"
+    {
+      "when": {
+        "facing": "north",
+        "nether": "true",
+        "large": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/large_nethersteel_cannon_layer",
+        "x": 90
+      }
     },
-    "facing=west,layers=2,nether=true": {
-      "model": "createbigcannons:block/small_nethersteel_cannon_layer",
-      "x": 90,
-      "y": 270
+    {
+      "when": {
+        "facing": "north",
+        "nether": "true",
+        "very_large": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/very_large_nethersteel_cannon_layer",
+        "x": 90
+      }
     },
-    "facing=down,layers=3,nether=true": {
-      "model": "createbigcannons:block/medium_nethersteel_cannon_layer",
-      "x": 180
+    {
+      "when": {
+        "facing": "south",
+        "nether": "false",
+        "very_small": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/very_small_steel_cannon_layer",
+        "x": 90,
+        "y": 180
+      }
     },
-    "facing=east,layers=3,nether=true": {
-      "model": "createbigcannons:block/medium_nethersteel_cannon_layer",
-      "x": 90,
-      "y": 90
+    {
+      "when": {
+        "facing": "south",
+        "nether": "false",
+        "small": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/small_steel_cannon_layer",
+        "x": 90,
+        "y": 180
+      }
     },
-    "facing=north,layers=3,nether=true": {
-      "model": "createbigcannons:block/medium_nethersteel_cannon_layer",
-      "x": 90
+    {
+      "when": {
+        "facing": "south",
+        "nether": "false",
+        "medium": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/medium_steel_cannon_layer",
+        "x": 90,
+        "y": 180
+      }
     },
-    "facing=south,layers=3,nether=true": {
-      "model": "createbigcannons:block/medium_nethersteel_cannon_layer",
-      "x": 90,
-      "y": 180
+    {
+      "when": {
+        "facing": "south",
+        "nether": "false",
+        "large": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/large_steel_cannon_layer",
+        "x": 90,
+        "y": 180
+      }
     },
-    "facing=up,layers=3,nether=true": {
-      "model": "createbigcannons:block/medium_nethersteel_cannon_layer"
+    {
+      "when": {
+        "facing": "south",
+        "nether": "false",
+        "very_large": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/very_large_steel_cannon_layer",
+        "x": 90,
+        "y": 180
+      }
     },
-    "facing=west,layers=3,nether=true": {
-      "model": "createbigcannons:block/medium_nethersteel_cannon_layer",
-      "x": 90,
-      "y": 270
+    {
+      "when": {
+        "facing": "south",
+        "nether": "true",
+        "very_small": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/very_small_nethersteel_cannon_layer",
+        "x": 90,
+        "y": 180
+      }
     },
-    "facing=down,layers=4,nether=true": {
-      "model": "createbigcannons:block/large_nethersteel_cannon_layer",
-      "x": 180
+    {
+      "when": {
+        "facing": "south",
+        "nether": "true",
+        "small": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/small_nethersteel_cannon_layer",
+        "x": 90,
+        "y": 180
+      }
     },
-    "facing=east,layers=4,nether=true": {
-      "model": "createbigcannons:block/large_nethersteel_cannon_layer",
-      "x": 90,
-      "y": 90
+    {
+      "when": {
+        "facing": "south",
+        "nether": "true",
+        "medium": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/medium_nethersteel_cannon_layer",
+        "x": 90,
+        "y": 180
+      }
     },
-    "facing=north,layers=4,nether=true": {
-      "model": "createbigcannons:block/large_nethersteel_cannon_layer",
-      "x": 90
+    {
+      "when": {
+        "facing": "south",
+        "nether": "true",
+        "large": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/large_nethersteel_cannon_layer",
+        "x": 90,
+        "y": 180
+      }
     },
-    "facing=south,layers=4,nether=true": {
-      "model": "createbigcannons:block/large_nethersteel_cannon_layer",
-      "x": 90,
-      "y": 180
+    {
+      "when": {
+        "facing": "south",
+        "nether": "true",
+        "very_large": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/very_large_nethersteel_cannon_layer",
+        "x": 90,
+        "y": 180
+      }
     },
-    "facing=up,layers=4,nether=true": {
-      "model": "createbigcannons:block/large_nethersteel_cannon_layer"
+    {
+      "when": {
+        "facing": "up",
+        "nether": "false",
+        "very_small": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/very_small_steel_cannon_layer"
+      }
     },
-    "facing=west,layers=4,nether=true": {
-      "model": "createbigcannons:block/large_nethersteel_cannon_layer",
-      "x": 90,
-      "y": 270
+    {
+      "when": {
+        "facing": "up",
+        "nether": "false",
+        "small": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/small_steel_cannon_layer"
+      }
     },
-    "facing=down,layers=5,nether=true": {
-      "model": "createbigcannons:block/very_large_nethersteel_cannon_layer",
-      "x": 180
+    {
+      "when": {
+        "facing": "up",
+        "nether": "false",
+        "medium": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/medium_steel_cannon_layer"
+      }
     },
-    "facing=east,layers=5,nether=true": {
-      "model": "createbigcannons:block/very_large_nethersteel_cannon_layer",
-      "x": 90,
-      "y": 90
+    {
+      "when": {
+        "facing": "up",
+        "nether": "false",
+        "large": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/large_steel_cannon_layer"
+      }
     },
-    "facing=north,layers=5,nether=true": {
-      "model": "createbigcannons:block/very_large_nethersteel_cannon_layer",
-      "x": 90
+    {
+      "when": {
+        "facing": "up",
+        "nether": "false",
+        "very_large": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/very_large_steel_cannon_layer"
+      }
     },
-    "facing=south,layers=5,nether=true": {
-      "model": "createbigcannons:block/very_large_nethersteel_cannon_layer",
-      "x": 90,
-      "y": 180
+    {
+      "when": {
+        "facing": "up",
+        "nether": "true",
+        "very_small": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/very_small_nethersteel_cannon_layer"
+      }
     },
-    "facing=up,layers=5,nether=true": {
-      "model": "createbigcannons:block/very_large_nethersteel_cannon_layer"
+    {
+      "when": {
+        "facing": "up",
+        "nether": "true",
+        "small": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/small_nethersteel_cannon_layer"
+      }
     },
-    "facing=west,layers=5,nether=true": {
-      "model": "createbigcannons:block/very_large_nethersteel_cannon_layer",
-      "x": 90,
-      "y": 270
+    {
+      "when": {
+        "facing": "up",
+        "nether": "true",
+        "medium": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/medium_nethersteel_cannon_layer"
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "nether": "true",
+        "large": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/large_nethersteel_cannon_layer"
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "nether": "true",
+        "very_large": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/very_large_nethersteel_cannon_layer"
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "nether": "false",
+        "very_small": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/very_small_steel_cannon_layer",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "nether": "false",
+        "small": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/small_steel_cannon_layer",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "nether": "false",
+        "medium": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/medium_steel_cannon_layer",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "nether": "false",
+        "large": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/large_steel_cannon_layer",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "nether": "false",
+        "very_large": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/very_large_steel_cannon_layer",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "nether": "true",
+        "very_small": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/very_small_nethersteel_cannon_layer",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "nether": "true",
+        "small": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/small_nethersteel_cannon_layer",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "nether": "true",
+        "medium": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/medium_nethersteel_cannon_layer",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "nether": "true",
+        "large": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/large_nethersteel_cannon_layer",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "nether": "true",
+        "very_large": "true"
+      },
+      "apply": {
+        "model": "createbigcannons:block/very_large_nethersteel_cannon_layer",
+        "x": 90,
+        "y": 270
+      }
     }
-  }
+  ]
 }

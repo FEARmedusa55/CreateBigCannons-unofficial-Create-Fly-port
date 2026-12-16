@@ -16,44 +16,44 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
 import rbasamoyai.createbigcannons.crafting.UnboredCannonBlock;
 
-/** Two to five layers around each other, waiting to be heated. */
+/** Two or more layers of different sizes, one inside another. With every size from the narrowest up, it can be heated. */
 public class BuiltUpCannonBlock extends UnboredCannonBlock {
-    public static final IntegerProperty LAYERS = IntegerProperty.create("layers", 2, 5);
+    public static final BooleanProperty VERY_SMALL = BooleanProperty.create("very_small");
+    public static final BooleanProperty SMALL = BooleanProperty.create("small");
+    public static final BooleanProperty MEDIUM = BooleanProperty.create("medium");
+    public static final BooleanProperty LARGE = BooleanProperty.create("large");
+    public static final BooleanProperty VERY_LARGE = BooleanProperty.create("very_large");
+    /** In the order of {@link CannonLayers#SIZES}. */
+    public static final List<BooleanProperty> SIZE = List.of(VERY_SMALL, SMALL, MEDIUM, LARGE, VERY_LARGE);
     public static final BooleanProperty NETHER = BooleanProperty.create("nether");
 
     public BuiltUpCannonBlock(Properties properties) {
         super(properties);
-        this.registerDefaultState(this.getStateDefinition().any().setValue(LAYERS, 2).setValue(NETHER, false));
+        this.registerDefaultState(this.getStateDefinition().any().setValue(VERY_SMALL, true).setValue(SMALL, true)
+                .setValue(MEDIUM, false).setValue(LARGE, false).setValue(VERY_LARGE, false).setValue(NETHER, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(LAYERS, NETHER);
-    }
-
-    private static String metal(BlockState state) {
-        return state.getValue(NETHER) ? "nethersteel" : "steel";
-    }
-
-    private static Block layer(BlockState state, int size) {
-        return CannonLayers.block(CannonLayers.SIZES[size] + "_" + metal(state) + "_cannon_layer");
+        builder.add(VERY_SMALL, SMALL, MEDIUM, LARGE, VERY_LARGE, NETHER);
     }
 
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
-        int layers = state.getValue(LAYERS);
-        if (layers >= 5 || !stack.is(layer(state, layers).asItem())) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        if (!(Block.byItem(stack.getItem()) instanceof BigCannonLayerBlock layer)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        BlockState made = CannonLayers.merge(state, layer.defaultBlockState().setValue(FACING, state.getValue(FACING)),
+                state.getValue(FACING).getAxis());
+        if (made == null) return InteractionResult.TRY_WITH_EMPTY_HAND;
         if (!level.isClientSide()) {
-            level.setBlock(pos, state.setValue(LAYERS, layers + 1), Block.UPDATE_ALL);
+            level.setBlock(pos, made, Block.UPDATE_ALL);
             if (!player.isCreative()) stack.shrink(1);
             level.playSound(null, pos, SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, 0.5f, 1.2f);
         }
@@ -73,13 +73,21 @@ public class BuiltUpCannonBlock extends UnboredCannonBlock {
 
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if (CannonLayers.heated(level, pos)) CannonLayers.fuse(level, pos, state, metal(state), state.getValue(LAYERS));
+        int layers = CannonLayers.finished(CannonLayers.mask(state));
+        if (layers > 0 && CannonLayers.heated(level, pos)) {
+            CannonLayers.fuse(level, pos, state, CannonLayers.metalOf(state), layers);
+        }
     }
 
     @Override
     protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
         List<ItemStack> drops = new ArrayList<>();
-        for (int size = 0; size < state.getValue(LAYERS); ++size) drops.add(new ItemStack(layer(state, size)));
+        for (int size = 0; size < CannonLayers.SIZES.length; ++size) {
+            if (state.getValue(SIZE.get(size))) {
+                drops.add(new ItemStack(CannonLayers.block(
+                        CannonLayers.SIZES[size] + "_" + CannonLayers.metalOf(state) + "_cannon_layer")));
+            }
+        }
         return drops;
     }
 }

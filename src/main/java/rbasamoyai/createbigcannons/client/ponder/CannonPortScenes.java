@@ -46,7 +46,7 @@ public class CannonPortScenes {
 
         scene.overlay().showText(90)
             .attachKeyFrame()
-            .text("Use the next layer size on it, working from the inside out.")
+            .text("Use the other sizes on it. It can be heated once none is missing from the inside out.")
             .pointAt(top);
         scene.overlay().showControls(top, Pointing.DOWN, 30).rightClick().withItem(layer("small"));
         scene.idle(20);
@@ -86,8 +86,11 @@ public class CannonPortScenes {
     }
 
     private static BlockState builtUp(int layers) {
-        return facing("built_up_cannon", Direction.WEST)
-            .trySetValue(rbasamoyai.createbigcannons.crafting.builtup.BuiltUpCannonBlock.LAYERS, layers);
+        BlockState state = facing("built_up_cannon", Direction.WEST);
+        for (int size = 0; size < rbasamoyai.createbigcannons.crafting.builtup.BuiltUpCannonBlock.SIZE.size(); ++size) {
+            state = state.setValue(rbasamoyai.createbigcannons.crafting.builtup.BuiltUpCannonBlock.SIZE.get(size), size < layers);
+        }
+        return state;
     }
 
     private static ItemStack layer(String size) {

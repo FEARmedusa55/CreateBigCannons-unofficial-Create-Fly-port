@@ -38,6 +38,7 @@ public class CreateBigCannons implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        rbasamoyai.createbigcannons.config.CBCConfig.load();
         CBCDataComponents.load();
         CBCSounds.load();
         BlockArmor.register();
