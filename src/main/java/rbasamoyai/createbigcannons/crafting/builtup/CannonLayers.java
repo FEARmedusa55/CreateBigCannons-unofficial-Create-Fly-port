@@ -53,7 +53,7 @@ public final class CannonLayers {
     }
 
     /** A single layer or a stack of them, lying along this axis. */
-    static boolean isLayers(BlockState state, Direction.Axis axis) {
+    public static boolean isLayers(BlockState state, Direction.Axis axis) {
         return (state.getBlock() instanceof BigCannonLayerBlock || state.getBlock() instanceof BuiltUpCannonBlock)
                 && state.getValue(DirectionalBlock.FACING).getAxis() == axis;
     }

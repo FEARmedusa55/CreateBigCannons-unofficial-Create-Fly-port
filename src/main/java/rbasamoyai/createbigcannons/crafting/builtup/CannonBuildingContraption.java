@@ -165,6 +165,7 @@ public class CannonBuildingContraption extends PoleContraption {
         BlockState merged = CannonLayers.merge(level.getBlockState(pos), state, this.orientation.getAxis());
         if (merged == null) return false;
         level.setBlock(pos, merged, Block.UPDATE_ALL);
+        if (level.getBlockEntity(this.moverPos()) instanceof CannonBuilderBlockEntity builder) builder.layersMet();
         level.playSound(null, pos, SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, 0.5f, 1.2f);
         return true;
     }
