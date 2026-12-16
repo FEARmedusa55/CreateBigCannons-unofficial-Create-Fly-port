@@ -28,6 +28,14 @@ public class BigCannonLayerBlock extends UnboredCannonBlock {
         this.size = size;
     }
 
+    String metal() {
+        return this.metal;
+    }
+
+    int size() {
+        return this.size;
+    }
+
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {

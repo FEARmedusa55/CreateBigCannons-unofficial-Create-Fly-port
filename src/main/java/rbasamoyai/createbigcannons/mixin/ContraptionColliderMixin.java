@@ -14,8 +14,10 @@ import org.spongepowered.asm.mixin.injection.At;
 import rbasamoyai.createbigcannons.cannon_loading.CannonLoadingContraption;
 import rbasamoyai.createbigcannons.cannons.big_cannons.BigCannonBlock;
 import rbasamoyai.createbigcannons.cannons.big_cannons.IBigCannonBlockEntity;
+import rbasamoyai.createbigcannons.crafting.builtup.CannonBuildingContraption;
+import rbasamoyai.createbigcannons.crafting.builtup.CannonLayers;
 
-/** Lets a cannon loader move its blocks into cannon sections that have room for them. */
+/** Lets a cannon loader move its blocks into cannon sections with room, and a cannon builder layers into layers. */
 @Mixin(ContraptionCollider.class)
 public abstract class ContraptionColliderMixin {
 
@@ -27,7 +29,12 @@ public abstract class ContraptionColliderMixin {
                                                         @Local(ordinal = 2) BlockPos colliderPos,
                                                         @Local BlockState collidedState,
                                                         @Local StructureBlockInfo blockInfo) {
-        if (original || !(contraption instanceof CannonLoadingContraption)) return original;
+        if (original) return true;
+        if (contraption instanceof CannonBuildingContraption) {
+            if (contraption.entity == null && contraption.getBlocks().containsKey(pos.relative(movementDirection))) return true;
+            return CannonLayers.merge(collidedState, blockInfo.state(), movementDirection.getAxis()) != null;
+        }
+        if (!(contraption instanceof CannonLoadingContraption)) return false;
         // before assembly, a block moving into the place of another one that is also moving
         if (contraption.entity == null && contraption.getBlocks().containsKey(pos.relative(movementDirection))) return true;
         return collidedState.getBlock() instanceof BigCannonBlock cannon

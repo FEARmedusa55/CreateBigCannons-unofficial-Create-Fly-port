@@ -1,99 +1,373 @@
 package rbasamoyai.createbigcannons.crafting.boring;
 
-import com.zurrtum.create.content.kinetics.base.KineticBlockEntity;
+import com.zurrtum.create.content.contraptions.ControlledContraptionEntity;
+import com.zurrtum.create.content.contraptions.bearing.BearingContraption;
+import com.zurrtum.create.content.contraptions.bearing.MechanicalBearingBlockEntity;
+import com.zurrtum.create.content.contraptions.piston.MechanicalPistonBlock;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
+import net.fabricmc.fabric.api.transfer.v1.storage.base.SingleVariantStorage;
+import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.item.Item;
+import net.minecraft.tags.TagKey;
+import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.DirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 import rbasamoyai.createbigcannons.CreateBigCannons;
-import rbasamoyai.createbigcannons.cannons.autocannon.AutocannonBaseBlock;
+import rbasamoyai.createbigcannons.base.PoleContraption;
+import rbasamoyai.createbigcannons.base.PoleMoverBlockEntity;
 import rbasamoyai.createbigcannons.cannons.big_cannons.BigCannonBlock;
 import rbasamoyai.createbigcannons.index.CBCBlockEntities;
+import rbasamoyai.createbigcannons.index.CBCBlocks;
 
 /**
- * Works through the unbored parts in front of it, nearest first, reaching past parts that are already
- * bored. The original's moving drill head, piston poles and water cooling are not ported.
+ * The moving drill. It only bores parts that are spinning on a mechanical bearing facing it, needs water, and
+ * must turn at least as fast as that lathe. A part is done when the bit has gone the whole way through it.
  */
-public class CannonDrillBlockEntity extends KineticBlockEntity {
-    private static final int REACH = 16;
-    /** Turns of work: 10 seconds at 32 RPM. */
-    private static final float WORK = 32 * 200;
-    private float progress;
+public class CannonDrillBlockEntity extends PoleMoverBlockEntity {
+
+    public static final TagKey<Block> PASS_THROUGH =
+            TagKey.create(Registries.BLOCK, CreateBigCannons.resource("drill_can_pass_through"));
+
+    public enum Problem { NONE, DRY_BORE, TOO_WEAK }
+
+    public final SingleVariantStorage<FluidVariant> water = new SingleVariantStorage<>() {
+        @Override
+        protected FluidVariant getBlankVariant() {
+            return FluidVariant.blank();
+        }
+
+        @Override
+        protected long getCapacity(FluidVariant variant) {
+            return FluidConstants.BUCKET;
+        }
+
+        @Override
+        protected boolean canInsert(FluidVariant variant) {
+            return variant.isOf(Fluids.WATER);
+        }
+
+        @Override
+        protected void onFinalCommit() {
+            CannonDrillBlockEntity.this.setChanged();
+            CannonDrillBlockEntity.this.waterChanged = true;
+        }
+    };
+
+    private boolean waterChanged;
+    private float boreSpeed;
+    private float addedStress;
+    private Problem problem = Problem.NONE;
+    /** The part the bit is partway through. */
+    private @Nullable BlockPos boringPos;
 
     public CannonDrillBlockEntity(BlockPos pos, BlockState state) {
         super(CBCBlockEntities.CANNON_DRILL, pos, state);
     }
 
-    private BlockPos target() {
-        Direction facing = this.getBlockState().getValue(CannonDrillBlock.FACING);
-        for (int i = 1; i <= REACH; ++i) {
-            BlockPos pos = this.worldPosition.relative(facing, i);
-            BlockState state = this.level.getBlockState(pos);
-            if (BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath().startsWith("unbored_")) return pos;
-            if (!(state.getBlock() instanceof BigCannonBlock || state.getBlock() instanceof AutocannonBaseBlock
-                    || BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath().startsWith("incomplete_"))) return null;
-        }
-        return null;
+    public Problem problem() {
+        return this.problem;
     }
 
-    @Override
-    public void tick() {
-        super.tick();
-        if (!(this.level instanceof ServerLevel server) || this.getSpeed() == 0) return;
-        BlockPos pos = this.target();
-        if (pos == null) {
-            this.progress = 0;
-            return;
-        }
-        BlockState state = server.getBlockState(pos);
-        this.progress += Math.abs(this.getSpeed());
-        if (server.getGameTime() % 10 == 0) {
-            server.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, state), pos.getX() + 0.5,
-                    pos.getY() + 0.5, pos.getZ() + 0.5, 10, 0.3, 0.3, 0.3, 0.1);
-            server.playSound(null, pos, state.getSoundType().getHitSound(), SoundSource.BLOCKS, 1, 0.8f);
-        }
-        if (this.progress < WORK) return;
-        this.progress = 0;
-        this.bore(server, pos, state);
+    /** Millibuckets of water held. */
+    public long waterAmount() {
+        return this.water.amount * 1000 / FluidConstants.BUCKET;
     }
 
-    private void bore(ServerLevel level, BlockPos pos, BlockState state) {
-        String name = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath().substring("unbored_".length());
-        boolean needsFinishing = name.endsWith("breech") || name.endsWith("recoil_spring");
-        Block result = BuiltInRegistries.BLOCK.getValue(CreateBigCannons.resource((needsFinishing ? "incomplete_" : "") + name));
-        BlockState bored = result.defaultBlockState();
-        if (bored.hasProperty(DirectionalBlock.FACING)) {
-            bored = bored.setValue(DirectionalBlock.FACING, state.getValue(DirectionalBlock.FACING));
-        }
-        level.setBlock(pos, bored, Block.UPDATE_ALL);
-        rbasamoyai.createbigcannons.crafting.JoinMadePart.join(level, pos);
-        level.playSound(null, pos, state.getSoundType().getBreakSound(), SoundSource.BLOCKS, 1, 1);
-
-        String scrap = name.contains("cast_iron") ? "cast_iron_nugget" : name.contains("bronze") ? "bronze_scrap"
-                : name.contains("nethersteel") ? "nethersteel_nugget" : "steel_scrap";
-        Item item = BuiltInRegistries.ITEM.getValue(CreateBigCannons.resource(scrap));
-        Block.popResource(level, pos, new ItemStack(item, 3));
-    }
-
-    @Override
-    protected void write(ValueOutput view, boolean clientPacket) {
-        super.write(view, clientPacket);
-        view.putFloat("Progress", this.progress);
+    /** Pipes join on the two faces that are neither the shaft's nor the ends. */
+    public boolean acceptsPipe(Direction side) {
+        Direction facing = this.getBlockState().getValue(BlockStateProperties.FACING);
+        boolean alongFirst = this.getBlockState().getValue(CannonDrillBlock.AXIS_ALONG_FIRST_COORDINATE);
+        Direction.Axis pipe = switch (facing.getAxis()) {
+            case X -> alongFirst ? Direction.Axis.Z : Direction.Axis.Y;
+            case Y -> alongFirst ? Direction.Axis.Z : Direction.Axis.X;
+            case Z -> alongFirst ? Direction.Axis.Y : Direction.Axis.X;
+        };
+        return side.getAxis() == pipe;
     }
 
     @Override
     protected void read(ValueInput view, boolean clientPacket) {
+        this.water.variant = view.read("Water", FluidVariant.CODEC).orElse(FluidVariant.blank());
+        this.water.amount = view.getLongOr("WaterAmount", 0);
+        this.boringPos = view.read("BoringPos", BlockPos.CODEC).orElse(null);
+        this.problem = Problem.values()[view.getIntOr("Problem", 0)];
         super.read(view, clientPacket);
-        this.progress = view.getFloatOr("Progress", 0);
+        this.boreSpeed = view.getFloatOr("BoreSpeed", 0);
+        this.addedStress = view.getFloatOr("AddedStress", 0);
+    }
+
+    @Override
+    protected void write(ValueOutput view, boolean clientPacket) {
+        if (!this.water.variant.isBlank()) view.store("Water", FluidVariant.CODEC, this.water.variant);
+        view.putLong("WaterAmount", this.water.amount);
+        if (this.boringPos != null) view.store("BoringPos", BlockPos.CODEC, this.boringPos);
+        view.putInt("Problem", this.problem.ordinal());
+        view.putFloat("BoreSpeed", this.boreSpeed);
+        view.putFloat("AddedStress", this.addedStress);
+        super.write(view, clientPacket);
+    }
+
+    @Override
+    protected PoleContraption createContraption(Direction facing, boolean retract) {
+        if (!(this.level.getBlockState(this.worldPosition).getBlock() instanceof CannonDrillBlock)) return null;
+        this.problem = Problem.NONE;
+        return new CannonDrillingContraption(facing, retract);
+    }
+
+    /** Does not start into something on the lathe that cannot be drilled. */
+    @Override
+    protected boolean mayStart(PoleContraption contraption, Direction movement) {
+        CannonDrillingContraption drill = (CannonDrillingContraption) contraption;
+        if (movement != drill.orientation()) return true;
+        Lathe lathe = this.latheAt(drill, drill.bitCell(drill.initialExtensionProgress() + 1), null);
+        return lathe == null || !blocksDrill(lathe.block().state());
+    }
+
+    @Override
+    protected BlockState extendedState() {
+        return this.getBlockState().setValue(CannonDrillBlock.STATE, MechanicalPistonBlock.PistonState.EXTENDED);
+    }
+
+    @Override
+    protected void destroyPoles() {
+        CannonDrillBlock.destroyExtensionPoles(this.level, this.worldPosition, this.getBlockState(), true,
+                CBCBlocks.CANNON_DRILL_BIT);
+    }
+
+    @Override
+    public void disassemble() {
+        super.disassemble();
+        this.stopBoring();
+    }
+
+    @Override
+    public void onSpeedChanged(float previousSpeed) {
+        super.onSpeedChanged(previousSpeed);
+        this.boreSpeed = 0;
+        this.setAddedStress(0);
+        this.problem = Problem.NONE;
+    }
+
+    @Override
+    public void tick() {
+        if (this.level instanceof ServerLevel server) {
+            if (this.running && !this.waitingForSpeedChange && this.movedContraption != null) this.bore(server);
+            if (this.waterChanged && server.getGameTime() % 5 == 0) {
+                this.waterChanged = false;
+                this.sendData();
+            }
+        }
+        super.tick();
+    }
+
+    /** The lathe filling this cell, if there is one on this drill's line. */
+    private @Nullable Lathe latheAt(CannonDrillingContraption drill, BlockPos cell,
+                                    @Nullable ControlledContraptionEntity self) {
+        Direction facing = drill.orientation();
+        for (ControlledContraptionEntity entity : this.level.getEntitiesOfClass(ControlledContraptionEntity.class,
+                new AABB(cell).inflate(2), e -> e != self)) {
+            if (!(entity.getContraption() instanceof BearingContraption contraption) || entity.isPassenger()
+                    || contraption.getFacing() != facing.getOpposite()) continue;
+            BlockPos anchor = BlockPos.containing(entity.position().add(0.5, 0.5, 0.5));
+            if (!(this.level.getBlockEntity(anchor.relative(facing)) instanceof MechanicalBearingBlockEntity bearing)) {
+                continue;
+            }
+            BlockPos local = cell.subtract(anchor);
+            if (contraption.getBlocks().containsKey(local)) return new Lathe(entity, contraption, bearing, local);
+        }
+        return null;
+    }
+
+    private record Lathe(ControlledContraptionEntity entity, BearingContraption contraption,
+                         MechanicalBearingBlockEntity bearing, BlockPos local) {
+        StructureBlockInfo block() {
+            return this.contraption.getBlocks().get(this.local);
+        }
+    }
+
+    private static boolean blocksDrill(BlockState state) {
+        return !BoringResult.canBore(state) && !state.is(PASS_THROUGH);
+    }
+
+    private void bore(ServerLevel server) {
+        CannonDrillingContraption drill = (CannonDrillingContraption) this.movedContraption.getContraption();
+        Direction facing = drill.orientation();
+        this.finishUpTo(server, this.offset);
+        int modifier = facing.getAxisDirection().getStep() * (facing.getAxis() == Direction.Axis.Z ? -1 : 1);
+        if (this.getSpeed() * -modifier <= 0) {
+            this.stopBoring();
+            return;
+        }
+
+        BlockPos cell = drill.bitCell(Mth.floor(this.offset + 1.0E-3f) + 1);
+        Lathe lathe = this.latheAt(drill, cell, this.movedContraption instanceof ControlledContraptionEntity c ? c : null);
+        if (lathe == null) {
+            this.stopBoring();
+            return;
+        }
+        BlockState state = lathe.block().state();
+        if (!BoringResult.canBore(state)) {
+            this.stopBoring();
+            if (blocksDrill(state)) this.halt();
+            return;
+        }
+        this.boringPos = cell;
+        if (lathe.contraption().stalled) return;
+
+        float latheSpeed = Math.abs(lathe.bearing().getSpeed());
+        if (latheSpeed == 0) {
+            this.boreSpeed = 0;
+            this.setAddedStress(0);
+            return;
+        }
+        if (latheSpeed > Math.abs(this.getSpeed())) {
+            this.fail(Problem.TOO_WEAK);
+            return;
+        }
+        if (this.problem != Problem.NONE) return;
+
+        // half a millibucket a tick for every RPM of the lathe
+        long needed = (long) (latheSpeed * 0.5f) * (FluidConstants.BUCKET / 1000);
+        boolean start = this.boreSpeed == 0;
+        if (needed > 0) {
+            long drained = 0;
+            if (!this.water.variant.isBlank()) {
+                try (Transaction transaction = Transaction.openOuter()) {
+                    drained = this.water.extract(this.water.variant, needed, transaction);
+                    transaction.commit();
+                }
+            }
+            if (drained < needed) {
+                this.fail(Problem.DRY_BORE);
+                server.playSound(null, cell, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 1, 2);
+                server.sendParticles(ParticleTypes.SMOKE, cell.getX() + 0.5 - facing.getStepX() * 0.5,
+                        cell.getY() + 0.5 - facing.getStepY() * 0.5, cell.getZ() + 0.5 - facing.getStepZ() * 0.5,
+                        10, 0, 0, 0, 0.02);
+                return;
+            }
+        }
+
+        float weight = state.getBlock() instanceof BigCannonBlock cannon
+                ? cannon.getCannonMaterial().properties().weight() : 1;
+        float degreesPerTick = latheSpeed * 0.3f;
+        this.boreSpeed = degreesPerTick / 512 / (weight == 0 ? 1 : weight) * Math.signum(this.getSpeed());
+        this.setAddedStress(weight);
+        if (start) this.sendData();
+        if (server.getGameTime() % 4 == 0) {
+            server.playSound(null, cell, SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 1,
+                    Math.min(latheSpeed / 128, 2));
+        }
+    }
+
+    /** Turns the part being bored into its result once the bit has passed all the way through it. */
+    private void finishUpTo(ServerLevel server, float reached) {
+        if (this.boringPos == null || this.movedContraption == null) return;
+        CannonDrillingContraption drill = (CannonDrillingContraption) this.movedContraption.getContraption();
+        Direction facing = drill.orientation();
+        BlockPos at = drill.bitCell(Mth.floor(reached + 1.0E-3f));
+        int past = (at.get(facing.getAxis()) - this.boringPos.get(facing.getAxis()))
+                * facing.getAxisDirection().getStep();
+        if (past < 0) return;
+
+        BlockPos pos = this.boringPos;
+        this.boringPos = null;
+        Lathe lathe = this.latheAt(drill, pos,
+                this.movedContraption instanceof ControlledContraptionEntity c ? c : null);
+        if (lathe == null || lathe.contraption().stalled) return;
+        StructureBlockInfo info = lathe.block();
+        if (!BoringResult.canBore(info.state())) return;
+
+        BlockState bored = BoringResult.of(info.state());
+        CompoundTag data = BoringResult.data(lathe.contraption().getBlocks(), lathe.local(), bored);
+        lathe.contraption().getBlocks().put(lathe.local(), new StructureBlockInfo(lathe.local(), bored, data));
+        lathe.entity().setBlock(lathe.local(), new StructureBlockInfo(lathe.local(), bored, data));
+        lathe.contraption().invalidateColliders();
+        lathe.bearing().notifyUpdate();
+
+        Identifier unbored = BuiltInRegistries.BLOCK.getKey(info.state().getBlock());
+        ResourceKey<LootTable> key = ResourceKey.create(Registries.LOOT_TABLE,
+                CreateBigCannons.resource("boring_scrap/" + unbored.getPath()));
+        LootParams params = new LootParams.Builder(server)
+                .withParameter(LootContextParams.BLOCK_STATE, info.state())
+                .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
+                .withParameter(LootContextParams.TOOL, ItemStack.EMPTY)
+                .create(LootContextParamSets.BLOCK);
+        server.getServer().reloadableRegistries().getLootTable(key).getRandomItems(params)
+                .forEach(stack -> Block.popResource(server, pos, stack));
+        server.playSound(null, pos, SoundEvents.UI_STONECUTTER_TAKE_RESULT, SoundSource.BLOCKS, 1, 1);
+    }
+
+    private void fail(Problem failure) {
+        if (this.problem == failure) return;
+        this.problem = failure;
+        this.boreSpeed = 0;
+        this.setAddedStress(0);
+        this.movedContraption.setContraptionMotion(Vec3.ZERO);
+        this.forceMove = true;
+        this.sendData();
+    }
+
+    private void stopBoring() {
+        this.boringPos = null;
+        this.boreSpeed = 0;
+        this.setAddedStress(0);
+    }
+
+    /** Something on the lathe that cannot be drilled: stop as against a wall. */
+    private void halt() {
+        this.movedContraption.setContraptionMotion(Vec3.ZERO);
+        this.offset = this.getGridOffset(this.offset);
+        this.resetContraptionToOffset();
+        this.collided();
+    }
+
+    private void setAddedStress(float stress) {
+        if (this.addedStress == stress) return;
+        this.addedStress = stress;
+        if (this.level != null && !this.level.isClientSide() && this.hasNetwork()) {
+            this.getOrCreateNetwork().updateStressFor(this, this.calculateStressApplied());
+            this.sendData();
+        }
+    }
+
+    @Override
+    public float calculateStressApplied() {
+        return this.lastStressApplied = super.calculateStressApplied() + this.addedStress;
+    }
+
+    @Override
+    protected void tryDisassemble() {
+        if (this.level instanceof ServerLevel server && !this.remove) this.finishUpTo(server, this.offset);
+        super.tryDisassemble();
+    }
+
+    @Override
+    protected float headSpeed() {
+        if (this.problem != Problem.NONE) return 0;
+        return this.boreSpeed != 0 ? Mth.clamp(this.boreSpeed, -0.49f, 0.49f) : super.headSpeed();
     }
 }

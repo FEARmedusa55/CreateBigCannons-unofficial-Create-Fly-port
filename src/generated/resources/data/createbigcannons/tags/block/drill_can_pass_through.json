@@ -1,0 +1,172 @@
+{
+  "values": [
+    {
+      "id": "createbigcannons:log_cannon_chamber",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:log_cannon_end",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:wrought_iron_cannon_chamber",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:cast_iron_cannon_barrel",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:cast_iron_cannon_chamber",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:incomplete_cast_iron_sliding_breech",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:bronze_cannon_barrel",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:bronze_cannon_chamber",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:incomplete_bronze_sliding_breech",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:steel_cannon_barrel",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:built_up_steel_cannon_barrel",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:steel_cannon_chamber",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:built_up_steel_cannon_chamber",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:thick_steel_cannon_chamber",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:very_small_steel_cannon_layer",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:small_steel_cannon_layer",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:medium_steel_cannon_layer",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:large_steel_cannon_layer",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:very_large_steel_cannon_layer",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:incomplete_steel_sliding_breech",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:incomplete_steel_screw_breech",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:nethersteel_cannon_barrel",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:built_up_nethersteel_cannon_barrel",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:nethersteel_cannon_chamber",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:built_up_nethersteel_cannon_chamber",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:thick_nethersteel_cannon_chamber",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:very_small_nethersteel_cannon_layer",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:small_nethersteel_cannon_layer",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:medium_nethersteel_cannon_layer",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:large_nethersteel_cannon_layer",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:very_large_nethersteel_cannon_layer",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:incomplete_nethersteel_screw_breech",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:cast_iron_autocannon_barrel",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:incomplete_cast_iron_autocannon_recoil_spring",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:incomplete_cast_iron_autocannon_breech",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:bronze_autocannon_barrel",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:incomplete_bronze_autocannon_recoil_spring",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:incomplete_bronze_autocannon_breech",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:steel_autocannon_barrel",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:incomplete_steel_autocannon_recoil_spring",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:incomplete_steel_autocannon_breech",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:built_up_cannon",
+      "required": false
+    }
+  ]
+}
