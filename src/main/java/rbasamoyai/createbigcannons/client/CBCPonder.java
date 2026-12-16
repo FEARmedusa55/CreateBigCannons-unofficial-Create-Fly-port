@@ -47,6 +47,17 @@ public class CBCPonder implements PonderPlugin {
             .addStoryBoard("cannon_kinetics/screw_breech", CannonKineticsScenes::screwBreech);
         components(helper, "casting_sand")
             .addStoryBoard("cannon_crafting/cannon_casting", CannonCraftingScenes::cannonCasting);
+        components(helper, "cannon_builder")
+            .addStoryBoard("cannon_crafting/cannon_building", rbasamoyai.createbigcannons.client.ponder.CannonLaterScenes::cannonBuilding);
+        components(helper, "cast_iron_quickfiring_breech", "bronze_quickfiring_breech", "steel_quickfiring_breech", "quickfiring_mechanism")
+            .addStoryBoard("cannon_crafting/making_quick_firing_breeches", rbasamoyai.createbigcannons.client.ponder.CannonLaterScenes::makingQuickFiringBreeches)
+            .addStoryBoard("cannon_kinetics/quick_firing_breech", rbasamoyai.createbigcannons.client.ponder.CannonLaterScenes::quickFiringBreechLoading);
+        components(helper, "big_cartridge")
+            .addStoryBoard("cannon_kinetics/quick_firing_breech", rbasamoyai.createbigcannons.client.ponder.CannonLaterScenes::quickFiringBreechLoading);
+        components(helper, "cannon_welder")
+            .addStoryBoard("cannon_crafting/cannon_welder", rbasamoyai.createbigcannons.client.ponder.CannonLaterScenes::weldingCannons);
+        components(helper, "tracer_tip", "solid_shot")
+            .addStoryBoard("munitions/adding_tracers", rbasamoyai.createbigcannons.client.ponder.CannonLaterScenes::addingTracers);
         components(helper, "cannon_drill")
             .addStoryBoard("cannon_crafting/cannon_boring", rbasamoyai.createbigcannons.client.ponder.CannonCraftingScenes::cannonBoring);
         components(helper, "very_small_steel_cannon_layer", "small_steel_cannon_layer", "medium_steel_cannon_layer", "large_steel_cannon_layer", "very_large_steel_cannon_layer", "very_small_nethersteel_cannon_layer", "small_nethersteel_cannon_layer", "medium_nethersteel_cannon_layer", "large_nethersteel_cannon_layer", "very_large_nethersteel_cannon_layer")

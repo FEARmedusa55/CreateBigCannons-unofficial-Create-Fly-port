@@ -24,6 +24,8 @@ public class QuickfiringBreechBlockEntity extends SmartBlockEntity implements IB
     private BigCannonBehavior cannonBehavior;
     private int openProgress;
     private int openDirection;
+    /** Set by the tutorial, which moves the door itself. */
+    private boolean inPonder;
 
     public QuickfiringBreechBlockEntity(BlockPos pos, BlockState state) {
         super(CBCBlockEntities.QUICKFIRING_BREECH, pos, state);
@@ -50,6 +52,7 @@ public class QuickfiringBreechBlockEntity extends SmartBlockEntity implements IB
         super.write(view, clientPacket);
         view.putInt("OpenProgress", this.openProgress);
         view.putInt("OpenDirection", this.openDirection);
+        if (this.inPonder) view.putBoolean("InPonder", true);
     }
 
     @Override
@@ -57,11 +60,13 @@ public class QuickfiringBreechBlockEntity extends SmartBlockEntity implements IB
         super.read(view, clientPacket);
         this.openProgress = Math.max(view.getIntOr("OpenProgress", 0), 0);
         this.openDirection = Mth.clamp(view.getIntOr("OpenDirection", 0), -1, 1);
+        this.inPonder = view.getBooleanOr("InPonder", false);
     }
 
     @Override
     public void tick() {
         super.tick();
+        if (this.inPonder) return;
         // a placed breech is shut; the one in an assembled cannon is not ticked here
         this.openProgress = 0;
         this.openDirection = 0;
