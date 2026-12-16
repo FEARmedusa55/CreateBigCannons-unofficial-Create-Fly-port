@@ -484,6 +484,8 @@ public class CBCBlocks {
         item("cast_iron_ingot", Item::new, new Item.Properties());
         item("shot_balls", Item::new, new Item.Properties());
         item("guncotton", Item::new, new Item.Properties());
+        item("cannon_welder", rbasamoyai.createbigcannons.crafting.welding.CannonWelderItem::new,
+                new Item.Properties().durability(64));
         item("quickfiring_mechanism",
                 rbasamoyai.createbigcannons.cannons.big_cannons.breeches.quickfiring_breech.QuickfiringMechanismItem::new,
                 new Item.Properties());

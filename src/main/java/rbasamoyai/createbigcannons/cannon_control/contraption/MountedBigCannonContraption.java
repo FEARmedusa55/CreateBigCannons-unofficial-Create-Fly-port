@@ -195,7 +195,11 @@ public class MountedBigCannonContraption extends AbstractMountedCannonContraptio
         StructureBlockInfo breech = this.getBlocks().get(this.startPos.relative(this.initialOrientation.getOpposite()));
         if (breech == null) return 0;
         int materialStrength = this.cannonMaterial.properties().maxSafePropellantStress();
-        return Math.max(Math.min(materialStrength, CBCBlocks.breechStrength(breech.state().getBlock(), materialStrength)), 0);
+        int strength = Math.min(materialStrength, CBCBlocks.breechStrength(breech.state().getBlock(), materialStrength));
+        boolean welded = this.getBlocks().values().stream()
+                .anyMatch(info -> info.nbt() != null && !info.nbt().getListOrEmpty("Welds").isEmpty());
+        if (welded) strength -= this.cannonMaterial.properties().weldStressPenalty();
+        return Math.max(strength, 0);
     }
 
     @Override

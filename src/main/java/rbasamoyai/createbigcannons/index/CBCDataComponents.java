@@ -30,6 +30,10 @@ public class CBCDataComponents {
             DataComponentType.<Boolean>builder().persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
     /** How many levels of nitropowder a big cartridge holds. */
     public static final DataComponentType<Integer> POWER = integer("power");
+    /** The first of the two sections a cannon welder is joining. */
+    public static final DataComponentType<net.minecraft.core.BlockPos> WELD_POS = register("weld_pos",
+            DataComponentType.<net.minecraft.core.BlockPos>builder().persistent(net.minecraft.core.BlockPos.CODEC)
+                    .networkSynchronized(net.minecraft.core.BlockPos.STREAM_CODEC));
     public static final DataComponentType<Integer> FUZE_TIMER = integer("fuze_timer");
     public static final DataComponentType<Integer> DETONATION_DISTANCE = integer("detonation_distance");
     public static final DataComponentType<Integer> FUZE_DAMAGE = integer("fuze_damage");
