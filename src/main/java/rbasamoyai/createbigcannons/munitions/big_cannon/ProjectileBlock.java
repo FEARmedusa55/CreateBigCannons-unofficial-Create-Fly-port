@@ -13,6 +13,15 @@ import com.zurrtum.create.catnip.math.VoxelShaper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.phys.BlockHitResult;
+import rbasamoyai.createbigcannons.CreateBigCannons;
+import rbasamoyai.createbigcannons.index.CBCDataComponents;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
@@ -31,10 +40,11 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import rbasamoyai.createbigcannons.cannons.big_cannons.BigCannonBlock;
 
-/** A one-block projectile. Tracer tips are not ported yet. */
+/** A one-block projectile, which can carry a tracer tip. */
 public class ProjectileBlock extends DirectionalBlock
         implements BigCannonMunitionBlock, SimpleWaterloggedBlock {
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
+    public static final BooleanProperty TRACER = BooleanProperty.create("tracer");
 
     private final VoxelShaper shapes = new AllShapes.Builder(Block.box(3, 0, 3, 13, 16, 13)).forDirectional();
     private final Supplier<EntityType<? extends AbstractBigCannonProjectile>> entityType;
@@ -42,12 +52,13 @@ public class ProjectileBlock extends DirectionalBlock
     public ProjectileBlock(Properties properties, Supplier<EntityType<? extends AbstractBigCannonProjectile>> entityType) {
         super(properties);
         this.entityType = entityType;
-        this.registerDefaultState(this.getStateDefinition().any().setValue(FACING, Direction.UP).setValue(WATERLOGGED, false));
+        this.registerDefaultState(this.getStateDefinition().any().setValue(FACING, Direction.UP).setValue(WATERLOGGED, false)
+                .setValue(TRACER, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, WATERLOGGED);
+        builder.add(FACING, WATERLOGGED, TRACER);
     }
 
     /** Placed against a cannon's mouth, the nose points out of it. */
@@ -61,7 +72,8 @@ public class ProjectileBlock extends DirectionalBlock
             facing = facing.getOpposite();
         }
         boolean inWater = context.getLevel().getFluidState(context.getClickedPos()).getType() == Fluids.WATER;
-        return this.defaultBlockState().setValue(FACING, facing).setValue(WATERLOGGED, inWater);
+        return this.defaultBlockState().setValue(FACING, facing).setValue(WATERLOGGED, inWater)
+                .setValue(TRACER, context.getItemInHand().getOrDefault(CBCDataComponents.TRACER, false));
     }
 
     @Override
@@ -86,7 +98,9 @@ public class ProjectileBlock extends DirectionalBlock
 
     /** The projectile for this block as it sits loaded in a cannon. */
     public AbstractBigCannonProjectile createProjectile(Level level, StructureBlockInfo loaded) {
-        return this.entityType.get().create(level, EntitySpawnReason.TRIGGERED);
+        AbstractBigCannonProjectile projectile = this.entityType.get().create(level, EntitySpawnReason.TRIGGERED);
+        projectile.setTracer(loaded.state().getValue(TRACER));
+        return projectile;
     }
 
     @Override
@@ -104,11 +118,31 @@ public class ProjectileBlock extends DirectionalBlock
     @Override
     public StructureBlockInfo getHandloadingInfo(ItemStack stack, BlockPos localPos, Direction cannonOrientation,
                                                  HolderLookup.Provider registries) {
-        return new StructureBlockInfo(localPos, this.defaultBlockState().setValue(FACING, cannonOrientation), null);
+        return new StructureBlockInfo(localPos, this.defaultBlockState().setValue(FACING, cannonOrientation)
+                .setValue(TRACER, stack.getOrDefault(CBCDataComponents.TRACER, false)), null);
     }
 
     @Override
     public ItemStack getExtractedItem(StructureBlockInfo info, HolderLookup.Provider registries) {
-        return new ItemStack(this);
+        ItemStack stack = new ItemStack(this);
+        if (info.state().getValue(TRACER)) stack.set(CBCDataComponents.TRACER, true);
+        return stack;
+    }
+
+    /** A tracer tip goes onto a placed round. */
+    @Override
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+                                          InteractionHand hand, BlockHitResult hit) {
+        if (state.getValue(TRACER) || !stack.is(tracerTip())) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        if (!level.isClientSide()) {
+            level.setBlock(pos, state.setValue(TRACER, true), Block.UPDATE_ALL);
+            if (!player.isCreative()) stack.shrink(1);
+            level.playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.NEUTRAL, 1, 1);
+        }
+        return InteractionResult.SUCCESS;
+    }
+
+    public static Item tracerTip() {
+        return BuiltInRegistries.ITEM.getValue(CreateBigCannons.resource("tracer_tip"));
     }
 }

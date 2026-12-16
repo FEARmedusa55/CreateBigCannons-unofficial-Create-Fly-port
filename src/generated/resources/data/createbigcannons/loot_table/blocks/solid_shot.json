@@ -6,7 +6,22 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "createbigcannons:solid_shot"
+          "name": "createbigcannons:solid_shot",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "createbigcannons:tracer": true
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "createbigcannons:solid_shot",
+                "state": {
+                  "tracer": "true"
+                }
+              }
+            }
+          ]
         }
       ],
       "condition": {

@@ -55,6 +55,15 @@ import rbasamoyai.createbigcannons.index.CBCContraptionTypes;
 
 /** A big cannon: the joined sections of one material, closed at one end and open at the other. */
 public class MountedBigCannonContraption extends AbstractMountedCannonContraption {
+    /** A shot has been fired since the breech was last opened, so it lets out smoke. */
+    private boolean smoking;
+
+    public boolean takeSmoke() {
+        boolean was = this.smoking;
+        this.smoking = false;
+        return was;
+    }
+
     /** Set on the client: the copy of a section that Create draws. */
     public static java.util.function.BiFunction<MountedBigCannonContraption, BlockPos, BlockEntity> clientBlockEntity = (cannon, pos) -> null;
 
@@ -337,6 +346,7 @@ public class MountedBigCannonContraption extends AbstractMountedCannonContraptio
 
         ControlPitchContraption controller = entity.getController();
         if (controller != null) controller.onRecoil(direction.scale(-recoil), centre, entity);
+        this.smoking = true;
         this.playBlast(level, spawnPos, direction, charges);
     }
 

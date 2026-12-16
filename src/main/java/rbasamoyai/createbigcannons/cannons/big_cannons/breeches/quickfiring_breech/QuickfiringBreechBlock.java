@@ -10,6 +10,7 @@ import java.util.Set;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -135,6 +136,11 @@ public class QuickfiringBreechBlock extends BigCannonBaseBlock implements IBE<Qu
                         if (!extract.isEmpty()) this.eject(player, entity, localPos, pushDirection, extract, server);
                         next.cannonBehavior().removeBlock();
                         cannon.saveCannonAt(level, entity, nextPos);
+                        if (cannon.takeSmoke()) {
+                            Vec3 back = Vec3.atLowerCornerOf(pushDirection.getOpposite().getUnitVec3i());
+                            Vec3 at = entity.toGlobalVector(Vec3.atCenterOf(localPos).add(back.scale(0.6)), 0);
+                            server.sendParticles(ParticleTypes.LARGE_SMOKE, at.x, at.y, at.z, 12, 0.15, 0.15, 0.15, 0.02);
+                        }
                     }
                 }
                 cannon.saveCannonAt(level, entity, localPos);

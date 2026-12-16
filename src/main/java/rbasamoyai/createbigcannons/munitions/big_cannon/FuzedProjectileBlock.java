@@ -53,6 +53,7 @@ public class FuzedProjectileBlock extends ProjectileBlock implements EntityBlock
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
         if (stack.isEmpty()) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        if (stack.is(tracerTip())) return super.useItemOn(stack, state, level, pos, player, hand, hit);
         // anything but a fuze is used as usual, so that the ram rod works on a shell
         if (!(stack.getItem() instanceof FuzeItem) || hit.getDirection() != this.fuzeFace(state)
                 || !(level.getBlockEntity(pos) instanceof FuzedBlockEntity be) || !be.getFuze().isEmpty()) {
@@ -112,7 +113,8 @@ public class FuzedProjectileBlock extends ProjectileBlock implements EntityBlock
             data.put("Fuze", ItemStack.CODEC.encodeStart(registries.createSerializationContext(NbtOps.INSTANCE), fuze)
                     .getOrThrow());
         }
-        return new StructureBlockInfo(localPos, this.defaultBlockState().setValue(FACING, cannonOrientation), data);
+        return new StructureBlockInfo(localPos, this.defaultBlockState().setValue(FACING, cannonOrientation)
+                .setValue(TRACER, stack.getOrDefault(CBCDataComponents.TRACER, false)), data);
     }
 
     @Override

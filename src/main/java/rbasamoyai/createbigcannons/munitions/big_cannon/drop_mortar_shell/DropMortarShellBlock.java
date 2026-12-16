@@ -18,7 +18,8 @@ public class DropMortarShellBlock extends FuzedProjectileBlock {
     /** The shell as it leaves the mortar, with whatever fuze the item carries. */
     public DropMortarShellProjectile dropped(Level level, ItemStack stack) {
         DropMortarShellProjectile shell = (DropMortarShellProjectile) this.createProjectile(level,
-                new StructureBlockInfo(net.minecraft.core.BlockPos.ZERO, this.defaultBlockState(), null));
+                new StructureBlockInfo(net.minecraft.core.BlockPos.ZERO,
+                        this.defaultBlockState().setValue(TRACER, stack.getOrDefault(CBCDataComponents.TRACER, false)), null));
         shell.setFuze(stack.getOrDefault(CBCDataComponents.FUZE, ItemContainerContents.EMPTY).copyOne());
         return shell;
     }

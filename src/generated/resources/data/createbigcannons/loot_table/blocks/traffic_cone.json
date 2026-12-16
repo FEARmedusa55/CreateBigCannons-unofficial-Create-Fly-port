@@ -8,7 +8,22 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "createbigcannons:traffic_cone"
+          "name": "createbigcannons:traffic_cone",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "createbigcannons:tracer": true
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "createbigcannons:traffic_cone",
+                "state": {
+                  "tracer": "true"
+                }
+              }
+            }
+          ]
         }
       ],
       "rolls": 1.0

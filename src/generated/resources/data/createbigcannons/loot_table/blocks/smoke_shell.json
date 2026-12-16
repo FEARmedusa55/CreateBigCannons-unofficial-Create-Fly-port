@@ -8,7 +8,22 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "createbigcannons:smoke_shell"
+          "name": "createbigcannons:smoke_shell",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "createbigcannons:tracer": true
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "createbigcannons:smoke_shell",
+                "state": {
+                  "tracer": "true"
+                }
+              }
+            }
+          ]
         }
       ],
       "rolls": 1.0

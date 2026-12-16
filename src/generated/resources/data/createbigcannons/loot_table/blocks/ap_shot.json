@@ -6,7 +6,22 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "createbigcannons:ap_shot"
+          "name": "createbigcannons:ap_shot",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "createbigcannons:tracer": true
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "createbigcannons:ap_shot",
+                "state": {
+                  "tracer": "true"
+                }
+              }
+            }
+          ]
         }
       ],
       "condition": {

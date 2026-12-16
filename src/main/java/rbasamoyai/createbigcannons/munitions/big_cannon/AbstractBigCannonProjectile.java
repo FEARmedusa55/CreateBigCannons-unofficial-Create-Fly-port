@@ -3,6 +3,11 @@ package rbasamoyai.createbigcannons.munitions.big_cannon;
 import rbasamoyai.createbigcannons.effects.CBCParticles;
 import rbasamoyai.createbigcannons.effects.CBCEffects;
 import rbasamoyai.createbigcannons.effects.CBCEffectOptions;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -22,8 +27,38 @@ import rbasamoyai.createbigcannons.munitions.BlockArmor;
 import rbasamoyai.createbigcannons.munitions.CannonDamageSource;
 
 public abstract class AbstractBigCannonProjectile extends AbstractCannonProjectile {
+    private static final EntityDataAccessor<Boolean> TRACER =
+            SynchedEntityData.defineId(AbstractBigCannonProjectile.class, EntityDataSerializers.BOOLEAN);
+
     protected AbstractBigCannonProjectile(EntityType<? extends AbstractBigCannonProjectile> type, Level level) {
         super(type, level);
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(TRACER, false);
+    }
+
+    public void setTracer(boolean tracer) {
+        this.entityData.set(TRACER, tracer);
+    }
+
+    /** A tracer round glows as it flies. */
+    public boolean hasTracer() {
+        return this.entityData.get(TRACER);
+    }
+
+    @Override
+    protected void addAdditionalSaveData(ValueOutput view) {
+        super.addAdditionalSaveData(view);
+        view.putBoolean("Tracer", this.hasTracer());
+    }
+
+    @Override
+    protected void readAdditionalSaveData(ValueInput view) {
+        super.readAdditionalSaveData(view);
+        this.setTracer(view.getBooleanOr("Tracer", false));
     }
 
     /** The block to draw, facing north. */

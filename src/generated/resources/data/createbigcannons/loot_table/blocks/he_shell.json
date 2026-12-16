@@ -7,13 +7,28 @@
         {
           "type": "minecraft:item",
           "name": "createbigcannons:he_shell",
-          "modifier": {
-            "type": "minecraft:copy_components",
-            "source": "block_entity",
-            "include": [
-              "createbigcannons:fuze"
-            ]
-          }
+          "modifier": [
+            {
+              "type": "minecraft:copy_components",
+              "source": "block_entity",
+              "include": [
+                "createbigcannons:fuze"
+              ]
+            },
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "createbigcannons:tracer": true
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "createbigcannons:he_shell",
+                "state": {
+                  "tracer": "true"
+                }
+              }
+            }
+          ]
         }
       ],
       "condition": {

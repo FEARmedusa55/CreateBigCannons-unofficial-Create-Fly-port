@@ -4,6 +4,10 @@ import org.joml.Quaternionf;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import rbasamoyai.createbigcannons.CreateBigCannons;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.BlockModelRenderState;
 import net.minecraft.client.renderer.block.BlockModelResolver;
@@ -21,6 +25,15 @@ public class BigCannonProjectileRenderer
         extends EntityRenderer<AbstractBigCannonProjectile, BigCannonProjectileRenderer.State> {
     private static final BlockDisplayContext CONTEXT = BlockDisplayContext.create();
 
+    private static final int FULL_BRIGHT = 0xF000F0;
+    private static final RenderType[] GLOW = new RenderType[4];
+
+    static {
+        for (int i = 0; i < GLOW.length; ++i) {
+            GLOW[i] = RenderTypes.entityTranslucent(CreateBigCannons.resource("textures/entity/tracer_glow" + i + ".png"));
+        }
+    }
+
     private final BlockModelResolver blockModels;
 
     public BigCannonProjectileRenderer(EntityRendererProvider.Context context) {
@@ -32,6 +45,8 @@ public class BigCannonProjectileRenderer
     public static class State extends EntityRenderState {
         final BlockModelRenderState block = new BlockModelRenderState();
         Vec3 orientation = Vec3.ZERO;
+        boolean tracer;
+        int glowFrame;
     }
 
     @Override
@@ -44,6 +59,9 @@ public class BigCannonProjectileRenderer
         super.extractRenderState(entity, state, partialTicks);
         this.blockModels.update(state.block, entity.getRenderedBlockState(), CONTEXT);
         state.orientation = entity.getOrientation();
+        state.tracer = entity.hasTracer();
+        state.glowFrame = (int) ((entity.getId() + entity.level().getGameTime()) % 4L);
+        if (state.tracer) state.lightCoords = FULL_BRIGHT;
     }
 
     @Override
@@ -55,6 +73,23 @@ public class BigCannonProjectileRenderer
         poseStack.translate(-0.5f, -0.5f, -0.5f);
         state.block.submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
         poseStack.popPose();
+        if (state.tracer) {
+            poseStack.pushPose();
+            poseStack.rotate(camera.orientation);
+            poseStack.scale(1.5f, 1.5f, 1.5f);
+            collector.submitCustomGeometry(poseStack, GLOW[state.glowFrame], (pose, buffer) -> {
+                vertex(buffer, pose, -0.5f, -0.5f, 0, 1);
+                vertex(buffer, pose, 0.5f, -0.5f, 1, 1);
+                vertex(buffer, pose, 0.5f, 0.5f, 1, 0);
+                vertex(buffer, pose, -0.5f, 0.5f, 0, 0);
+            });
+            poseStack.popPose();
+        }
         super.submit(state, poseStack, collector, camera);
+    }
+
+    private static void vertex(VertexConsumer buffer, PoseStack.Pose pose, float x, float y, int u, int v) {
+        buffer.addVertex(pose, x, y, 0).setColor(-1).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY)
+                .setLight(FULL_BRIGHT).setNormal(pose, 0, 1, 0);
     }
 }

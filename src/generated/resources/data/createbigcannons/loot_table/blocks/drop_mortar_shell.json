@@ -8,7 +8,22 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "createbigcannons:drop_mortar_shell"
+          "name": "createbigcannons:drop_mortar_shell",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "createbigcannons:tracer": true
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "createbigcannons:drop_mortar_shell",
+                "state": {
+                  "tracer": "true"
+                }
+              }
+            }
+          ]
         }
       ],
       "rolls": 1.0

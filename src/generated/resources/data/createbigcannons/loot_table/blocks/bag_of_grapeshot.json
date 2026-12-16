@@ -8,7 +8,22 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "createbigcannons:bag_of_grapeshot"
+          "name": "createbigcannons:bag_of_grapeshot",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "createbigcannons:tracer": true
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "createbigcannons:bag_of_grapeshot",
+                "state": {
+                  "tracer": "true"
+                }
+              }
+            }
+          ]
         }
       ],
       "rolls": 1.0

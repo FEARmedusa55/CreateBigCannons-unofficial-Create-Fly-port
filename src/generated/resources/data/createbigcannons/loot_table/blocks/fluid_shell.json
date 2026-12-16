@@ -8,7 +8,22 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "createbigcannons:fluid_shell"
+          "name": "createbigcannons:fluid_shell",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "createbigcannons:tracer": true
+              },
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "createbigcannons:fluid_shell",
+                "state": {
+                  "tracer": "true"
+                }
+              }
+            }
+          ]
         }
       ],
       "rolls": 1.0

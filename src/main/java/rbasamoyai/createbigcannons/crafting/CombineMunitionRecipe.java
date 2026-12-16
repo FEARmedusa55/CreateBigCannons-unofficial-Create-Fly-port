@@ -46,7 +46,8 @@ public class CombineMunitionRecipe extends CustomRecipe {
                 return out;
             }
             boolean round = base.is(CBCItems.AP_AUTOCANNON_ROUND) || base.is(CBCItems.FLAK_AUTOCANNON_ROUND)
-                    || base.is(CBCItems.MACHINE_GUN_ROUND);
+                    || base.is(CBCItems.MACHINE_GUN_ROUND)
+                    || Block.byItem(base.getItem()) instanceof rbasamoyai.createbigcannons.munitions.big_cannon.ProjectileBlock;
             if (round && added.is(tracerTip()) && !base.has(CBCDataComponents.TRACER)) {
                 ItemStack out = base.copyWithCount(1);
                 out.set(CBCDataComponents.TRACER, true);
