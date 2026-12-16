@@ -8,6 +8,8 @@ import rbasamoyai.createbigcannons.crafting.builtup.BigCannonLayerBlock;
 import com.zurrtum.create.AllItems;
 import rbasamoyai.createbigcannons.crafting.boring.CannonDrillBlock;
 import rbasamoyai.createbigcannons.crafting.boring.DrillBitBlock;
+import rbasamoyai.createbigcannons.crafting.builtup.CannonBuilderBlock;
+import rbasamoyai.createbigcannons.crafting.builtup.CannonBuilderHeadBlock;
 import rbasamoyai.createbigcannons.crafting.casting.FinishedCannonCastBlock;
 import rbasamoyai.createbigcannons.crafting.casting.CannonCastMouldBlock;
 import rbasamoyai.createbigcannons.crafting.casting.CannonCastBlock;
@@ -239,6 +241,12 @@ public class CBCBlocks {
             BlockBehaviour.Properties.of().strength(2.0f, 6.0f).sound(SoundType.WOOD).noOcclusion());
 
     public static final Block CANNON_DRILL_BIT = bare("cannon_drill_bit", DrillBitBlock::new,
+            BlockBehaviour.Properties.of().strength(2.0f, 6.0f).sound(SoundType.WOOD).noOcclusion());
+
+    public static final Block CANNON_BUILDER = machine("cannon_builder", CannonBuilderBlock::new,
+            BlockBehaviour.Properties.of().strength(2.0f, 6.0f).sound(SoundType.WOOD).noOcclusion()
+                    .isRedstoneConductor((state, level, pos) -> false));
+    public static final Block CANNON_BUILDER_HEAD = bare("cannon_builder_head", CannonBuilderHeadBlock::new,
             BlockBehaviour.Properties.of().strength(2.0f, 6.0f).sound(SoundType.WOOD).noOcclusion());
 
     static {
@@ -491,6 +499,7 @@ public class CBCBlocks {
             item(name, Item::new, new Item.Properties());
         }
         BlockStressValues.IMPACTS.register(CANNON_DRILL, () -> 8.0);
+        BlockStressValues.IMPACTS.register(CANNON_BUILDER, () -> 8.0);
         item("tracer_tip", Item::new, new Item.Properties());
         item("pair_of_cannon_wheels", Item::new, new Item.Properties());
         item("block_armor_inspection_tool", ArmorInspectionToolItem::new, new Item.Properties().stacksTo(1));

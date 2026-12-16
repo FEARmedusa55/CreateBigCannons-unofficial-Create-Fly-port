@@ -1,13 +1,8 @@
 package rbasamoyai.createbigcannons.crafting.boring;
 
-import com.zurrtum.create.AllClientHandle;
-import com.zurrtum.create.AllSoundEvents;
-import com.zurrtum.create.content.contraptions.AssemblyException;
-import com.zurrtum.create.content.contraptions.ContraptionCollider;
 import com.zurrtum.create.content.contraptions.ControlledContraptionEntity;
 import com.zurrtum.create.content.contraptions.bearing.BearingContraption;
 import com.zurrtum.create.content.contraptions.bearing.MechanicalBearingBlockEntity;
-import com.zurrtum.create.content.contraptions.piston.LinearActuatorBlockEntity;
 import com.zurrtum.create.content.contraptions.piston.MechanicalPistonBlock;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
@@ -30,7 +25,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.ValueInput;
@@ -43,14 +37,17 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 import rbasamoyai.createbigcannons.CreateBigCannons;
+import rbasamoyai.createbigcannons.base.PoleContraption;
+import rbasamoyai.createbigcannons.base.PoleMoverBlockEntity;
 import rbasamoyai.createbigcannons.cannons.big_cannons.BigCannonBlock;
 import rbasamoyai.createbigcannons.index.CBCBlockEntities;
+import rbasamoyai.createbigcannons.index.CBCBlocks;
 
 /**
  * The moving drill. It only bores parts that are spinning on a mechanical bearing facing it, needs water, and
  * must turn at least as fast as that lathe. A part is done when the bit has gone the whole way through it.
  */
-public class CannonDrillBlockEntity extends LinearActuatorBlockEntity {
+public class CannonDrillBlockEntity extends PoleMoverBlockEntity {
 
     public static final TagKey<Block> PASS_THROUGH =
             TagKey.create(Registries.BLOCK, CreateBigCannons.resource("drill_can_pass_through"));
@@ -80,7 +77,6 @@ public class CannonDrillBlockEntity extends LinearActuatorBlockEntity {
         }
     };
 
-    protected int extensionLength;
     private boolean waterChanged;
     private float boreSpeed;
     private float addedStress;
@@ -115,7 +111,6 @@ public class CannonDrillBlockEntity extends LinearActuatorBlockEntity {
 
     @Override
     protected void read(ValueInput view, boolean clientPacket) {
-        this.extensionLength = view.getIntOr("ExtensionLength", 0);
         this.water.variant = view.read("Water", FluidVariant.CODEC).orElse(FluidVariant.blank());
         this.water.amount = view.getLongOr("WaterAmount", 0);
         this.boringPos = view.read("BoringPos", BlockPos.CODEC).orElse(null);
@@ -127,7 +122,6 @@ public class CannonDrillBlockEntity extends LinearActuatorBlockEntity {
 
     @Override
     protected void write(ValueOutput view, boolean clientPacket) {
-        view.putInt("ExtensionLength", this.extensionLength);
         if (!this.water.variant.isBlank()) view.store("Water", FluidVariant.CODEC, this.water.variant);
         view.putLong("WaterAmount", this.water.amount);
         if (this.boringPos != null) view.store("BoringPos", BlockPos.CODEC, this.boringPos);
@@ -138,65 +132,36 @@ public class CannonDrillBlockEntity extends LinearActuatorBlockEntity {
     }
 
     @Override
-    protected void assemble() throws AssemblyException {
-        if (!(this.level.getBlockState(this.worldPosition).getBlock() instanceof CannonDrillBlock)) return;
+    protected PoleContraption createContraption(Direction facing, boolean retract) {
+        if (!(this.level.getBlockState(this.worldPosition).getBlock() instanceof CannonDrillBlock)) return null;
         this.problem = Problem.NONE;
+        return new CannonDrillingContraption(facing, retract);
+    }
 
-        Direction facing = this.getBlockState().getValue(BlockStateProperties.FACING);
-        CannonDrillingContraption contraption = new CannonDrillingContraption(facing, this.getMovementSpeed() < 0);
-        if (!contraption.assemble(this.level, this.worldPosition)) return;
+    /** Does not start into something on the lathe that cannot be drilled. */
+    @Override
+    protected boolean mayStart(PoleContraption contraption, Direction movement) {
+        CannonDrillingContraption drill = (CannonDrillingContraption) contraption;
+        if (movement != drill.orientation()) return true;
+        Lathe lathe = this.latheAt(drill, drill.bitCell(drill.initialExtensionProgress() + 1), null);
+        return lathe == null || !blocksDrill(lathe.block().state());
+    }
 
-        Direction positive = Direction.get(Direction.AxisDirection.POSITIVE, facing.getAxis());
-        Direction movement = this.getSpeed() > 0 ^ facing.getAxis() != Direction.Axis.Z ? positive : positive.getOpposite();
-        BlockPos anchor = contraption.anchor.relative(facing, contraption.initialExtensionProgress);
-        if (ContraptionCollider.isCollidingWithWorld(this.level, contraption, anchor.relative(movement), movement)) return;
+    @Override
+    protected BlockState extendedState() {
+        return this.getBlockState().setValue(CannonDrillBlock.STATE, MechanicalPistonBlock.PistonState.EXTENDED);
+    }
 
-        this.extensionLength = contraption.extensionLength;
-        float resultingOffset = contraption.initialExtensionProgress + Math.signum(this.getMovementSpeed()) * 0.5f;
-        if (resultingOffset <= 0 || resultingOffset >= this.extensionLength) return;
-
-        // do not start into something on the lathe that cannot be drilled
-        if (movement == facing) {
-            Lathe lathe = this.latheAt(contraption, contraption.bitCell(contraption.initialExtensionProgress + 1), null);
-            if (lathe != null && blocksDrill(lathe.block().state())) return;
-        }
-
-        this.running = true;
-        this.offset = contraption.initialExtensionProgress;
-        this.sendData();
-        this.clientOffsetDiff = 0;
-
-        contraption.removeBlocksFromWorld(this.level, BlockPos.ZERO.relative(facing, contraption.initialExtensionProgress));
-        this.movedContraption = ControlledContraptionEntity.create(this.level, this, contraption);
-        this.resetContraptionToOffset();
-        this.forceMove = true;
-        this.level.addFreshEntity(this.movedContraption);
-
-        AllSoundEvents.CONTRAPTION_ASSEMBLE.playOnServer(this.level, this.worldPosition);
+    @Override
+    protected void destroyPoles() {
+        CannonDrillBlock.destroyExtensionPoles(this.level, this.worldPosition, this.getBlockState(), true,
+                CBCBlocks.CANNON_DRILL_BIT);
     }
 
     @Override
     public void disassemble() {
-        if (!this.running && this.movedContraption == null) return;
-        if (!this.remove) {
-            this.level.setBlock(this.worldPosition,
-                    this.getBlockState().setValue(CannonDrillBlock.STATE, MechanicalPistonBlock.PistonState.EXTENDED),
-                    Block.UPDATE_ALL | Block.UPDATE_KNOWN_SHAPE);
-        }
-        if (this.movedContraption != null) {
-            this.resetContraptionToOffset();
-            this.movedContraption.disassemble();
-            AllSoundEvents.CONTRAPTION_DISASSEMBLE.playOnServer(this.level, this.worldPosition);
-        }
-        this.running = false;
-        this.movedContraption = null;
+        super.disassemble();
         this.stopBoring();
-        this.sendData();
-        if (this.remove) {
-            this.level.levelEvent(2001, this.worldPosition, Block.getId(this.getBlockState()));
-            this.level.gameEvent(null, GameEvent.BLOCK_DESTROY, this.worldPosition);
-            CannonDrillBlock.destroyExtensionPoles(this.level, this.worldPosition, this.getBlockState(), true);
-        }
     }
 
     @Override
@@ -401,47 +366,8 @@ public class CannonDrillBlockEntity extends LinearActuatorBlockEntity {
     }
 
     @Override
-    protected void collided() {
-        super.collided();
-        if (!this.running && this.getMovementSpeed() > 0) this.assembleNextTick = true;
-    }
-
-    @Override
-    protected int getExtensionRange() {
-        return this.extensionLength;
-    }
-
-    @Override
-    protected int getInitialOffset() {
-        return this.movedContraption == null ? 0
-                : ((CannonDrillingContraption) this.movedContraption.getContraption()).initialExtensionProgress;
-    }
-
-    @Override
-    public float getMovementSpeed() {
-        float movementSpeed = this.problem != Problem.NONE ? 0
-                : Mth.clamp(this.boreSpeed != 0 ? this.boreSpeed : convertToLinear(this.getSpeed()), -0.49f, 0.49f);
-        if (this.level.isClientSide()) movementSpeed *= AllClientHandle.INSTANCE.getServerSpeed();
-        Direction facing = this.getBlockState().getValue(BlockStateProperties.FACING);
-        int modifier = facing.getAxisDirection().getStep() * (facing.getAxis() == Direction.Axis.Z ? -1 : 1);
-        movementSpeed = movementSpeed * -modifier + this.clientOffsetDiff / 2.0f;
-
-        movementSpeed = Mth.clamp(movementSpeed, -this.offset, this.getExtensionRange() - this.offset);
-        if (this.sequencedOffsetLimit >= 0) {
-            movementSpeed = (float) Mth.clamp(movementSpeed, -this.sequencedOffsetLimit, this.sequencedOffsetLimit);
-        }
-        return movementSpeed;
-    }
-
-    @Override
-    protected Vec3 toMotionVector(float speed) {
-        return Vec3.atLowerCornerOf(this.getBlockState().getValue(BlockStateProperties.FACING).getUnitVec3i()).scale(speed);
-    }
-
-    @Override
-    protected Vec3 toPosition(float offset) {
-        return Vec3.atLowerCornerOf(this.getBlockState().getValue(BlockStateProperties.FACING).getUnitVec3i())
-                .scale(offset)
-                .add(Vec3.atLowerCornerOf(this.movedContraption.getContraption().anchor));
+    protected float headSpeed() {
+        if (this.problem != Problem.NONE) return 0;
+        return this.boreSpeed != 0 ? Mth.clamp(this.boreSpeed, -0.49f, 0.49f) : super.headSpeed();
     }
 }

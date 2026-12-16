@@ -7,6 +7,7 @@ import com.zurrtum.create.api.registry.CreateRegistries;
 import net.minecraft.core.Registry;
 import rbasamoyai.createbigcannons.CreateBigCannons;
 import rbasamoyai.createbigcannons.crafting.boring.CannonDrillingContraption;
+import rbasamoyai.createbigcannons.crafting.builtup.CannonBuildingContraption;
 import rbasamoyai.createbigcannons.cannon_control.contraption.MountedBigCannonContraption;
 
 public class CBCContraptionTypes {
@@ -21,6 +22,9 @@ public class CBCContraptionTypes {
 
     public static final ContraptionType CANNON_DRILL = Registry.register(CreateRegistries.CONTRAPTION_TYPE,
             CreateBigCannons.resource("cannon_drill"), new ContraptionType(CannonDrillingContraption::new));
+
+    public static final ContraptionType CANNON_BUILDER = Registry.register(CreateRegistries.CONTRAPTION_TYPE,
+            CreateBigCannons.resource("cannon_builder"), new ContraptionType(CannonBuildingContraption::new));
 
     public static void load() {
     }

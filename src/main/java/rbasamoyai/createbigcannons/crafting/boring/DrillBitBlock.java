@@ -55,6 +55,14 @@ public class DrillBitBlock extends WrenchableDirectionalBlock implements SimpleW
         return this.shapes.get(state.getValue(FACING));
     }
 
+    protected boolean isMover(BlockState state) {
+        return state.is(CBCBlocks.CANNON_DRILL);
+    }
+
+    protected BlockState retractedMover(BlockState mover) {
+        return mover.setValue(CannonDrillBlock.STATE, MechanicalPistonBlock.PistonState.RETRACTED);
+    }
+
     /** Breaking the bit takes the poles back to the drill and retracts it. */
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
@@ -64,15 +72,14 @@ public class DrillBitBlock extends WrenchableDirectionalBlock implements SimpleW
             BlockPos current = pos.relative(direction.getOpposite(), offset);
             BlockState block = level.getBlockState(current);
             if (CannonDrillBlock.isPole(block, direction)) continue;
-            if (block.is(CBCBlocks.CANNON_DRILL) && block.getValue(CannonDrillBlock.FACING) == direction) base = current;
+            if (this.isMover(block) && block.getValue(CannonDrillBlock.FACING) == direction) base = current;
             break;
         }
         if (base != null) {
             for (int offset = 1; offset < base.distManhattan(pos); offset++) {
                 level.destroyBlock(base.relative(direction, offset), !player.isCreative());
             }
-            level.setBlockAndUpdate(base, level.getBlockState(base)
-                    .setValue(CannonDrillBlock.STATE, MechanicalPistonBlock.PistonState.RETRACTED));
+            level.setBlockAndUpdate(base, this.retractedMover(level.getBlockState(base)));
         }
         return super.playerWillDestroy(level, pos, state, player);
     }

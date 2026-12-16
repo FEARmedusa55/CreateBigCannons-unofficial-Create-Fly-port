@@ -62,12 +62,13 @@ public class CannonDrillBlock extends DirectionalAxisKineticBlock implements IBE
 
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-        destroyExtensionPoles(level, pos, state, !player.isCreative());
+        destroyExtensionPoles(level, pos, state, !player.isCreative(), CBCBlocks.CANNON_DRILL_BIT);
         return super.playerWillDestroy(level, pos, state, player);
     }
 
     /** Takes the poles and drill bit with it, like a mechanical piston. */
-    public static void destroyExtensionPoles(Level level, BlockPos pos, BlockState state, boolean dropBlocks) {
+    public static void destroyExtensionPoles(Level level, BlockPos pos, BlockState state, boolean dropBlocks,
+                                             Block headBlock) {
         Direction direction = state.getValue(FACING);
         BlockPos head = null;
 
@@ -75,7 +76,7 @@ public class CannonDrillBlock extends DirectionalAxisKineticBlock implements IBE
             BlockPos current = pos.relative(direction, offset);
             BlockState block = level.getBlockState(current);
             if (isPole(block, direction)) continue;
-            if (block.is(CBCBlocks.CANNON_DRILL_BIT) && block.getValue(BlockStateProperties.FACING) == direction) {
+            if (block.is(headBlock) && block.getValue(BlockStateProperties.FACING) == direction) {
                 head = current;
             }
             break;
@@ -94,7 +95,7 @@ public class CannonDrillBlock extends DirectionalAxisKineticBlock implements IBE
         }
     }
 
-    static boolean isPole(BlockState state, Direction direction) {
+    public static boolean isPole(BlockState state, Direction direction) {
         return state.is(AllBlocks.PISTON_EXTENSION_POLE)
                 && state.getValue(BlockStateProperties.FACING).getAxis() == direction.getAxis();
     }

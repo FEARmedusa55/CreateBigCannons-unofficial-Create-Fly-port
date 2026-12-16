@@ -123,6 +123,8 @@ public class CreateBigCannonsClient implements ClientModInitializer {
         PonderIndex.addPlugin(new CBCPonder());
         CastingClient.register();
         shaft(CBCBlockEntities.CANNON_DRILL);
+        shaft(CBCBlockEntities.CANNON_BUILDER);
+        BlockEntityBehaviour.addClient(CBCBlockEntities.CANNON_BUILDER, LinearActuatorTooltipBehaviour::new);
         BlockEntityRendererRegistry.register(CBCBlockEntities.CANNON_MOUNT,
                 context -> new PartsRenderer<>(CannonMountRenderers::mount));
         mountTooltip(CBCBlockEntities.CANNON_MOUNT);
