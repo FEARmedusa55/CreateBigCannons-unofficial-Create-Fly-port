@@ -1,0 +1,19 @@
+{
+  "type": "create:deploying",
+  "target": {
+    "fabric:type": "fabric:components",
+    "base": "createbigcannons:big_cartridge",
+    "components": {
+      "createbigcannons:power": 3
+    }
+  },
+  "ingredient": "#createbigcannons:nitropowder",
+  "results": [
+    {
+      "id": "createbigcannons:big_cartridge",
+      "components": {
+        "createbigcannons:power": 4
+      }
+    }
+  ]
+}

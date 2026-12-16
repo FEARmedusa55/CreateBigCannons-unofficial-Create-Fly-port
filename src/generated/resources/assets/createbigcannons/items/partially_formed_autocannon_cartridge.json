@@ -1,6 +1,50 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "createbigcannons:item/partially_formed_autocannon_cartridge"
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "create:sequenced_assembly_progress",
+    "cases": [
+      {
+        "when": [
+          0.1666666716337204
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "createbigcannons:item/partially_formed_autocannon_cartridge1"
+        }
+      },
+      {
+        "when": [
+          0.3333333432674408
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "createbigcannons:item/partially_formed_autocannon_cartridge2"
+        }
+      },
+      {
+        "when": [
+          0.5
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "createbigcannons:item/partially_formed_autocannon_cartridge3"
+        }
+      },
+      {
+        "when": [
+          0.6666666865348816,
+          0.8333333134651184
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "createbigcannons:item/partially_formed_autocannon_cartridge4"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "createbigcannons:item/partially_formed_autocannon_cartridge"
+    }
   }
 }
